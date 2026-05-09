@@ -1,0 +1,654 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.1.10194/W32 for 8051         16/Apr/2021  14:26:09 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ #
+#                          ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project       #
+#                          skeleton\Projects\zstack\Samples\SampleApp\Source\ #
+#                          DNUI_SampleApp.c                                   #
+#    Command line       =  -f "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁª #
+#                          ÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project   #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wRouter.cfg"           #
+#                          (-DCPU32MHZ -DROOT=__near_func                     #
+#                          -DMAC_CFG_APP_PENDING_QUEUE=TRUE                   #
+#                          -DMAC_CFG_TX_DATA_MAX=5 -DMAC_CFG_TX_MAX=8         #
+#                          -DMAC_CFG_RX_MAX=5 -DRTR_NWK) -f                   #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wConfig.cfg"           #
+#                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0      #
+#                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00000800          #
+#                          -DZDAPP_CONFIG_PAN_ID=0x9134                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DLINK_STATUS_JITTER_MASK=0x007F                   #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116                           #
+#                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const     #
+#                          __code" -DGENERIC=__generic                        #
+#                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000        #
+#                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)   #
+#                          -DREJOIN_POLL_RATE=440 "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½Ì #
+#                          Ñ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ #
+#                          ZigBee²¿·Ö\project skeleton\Projects\zstack\Sample #
+#                          s\SampleApp\Source\DNUI_SampleApp.c" -D ZTOOL_P1   #
+#                          -lC "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁ #
+#                          ªÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project  #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\RouterEB\List\" -lA "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ #
+#                          §¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\Z #
+#                          igBee²¿·Ö\project skeleton\Projects\zstack\Samples #
+#                          \SampleApp\CC2530DB\RouterEB\List\"                #
+#                          --diag_suppress Pe001,Pa010 -o                     #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\RouterEB\Obj\" -e --no_code_motion --debug       #
+#                          --core=plain --dptr=16,1 --data_model=large        #
+#                          --code_model=banked --calling_convention=xdata_ree #
+#                          ntrant --place_constants=data_rom                  #
+#                          --nr_virtual_regs 16 -I "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ #
+#                          ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿ #
+#                          \ZigBee²¿·Ö\project skeleton\Projects\zstack\Sampl #
+#                          es\SampleApp\CC2530DB\" -I                         #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\Source\" -I "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï #
+#                          -ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee #
+#                          ²¿·Ö\project skeleton\Projects\zstack\Samples\Samp #
+#                          leApp\CC2530DB\..\..\..\ZMain\TI2530DB\" -I        #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\hal\include\" -I       #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\hal\target\CC2530EB\"  #
+#                          -I "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁª #
+#                          ÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project   #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\include\" -I       #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\high_level\" -I    #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\"  #
+#                          -I "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁª #
+#                          ÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project   #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\si #
+#                          ngle_chip\" -I "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-Ê #
+#                          µÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿ #
+#                          ·Ö\project skeleton\Projects\zstack\Samples\Sample #
+#                          App\CC2530DB\..\..\..\..\..\Components\mt\" -I     #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\osal\include\" -I      #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\services\saddr\" -I    #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\services\sdata\" -I    #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\af\" -I          #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\nwk\" -I         #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sapi\" -I        #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sec\" -I         #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sys\" -I         #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\zdo\" -I         #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\zmac\" -I              #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\zmac\f8w\" -Ohz        #
+#                          --require_prototypes                               #
+#    List file          =  D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ #
+#                          ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project       #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\RouterEB\List\DNUI_SampleApp.lst                 #
+#    Object file        =  D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ #
+#                          ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project       #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\RouterEB\Obj\DNUI_SampleApp.r51                  #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project skeleton\Projects\zstack\Samples\SampleApp\Source\DNUI_SampleApp.c
+      1          #include "iocc2530.h"
+      2          #include "AF.h"
+      3          #include "DNUI_SampleApp.h"
+      4          #include "OnBoard.h"
+      5          #include "string.h"
+      6          #include "hal_uart.h"
+      7          #include "OSAL.h"
+      8          #include "ZGlobals.h"
+      9          #include "aps_groups.h"
+     10          #include "ZDApp.h"
+     11          #include "OnBoard.h"
+     12          /* HAL */
+     13          #include "hal_lcd.h"
+     14          #include "hal_led.h"
+     15          #include "hal_key.h"
+     16          #include "stdio.h"
+     17          #include "Temperature.h"
+     18          #include "SmartUltra.h"
+     19          
+     20          
+
+   \                                 In  segment XDATA_I, align 1, keep-with-next
+     21          cId_t DNUI_SampleApp_ClusterIDS[DNUI_SAMPLEAPP_CLUSTER_NUM] = 
+   \                     DNUI_SampleApp_ClusterIDS:
+   \   000000                DS 2
+   \   000002                REQUIRE `?<Initializer for DNUI_SampleApp_ClusterIDS>`
+   \   000002                REQUIRE __INIT_XDATA_I
+     22          {
+     23            DNUI_SAMPLEAPP_DATATEST_CLUSTER_ID
+     24          };
+
+   \                                 In  segment XDATA_I, align 1, keep-with-next
+     25          SimpleDescriptionFormat_t  DNUI_Sample_SimpleDesc = 
+   \                     DNUI_Sample_SimpleDesc:
+   \   000000                DS 12
+   \   00000C                REQUIRE `?<Initializer for DNUI_Sample_SimpleDesc>`
+   \   00000C                REQUIRE __INIT_XDATA_I
+     26          {
+     27            DNUI_SAMPLEAPP_ENDPOINT,
+     28            DNUI_SAMPLEAPP_PROFILE_ID,
+     29            DNUI_SAMPLEAPP_DEVICE_ID,
+     30            DNUI_SAMPLEAPP_DEVICE_VER,
+     31            0,
+     32            DNUI_SAMPLEAPP_CLUSTER_NUM,
+     33            (cId_t*)DNUI_SampleApp_ClusterIDS,
+     34            DNUI_SAMPLEAPP_CLUSTER_NUM,
+     35            (cId_t*)DNUI_SampleApp_ClusterIDS
+     36          };
+     37          
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     38          uint8 DNUI_SampleAppTaskID;
+   \                     DNUI_SampleAppTaskID:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     39          devStates_t DNUI_SampleApp_NwkState;  //±£´æÍøÂç×´Ì¬
+   \                     DNUI_SampleApp_NwkState:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     40          uint8 DNUI_SampleApp_TransID;            //±£´æÏûÏ¢ID
+   \                     DNUI_SampleApp_TransID:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     41          afAddrType_t Broadcast_Addr,Coor_Addr;  //ÏÂÐÐÊý¾ÝµØÖ·
+   \                     Broadcast_Addr:
+   \   000000                DS 12
+   \   00000C                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+   \                     Coor_Addr:
+   \   000000                DS 12
+   \   00000C                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     42          endPointDesc_t DNUI_SampleApp_epDesc;     //¶ËµãÃèÊö·û
+   \                     DNUI_SampleApp_epDesc:
+   \   000000                DS 6
+   \   000006                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     43          uint8 buf[10],ret,len;
+   \                     buf:
+   \   000000                DS 10
+   \   00000A                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+   \                     `ret`:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+   \                     len:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+     44          void DNUI_SampleApp_Init( uint8 task_id );
+     45          uint16 DNUI_SampleApp_ProcessEvent( uint8 task_id, uint16 events );
+     46          extern void Temperature_Init(void);
+     47          extern uint8 Temperature_GetVal(uint8 *buf);
+     48          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     49          void DNUI_SampleApp_Init( uint8 task_id )
+   \                     DNUI_SampleApp_Init:
+     50          {
+   \   000000   74F7         MOV     A,#-0x9
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 9
+   \   000005                ; Auto size: 0
+   \   000005   E9           MOV     A,R1
+     51            //--start--¸øÈý¸öÖØÒªµÄ±äÁ¿¸³³õÖµ---²»ÐèÒªÐÞ¸Ä
+     52            DNUI_SampleAppTaskID = task_id;
+   \   000006   90....       MOV     DPTR,#DNUI_SampleAppTaskID
+   \   000009   F0           MOVX    @DPTR,A
+     53            DNUI_SampleApp_NwkState = DEV_INIT;
+   \   00000A   90....       MOV     DPTR,#DNUI_SampleApp_NwkState
+   \   00000D   7401         MOV     A,#0x1
+   \   00000F   F0           MOVX    @DPTR,A
+     54            DNUI_SampleApp_TransID = 0;  
+   \   000010   90....       MOV     DPTR,#DNUI_SampleApp_TransID
+   \   000013   E4           CLR     A
+   \   000014   F0           MOVX    @DPTR,A
+     55            //--end--¸øÈý¸öÖØÒªµÄ±äÁ¿¸³³õÖµ---²»ÐèÒªÐÞ¸Ä
+     56            
+     57            //--start--¹¹Ôì¶ËµãÃèÊö·û£¬²¢×¢²á¶Ëµã--ÐèÒªÐÞ¸Ä
+     58            DNUI_SampleApp_epDesc.endPoint = DNUI_SAMPLEAPP_ENDPOINT;   
+   \   000015   90....       MOV     DPTR,#DNUI_SampleApp_epDesc
+   \   000018   741E         MOV     A,#0x1e
+   \   00001A   F0           MOVX    @DPTR,A
+     59            DNUI_SampleApp_epDesc.task_id = &DNUI_SampleAppTaskID;
+   \   00001B   A3           INC     DPTR
+   \   00001C   74..         MOV     A,#DNUI_SampleAppTaskID & 0xff
+   \   00001E   F0           MOVX    @DPTR,A
+   \   00001F   A3           INC     DPTR
+   \   000020   74..         MOV     A,#(DNUI_SampleAppTaskID >> 8) & 0xff
+   \   000022   F0           MOVX    @DPTR,A
+     60            DNUI_SampleApp_epDesc.latencyReq = noLatencyReqs;
+   \   000023   90....       MOV     DPTR,#DNUI_SampleApp_epDesc + 5
+   \   000026   E4           CLR     A
+   \   000027   F0           MOVX    @DPTR,A
+     61            DNUI_SampleApp_epDesc.simpleDesc = (SimpleDescriptionFormat_t*)&DNUI_Sample_SimpleDesc;
+   \   000028   90....       MOV     DPTR,#DNUI_SampleApp_epDesc + 3
+   \   00002B   74..         MOV     A,#DNUI_Sample_SimpleDesc & 0xff
+   \   00002D   F0           MOVX    @DPTR,A
+   \   00002E   A3           INC     DPTR
+   \   00002F   74..         MOV     A,#(DNUI_Sample_SimpleDesc >> 8) & 0xff
+   \   000031   F0           MOVX    @DPTR,A
+     62            afRegister(&DNUI_SampleApp_epDesc); 
+   \   000032                ; Setup parameters for call to function afRegister
+   \   000032   7A..         MOV     R2,#DNUI_SampleApp_epDesc & 0xff
+   \   000034   7B..         MOV     R3,#(DNUI_SampleApp_epDesc >> 8) & 0xff
+   \   000036   12....       LCALL   ??afRegister?relay
+     63            //--end--¹¹Ôì¶ËµãÃèÊö·û£¬²¢×¢²á¶Ëµã--ÐèÒªÐÞ¸Ä
+     64           
+     65            //--start--×öÓ¦ÓÃÏà¹ØµÄ³õÊ¼»¯¹¤×÷--ÐèÒª¸ù¾ÝÓ¦ÓÃ½øÐÐÌí¼Ó
+     66            Coor_Addr.addrMode = (afAddrMode_t) Addr16Bit;
+   \   000039   90....       MOV     DPTR,#Coor_Addr + 8
+   \   00003C   7402         MOV     A,#0x2
+   \   00003E   F0           MOVX    @DPTR,A
+     67            Coor_Addr.endPoint = DNUI_SAMPLEAPP_ENDPOINT;
+   \   00003F   A3           INC     DPTR
+   \   000040   741E         MOV     A,#0x1e
+   \   000042   F0           MOVX    @DPTR,A
+     68            Coor_Addr.addr.shortAddr = 0x0;// ¶¨ÒåÐ­µ÷Æ÷µÄµØÖ·   
+   \   000043   90....       MOV     DPTR,#Coor_Addr
+   \   000046   E4           CLR     A
+   \   000047   F0           MOVX    @DPTR,A
+   \   000048   A3           INC     DPTR
+   \   000049   F0           MOVX    @DPTR,A
+     69            UartInit(NULL);
+   \   00004A                ; Setup parameters for call to function UartInit
+   \   00004A   FA           MOV     R2,A
+   \   00004B   FB           MOV     R3,A
+   \   00004C   12....       LCALL   ??UartInit?relay
+     70            //Temperature_Init();
+     71            //--end--×öÓ¦ÓÃÏà¹ØµÄ³õÊ¼»¯¹¤×÷--ÐèÒª¸ù¾ÝÓ¦ÓÃ½øÐÐÌí¼Ó 
+     72          }
+   \   00004F   7F01         MOV     R7,#0x1
+   \   000051   02....       LJMP    ?BANKED_LEAVE_XDATA
+     73          
+     74          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     75          uint16 DNUI_SampleApp_ProcessEvent( uint8 task_id, uint16 events )
+   \                     DNUI_SampleApp_ProcessEvent:
+     76          {
+   \   000000   74F2         MOV     A,#-0xe
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 14
+   \   000005                ; Auto size: 0
+   \   000005   89..         MOV     ?V0 + 2,R1
+   \   000007   EA           MOV     A,R2
+   \   000008   FE           MOV     R6,A
+   \   000009   EB           MOV     A,R3
+   \   00000A   FF           MOV     R7,A
+     77            afIncomingMSGPacket_t *MSGpkt;  
+     78            
+     79            if ( events & SYS_EVENT_MSG )
+   \   00000B   5480         ANL     A,#0x80
+   \   00000D   7003         JNZ     $+5
+   \   00000F   02....       LJMP    ??DNUI_SampleApp_ProcessEvent_0 & 0xFFFF
+     80            {
+     81              MSGpkt = (afIncomingMSGPacket_t *)osal_msg_receive( task_id );
+   \   000012                ; Setup parameters for call to function osal_msg_receive
+   \   000012   8023         SJMP    ??DNUI_SampleApp_ProcessEvent_1
+     82              while ( MSGpkt )
+     83              {
+     84                switch ( MSGpkt->hdr.event )
+     85                {
+     86                case AF_INCOMING_MSG_CMD:
+     87                  if(DNUI_SampleApp_NwkState == DEV_ZB_COORD)
+     88                  {//--start--Ð­µ÷Æ÷½ÓÊÕÊý¾ÝµÄ´¦ÀíÂß¼­  
+     89                    HalUARTWrite(0,MSGpkt->cmd.Data,MSGpkt->cmd.DataLength-1);          
+     90                    //--end--Ð­µ÷Æ÷½ÓÊÕÊý¾ÝµÄ´¦ÀíÂß¼­           
+     91                  }else if(DNUI_SampleApp_NwkState == DEV_END_DEVICE)
+     92                  {//--start--ÖÕ¶ËÉè±¸½ÓÊÕÊý¾ÝµÄ´¦ÀíÂß¼­  
+     93                              
+     94                    //--end--ÖÕ¶ËÉè±¸½ÓÊÕÊý¾ÝµÄ´¦ÀíÂß¼­          
+     95                  }else if(DNUI_SampleApp_NwkState == DEV_ROUTER)
+     96                  {
+     97                    //--start--Â·ÓÉÆ÷½ÓÊÕÊý¾ÝµÄ´¦ÀíÂß¼­  
+     98                    
+     99                    //--end--Â·ÓÉÆ÷½ÓÊÕÊý¾ÝµÄ´¦ÀíÂß¼­          
+    100                  }
+    101                  break;
+    102                case ZDO_STATE_CHANGE:
+    103                  DNUI_SampleApp_NwkState = (devStates_t)(MSGpkt->hdr.status);
+   \                     ??DNUI_SampleApp_ProcessEvent_2:
+   \   000014   A3           INC     DPTR
+   \   000015   E0           MOVX    A,@DPTR
+   \   000016   90....       MOV     DPTR,#DNUI_SampleApp_NwkState
+   \   000019   F0           MOVX    @DPTR,A
+    104                  if(DNUI_SampleApp_NwkState == DEV_END_DEVICE)
+   \   00001A   6406         XRL     A,#0x6
+   \   00001C   700D         JNZ     ??DNUI_SampleApp_ProcessEvent_3
+    105                  { //--start--ÖÕ¶ËÉè±¸½ÓÊÕÊý¾ÝµÄ´¦ÀíÂß¼­  
+    106                    osal_start_timerEx(task_id,DNUI_SAMPLEAPP_ENDDEVICE_PERIODIC_MSG_EVT,1000);          
+   \   00001E                ; Setup parameters for call to function osal_start_timerEx
+   \   00001E   7CE8         MOV     R4,#-0x18
+   \   000020   7D03         MOV     R5,#0x3
+   \   000022   7A01         MOV     R2,#0x1
+   \   000024   7B00         MOV     R3,#0x0
+   \   000026   A9..         MOV     R1,?V0 + 2
+   \   000028   12....       LCALL   ??osal_start_timerEx?relay
+    107                    //--end--ÖÕ¶ËÉè±¸½ÓÊÕÊý¾ÝµÄ´¦ÀíÂß¼­            
+    108                    
+    109                  } else if(DNUI_SampleApp_NwkState == DEV_ZB_COORD)
+    110                  {//--start--Ð­µ÷Æ÷½ÓÊÕÊý¾ÝµÄ´¦ÀíÂß¼­  
+    111                    
+    112                    
+    113                    //--end--Ð­µ÷Æ÷½ÓÊÕÊý¾ÝµÄ´¦ÀíÂß¼­   
+    114                    
+    115                  }else if(DNUI_SampleApp_NwkState == DEV_ROUTER)
+    116                  {
+    117                    //--start--Â·ÓÉÆ÷½ÓÊÕÊý¾ÝµÄ´¦ÀíÂß¼­  
+    118                    
+    119                    
+    120                    //--end--Â·ÓÉÆ÷½ÓÊÕÊý¾ÝµÄ´¦ÀíÂß¼­          
+    121                  }        
+    122                  break;
+    123                default:
+    124                  break;
+    125                }      
+    126                osal_msg_deallocate( (uint8 *)MSGpkt );      
+   \                     ??DNUI_SampleApp_ProcessEvent_3:
+   \   00002B                ; Setup parameters for call to function osal_msg_deallocate
+   \   00002B   AA..         MOV     R2,?V0 + 0
+   \   00002D   AB..         MOV     R3,?V0 + 1
+   \   00002F   12....       LCALL   ??osal_msg_deallocate?relay
+    127                MSGpkt = (afIncomingMSGPacket_t *)osal_msg_receive( DNUI_SampleAppTaskID);
+   \   000032                ; Setup parameters for call to function osal_msg_receive
+   \   000032   90....       MOV     DPTR,#DNUI_SampleAppTaskID
+   \   000035   E0           MOVX    A,@DPTR
+   \   000036   F9           MOV     R1,A
+   \                     ??DNUI_SampleApp_ProcessEvent_1:
+   \   000037   12....       LCALL   ??osal_msg_receive?relay
+   \   00003A   8A..         MOV     ?V0 + 0,R2
+   \   00003C   8B..         MOV     ?V0 + 1,R3
+   \   00003E   E5..         MOV     A,?V0 + 0
+   \   000040   45..         ORL     A,?V0 + 1
+   \   000042   6046         JZ      ??DNUI_SampleApp_ProcessEvent_4
+   \   000044   85..82       MOV     DPL,?V0 + 0
+   \   000047   85..83       MOV     DPH,?V0 + 1
+   \   00004A   E0           MOVX    A,@DPTR
+   \   00004B   24E6         ADD     A,#-0x1a
+   \   00004D   6006         JZ      ??DNUI_SampleApp_ProcessEvent_5
+   \   00004F   2449         ADD     A,#0x49
+   \   000051   60C1         JZ      ??DNUI_SampleApp_ProcessEvent_2
+   \   000053   80D6         SJMP    ??DNUI_SampleApp_ProcessEvent_3
+   \                     ??DNUI_SampleApp_ProcessEvent_5:
+   \   000055   90....       MOV     DPTR,#DNUI_SampleApp_NwkState
+   \   000058   E0           MOVX    A,@DPTR
+   \   000059   6409         XRL     A,#0x9
+   \   00005B   70CE         JNZ     ??DNUI_SampleApp_ProcessEvent_3
+   \   00005D                ; Setup parameters for call to function HalUARTWrite
+   \   00005D   E5..         MOV     A,?V0 + 0
+   \   00005F   2420         ADD     A,#0x20
+   \   000061   F582         MOV     DPL,A
+   \   000063   E5..         MOV     A,?V0 + 1
+   \   000065   3400         ADDC    A,#0x0
+   \   000067   F583         MOV     DPH,A
+   \   000069   E0           MOVX    A,@DPTR
+   \   00006A   24FF         ADD     A,#-0x1
+   \   00006C   FC           MOV     R4,A
+   \   00006D   A3           INC     DPTR
+   \   00006E   E0           MOVX    A,@DPTR
+   \   00006F   34FF         ADDC    A,#-0x1
+   \   000071   FD           MOV     R5,A
+   \   000072   E5..         MOV     A,?V0 + 0
+   \   000074   2422         ADD     A,#0x22
+   \   000076   F582         MOV     DPL,A
+   \   000078   E5..         MOV     A,?V0 + 1
+   \   00007A   3400         ADDC    A,#0x0
+   \   00007C   F583         MOV     DPH,A
+   \   00007E   E0           MOVX    A,@DPTR
+   \   00007F   FA           MOV     R2,A
+   \   000080   A3           INC     DPTR
+   \   000081   E0           MOVX    A,@DPTR
+   \   000082   FB           MOV     R3,A
+   \   000083   7900         MOV     R1,#0x0
+   \   000085   12....       LCALL   ??HalUARTWrite?relay
+   \   000088   80A1         SJMP    ??DNUI_SampleApp_ProcessEvent_3
+    128              }   
+    129              return (events ^ SYS_EVENT_MSG);
+   \                     ??DNUI_SampleApp_ProcessEvent_4:
+   \   00008A   EE           MOV     A,R6
+   \   00008B   FA           MOV     R2,A
+   \   00008C   EF           MOV     A,R7
+   \   00008D   6480         XRL     A,#0x80
+   \                     ??DNUI_SampleApp_ProcessEvent_6:
+   \   00008F   FB           MOV     R3,A
+   \   000090   8046         SJMP    ??DNUI_SampleApp_ProcessEvent_7
+    130            } 
+    131            
+    132             if ( events & DNUI_SAMPLEAPP_ENDDEVICE_PERIODIC_MSG_EVT )
+   \                     ??DNUI_SampleApp_ProcessEvent_0:
+   \   000092   EE           MOV     A,R6
+   \   000093   A2E0         MOV     C,0xE0 /* A   */.0
+   \   000095   503D         JNC     ??DNUI_SampleApp_ProcessEvent_8
+    133              {  
+    134                ret = SmartUltra_GetVal(buf,&len);
+   \   000097                ; Setup parameters for call to function SmartUltra_GetVal
+   \   000097   7C..         MOV     R4,#len & 0xff
+   \   000099   7D..         MOV     R5,#(len >> 8) & 0xff
+   \   00009B   7A..         MOV     R2,#buf & 0xff
+   \   00009D   7B..         MOV     R3,#(buf >> 8) & 0xff
+   \   00009F   12....       LCALL   ??SmartUltra_GetVal?relay
+   \   0000A2   E9           MOV     A,R1
+   \   0000A3   90....       MOV     DPTR,#`ret`
+   \   0000A6   F0           MOVX    @DPTR,A
+    135                uint8 distrence=*buf;
+    136                if(distrence<15)
+   \   0000A7   90....       MOV     DPTR,#buf
+   \   0000AA   E0           MOVX    A,@DPTR
+   \   0000AB   C3           CLR     C
+   \   0000AC   940F         SUBB    A,#0xf
+   \   0000AE   5010         JNC     ??DNUI_SampleApp_ProcessEvent_9
+    137                {
+    138                   HalUARTWrite(0,buf,len);
+   \   0000B0                ; Setup parameters for call to function HalUARTWrite
+   \   0000B0   90....       MOV     DPTR,#len
+   \   0000B3   E0           MOVX    A,@DPTR
+   \   0000B4   FC           MOV     R4,A
+   \   0000B5   7D00         MOV     R5,#0x0
+   \   0000B7   7A..         MOV     R2,#buf & 0xff
+   \   0000B9   7B..         MOV     R3,#(buf >> 8) & 0xff
+   \   0000BB   7900         MOV     R1,#0x0
+   \   0000BD   12....       LCALL   ??HalUARTWrite?relay
+    139                }
+    140          //     ret = SmartUltra_GetVal(buf,&len);
+    141          //     if(ret == TEMPERATURE_GET_OK)   
+    142          //        AF_DataRequest( &Coor_Addr, //
+    143          //                            &DNUI_SampleApp_epDesc,
+    144          //                            DNUI_SAMPLEAPP_DATATEST_CLUSTER_ID,
+    145          //                            3, //Lab6
+    146          //                            buf,
+    147          //                            &DNUI_SampleApp_TransID,
+    148          //                            AF_DISCV_ROUTE,
+    149          //                            AF_DEFAULT_RADIUS );
+    150                  osal_start_timerEx( task_id, DNUI_SAMPLEAPP_ENDDEVICE_PERIODIC_MSG_EVT,1000);    
+   \                     ??DNUI_SampleApp_ProcessEvent_9:
+   \   0000C0                ; Setup parameters for call to function osal_start_timerEx
+   \   0000C0   7CE8         MOV     R4,#-0x18
+   \   0000C2   7D03         MOV     R5,#0x3
+   \   0000C4   7A01         MOV     R2,#0x1
+   \   0000C6   7B00         MOV     R3,#0x0
+   \   0000C8   A9..         MOV     R1,?V0 + 2
+   \   0000CA   12....       LCALL   ??osal_start_timerEx?relay
+    151              return (events ^ DNUI_SAMPLEAPP_ENDDEVICE_PERIODIC_MSG_EVT);
+   \   0000CD   EE           MOV     A,R6
+   \   0000CE   6401         XRL     A,#0x1
+   \   0000D0   FA           MOV     R2,A
+   \   0000D1   EF           MOV     A,R7
+   \   0000D2   80BB         SJMP    ??DNUI_SampleApp_ProcessEvent_6
+    152             }
+    153            return 0;
+   \                     ??DNUI_SampleApp_ProcessEvent_8:
+   \   0000D4   7A00         MOV     R2,#0x0
+   \   0000D6   7B00         MOV     R3,#0x0
+   \                     ??DNUI_SampleApp_ProcessEvent_7:
+   \   0000D8   7F06         MOV     R7,#0x6
+   \   0000DA   02....       LJMP    ?BANKED_LEAVE_XDATA
+    154          }
+
+   \                                 In  segment XDATA_ID, align 1, keep-with-next
+   \                     `?<Initializer for DNUI_SampleApp_ClusterIDS>`:
+   \   000000   0100         DW 1
+
+   \                                 In  segment XDATA_ID, align 1, keep-with-next
+   \                     `?<Initializer for DNUI_Sample_SimpleDesc>`:
+   \   000000   1E           DB 30
+   \   000001   090F         DW 3849
+   \   000003   0000         DW 0
+   \   000005   00           DB 0
+   \   000006   01           DB 1
+   \   000007   ....         DW DNUI_SampleApp_ClusterIDS
+   \   000009   01           DB 1
+   \   00000A   ....         DW DNUI_SampleApp_ClusterIDS
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??DNUI_SampleApp_Init?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    DNUI_SampleApp_Init
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??DNUI_SampleApp_ProcessEvent?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    DNUI_SampleApp_ProcessEvent
+    155          
+    156          
+    157             
+
+   Maximum stack usage in bytes:
+
+     Function                    ISTACK PSTACK XSTACK
+     --------                    ------ ------ ------
+     DNUI_SampleApp_Init             0      0      9
+       -> afRegister                 0      0     18
+       -> UartInit                   0      0     18
+     DNUI_SampleApp_ProcessEvent     0      0     14
+       -> osal_msg_receive           0      0     28
+       -> osal_start_timerEx         0      0     28
+       -> osal_msg_deallocate        0      0     28
+       -> osal_msg_receive           0      0     28
+       -> HalUARTWrite               0      0     28
+       -> SmartUltra_GetVal          0      0     28
+       -> HalUARTWrite               0      0     28
+       -> osal_start_timerEx         0      0     28
+
+
+   Segment part sizes:
+
+     Function/Label                               Bytes
+     --------------                               -----
+     DNUI_SampleApp_ClusterIDS                       2
+     DNUI_Sample_SimpleDesc                         12
+     DNUI_SampleAppTaskID                            1
+     DNUI_SampleApp_NwkState                         1
+     DNUI_SampleApp_TransID                          1
+     Broadcast_Addr                                 12
+     Coor_Addr                                      12
+     DNUI_SampleApp_epDesc                           6
+     buf                                            10
+     ret                                             1
+     len                                             1
+     DNUI_SampleApp_Init                            84
+     DNUI_SampleApp_ProcessEvent                   221
+     ?<Initializer for DNUI_SampleApp_ClusterIDS>    2
+     ?<Initializer for DNUI_Sample_SimpleDesc>      12
+     ??DNUI_SampleApp_Init?relay                     6
+     ??DNUI_SampleApp_ProcessEvent?relay             6
+
+ 
+ 305 bytes in segment BANKED_CODE
+  12 bytes in segment BANK_RELAYS
+  14 bytes in segment XDATA_I
+  14 bytes in segment XDATA_ID
+  45 bytes in segment XDATA_Z
+ 
+ 331 bytes of CODE  memory
+  59 bytes of XDATA memory
+
+Errors: none
+Warnings: none

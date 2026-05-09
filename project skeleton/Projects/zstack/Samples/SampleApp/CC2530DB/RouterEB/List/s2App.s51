@@ -1,0 +1,1349 @@
+///////////////////////////////////////////////////////////////////////////////
+//                                                                            /
+// IAR C/C++ Compiler V8.10.1.10194/W32 for 8051        24/Aug/2016  08:24:00 /
+// Copyright 2004-2011 IAR Systems AB.                                        /
+//                                                                            /
+//    Core               =  plain                                             /
+//    Code model         =  banked                                            /
+//    Data model         =  large                                             /
+//    Calling convention =  xdata reentrant                                   /
+//    Constant location  =  data_rom                                          /
+//    Dptr setup         =  1,16                                              /
+//    Source file        =  D:\s2\Projects\zstack\Samples\SampleApp\Source\s2 /
+//                          App.c                                             /
+//    Command line       =  -f D:\s2\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\Tools\CC2530DB\f8wRouter.cfg          /
+//                          (-DCPU32MHZ -DROOT=__near_func                    /
+//                          -DMAC_CFG_APP_PENDING_QUEUE=TRUE                  /
+//                          -DMAC_CFG_TX_DATA_MAX=5 -DMAC_CFG_TX_MAX=8        /
+//                          -DMAC_CFG_RX_MAX=5 -DRTR_NWK) -f                  /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\Tools\CC2530DB\f8wConfig.cfg             /
+//                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0     /
+//                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00000800         /
+//                          -DZDAPP_CONFIG_PAN_ID=0x1234                      /
+//                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_M /
+//                          ASK=0x007F -DBEACON_REQUEST_DELAY=100             /
+//                          -DBEACON_REQ_DELAY_MASK=0x00FF                    /
+//                          -DLINK_STATUS_JITTER_MASK=0x007F                  /
+//                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_P /
+//                          OLLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7           /
+//                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3   /
+//                          -DNWK_MAX_DATA_RETRIES=2                          /
+//                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9        /
+//                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40          /
+//                          -DNWK_MAX_BINDING_ENTRIES=4                       /
+//                          -DMAX_BINDING_CLUSTER_IDS=4                       /
+//                          "-DDEFAULT_KEY={0x01, 0x03, 0x05, 0x07, 0x09,     /
+//                          0x0B, 0x0D, 0x0F, 0x00, 0x02, 0x04, 0x06, 0x08,   /
+//                          0x0A, 0x0C, 0x0D}" -DMAC_MAX_FRAME_SIZE=116       /
+//                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const    /
+//                          __code" -DGENERIC=__generic                       /
+//                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000       /
+//                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)  /
+//                          -DREJOIN_POLL_RATE=440 D:\s2\Projects\zstack\Samp /
+//                          les\SampleApp\Source\s2App.c -D ZTOOL_P1 -lC      /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          RouterEB\List\ -lA D:\s2\Projects\zstack\Samples\ /
+//                          SampleApp\CC2530DB\RouterEB\List\                 /
+//                          --diag_suppress Pe001,Pa010 -o                    /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          RouterEB\Obj\ -e --no_code_motion --debug         /
+//                          --core=plain --dptr=16,1 --data_model=large       /
+//                          --code_model=banked --calling_convention=xdata_re /
+//                          entrant --place_constants=data_rom                /
+//                          --nr_virtual_regs 16 -I                           /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                           -I D:\s2\Projects\zstack\Samples\SampleApp\CC253 /
+//                          0DB\..\Source\ -I D:\s2\Projects\zstack\Samples\S /
+//                          ampleApp\CC2530DB\..\..\..\ZMain\TI2530DB\ -I     /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\hal\include\ -I         /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\hal\target\CC2530EB\    /
+//                          -I D:\s2\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\include\ -I      /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\mac\high_level\ -I      /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\mac\low_level\srf04\    /
+//                          -I D:\s2\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\low_level\srf04\ /
+//                          single_chip\ -I D:\s2\Projects\zstack\Samples\Sam /
+//                          pleApp\CC2530DB\..\..\..\..\..\Components\mt\ -I  /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\osal\include\ -I        /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\services\saddr\ -I      /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\services\sdata\ -I      /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\stack\af\ -I            /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\stack\nwk\ -I           /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\stack\sapi\ -I          /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\stack\sec\ -I           /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\stack\sys\ -I           /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\stack\zdo\ -I           /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\zmac\ -I                /
+//                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          ..\..\..\..\..\Components\zmac\f8w\ -Ohz          /
+//                          --require_prototypes                              /
+//    List file          =  D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\ /
+//                          RouterEB\List\s2App.s51                           /
+//                                                                            /
+//                                                                            /
+///////////////////////////////////////////////////////////////////////////////
+
+        NAME s2App
+
+        RTMODEL "__SystemLibrary", "CLib"
+        RTMODEL "__calling_convention", "xdata_reentrant"
+        RTMODEL "__code_model", "banked"
+        RTMODEL "__core", "plain"
+        RTMODEL "__data_model", "large"
+        RTMODEL "__dptr_size", "16"
+        RTMODEL "__extended_stack", "disabled"
+        RTMODEL "__location_for_constants", "data"
+        RTMODEL "__number_of_dptrs", "1"
+        RTMODEL "__rt_version", "1"
+
+        RSEG DOVERLAY:DATA:NOROOT(0)
+        RSEG IOVERLAY:IDATA:NOROOT(0)
+        RSEG ISTACK:IDATA:NOROOT(0)
+        RSEG PSTACK:XDATA:NOROOT(0)
+        RSEG XSTACK:XDATA:NOROOT(0)
+
+        EXTERN ?ALLOC_XSTACK8
+        EXTERN ?BANKED_ENTER_XDATA
+        EXTERN ?BANKED_LEAVE_XDATA
+        EXTERN ?BDISPATCH
+        EXTERN ?DEALLOC_XSTACK8
+        EXTERN ?PUSH_XSTACK_I_ONE
+        EXTERN ?PUSH_XSTACK_I_TWO
+        EXTERN ?V0
+        EXTERN ?XSP
+        EXTERN ?XSTACK_DISP0_8
+        EXTERN __INIT_XDATA_I
+        EXTERN __INIT_XDATA_Z
+
+        PUBLIC ??S2APP_EndSendPeriodicMsg?relay
+        FUNCTION ??S2APP_EndSendPeriodicMsg?relay,0203H
+        PUBLIC ??S2App_Init?relay
+        FUNCTION ??S2App_Init?relay,0203H
+        PUBLIC ??S2App_ProcessEvent?relay
+        FUNCTION ??S2App_ProcessEvent?relay,0203H
+        PUBLIC ??UartCallback?relay
+        FUNCTION ??UartCallback?relay,0203H
+        PUBLIC S2APP_ClusterIDS
+        PUBLIC S2APP_EndSendPeriodicMsg
+        FUNCTION S2APP_EndSendPeriodicMsg,021203H
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        LOCFRAME XSTACK, 19, STACK
+        PUBLIC S2APP_Periodic_DstAddr
+        PUBLIC S2APP_SimpleDesc
+        PUBLIC S2AppTaskID
+        PUBLIC S2App_Init
+        FUNCTION S2App_Init,021203H
+        ARGFRAME XSTACK, 0, STACK
+        LOCFRAME XSTACK, 9, STACK
+        PUBLIC S2App_NwkState
+        PUBLIC S2App_ProcessEvent
+        FUNCTION S2App_ProcessEvent,021203H
+        ARGFRAME XSTACK, 0, STACK
+        LOCFRAME XSTACK, 12, STACK
+        PUBLIC S2App_TransID
+        PUBLIC S2App_epDesc
+        PUBLIC UartCallback
+        FUNCTION UartCallback,021603H
+        ARGFRAME XSTACK, 0, STACK
+        LOCFRAME XSTACK, 142, STACK
+        PUBWEAK _A_P1
+        
+        CFI Names cfiNames0
+        CFI StackFrame CFA_SP SP IDATA
+        CFI StackFrame CFA_PSP16 PSP16 XDATA
+        CFI StackFrame CFA_XSP16 XSP16 XDATA
+        CFI StaticOverlayFrame CFA_IOVERLAY IOVERLAY
+        CFI StaticOverlayFrame CFA_DOVERLAY DOVERLAY
+        CFI Resource `PSW.CY`:1, `B.BR0`:1, `B.BR1`:1, `B.BR2`:1, `B.BR3`:1
+        CFI Resource `B.BR4`:1, `B.BR5`:1, `B.BR6`:1, `B.BR7`:1, `VB.BR8`:1
+        CFI Resource `VB.BR9`:1, `VB.BR10`:1, `VB.BR11`:1, `VB.BR12`:1
+        CFI Resource `VB.BR13`:1, `VB.BR14`:1, `VB.BR15`:1, VB:8, B:8, A:8
+        CFI Resource PSW:8, DPL0:8, DPH0:8, R0:8, R1:8, R2:8, R3:8, R4:8, R5:8
+        CFI Resource R6:8, R7:8, V0:8, V1:8, V2:8, V3:8, V4:8, V5:8, V6:8, V7:8
+        CFI Resource V8:8, V9:8, V10:8, V11:8, V12:8, V13:8, V14:8, V15:8, SP:8
+        CFI Resource PSPH:8, PSPL:8, PSP16:16, XSPH:8, XSPL:8, XSP16:16
+        CFI VirtualResource ?RET:24
+        CFI Resource ?BRET_EXT:8
+        CFI VirtualResource ?RET_HIGH:8, ?RET_LOW:8
+        CFI ResourceParts PSP16 PSPH, PSPL
+        CFI ResourceParts XSP16 XSPH, XSPL
+        CFI ResourceParts ?RET ?BRET_EXT, ?RET_HIGH, ?RET_LOW
+        CFI EndNames cfiNames0
+        
+        CFI Common cfiCommon0 Using cfiNames0
+        CFI CodeAlign 1
+        CFI DataAlign -1
+        CFI ReturnAddress ?RET CODE
+        CFI CFA_DOVERLAY Used
+        CFI CFA_IOVERLAY Used
+        CFI CFA_SP SP+-3
+        CFI CFA_PSP16 PSP16+0
+        CFI CFA_XSP16 XSP16+0
+        CFI `PSW.CY` SameValue
+        CFI `B.BR0` SameValue
+        CFI `B.BR1` SameValue
+        CFI `B.BR2` SameValue
+        CFI `B.BR3` SameValue
+        CFI `B.BR4` SameValue
+        CFI `B.BR5` SameValue
+        CFI `B.BR6` SameValue
+        CFI `B.BR7` SameValue
+        CFI `VB.BR8` SameValue
+        CFI `VB.BR9` SameValue
+        CFI `VB.BR10` SameValue
+        CFI `VB.BR11` SameValue
+        CFI `VB.BR12` SameValue
+        CFI `VB.BR13` SameValue
+        CFI `VB.BR14` SameValue
+        CFI `VB.BR15` SameValue
+        CFI VB SameValue
+        CFI B Undefined
+        CFI A Undefined
+        CFI PSW SameValue
+        CFI DPL0 SameValue
+        CFI DPH0 SameValue
+        CFI R0 Undefined
+        CFI R1 Undefined
+        CFI R2 Undefined
+        CFI R3 Undefined
+        CFI R4 Undefined
+        CFI R5 Undefined
+        CFI R6 SameValue
+        CFI R7 SameValue
+        CFI V0 SameValue
+        CFI V1 SameValue
+        CFI V2 SameValue
+        CFI V3 SameValue
+        CFI V4 SameValue
+        CFI V5 SameValue
+        CFI V6 SameValue
+        CFI V7 SameValue
+        CFI V8 SameValue
+        CFI V9 SameValue
+        CFI V10 SameValue
+        CFI V11 SameValue
+        CFI V12 SameValue
+        CFI V13 SameValue
+        CFI V14 SameValue
+        CFI V15 SameValue
+        CFI PSPH Undefined
+        CFI PSPL Undefined
+        CFI XSPH Undefined
+        CFI XSPL Undefined
+        CFI ?RET Concat
+        CFI ?BRET_EXT Frame(CFA_SP, 3)
+        CFI ?RET_HIGH Frame(CFA_SP, 2)
+        CFI ?RET_LOW Frame(CFA_SP, 1)
+        CFI EndCommon cfiCommon0
+        
+afRegister          SYMBOL "afRegister"
+UartInit            SYMBOL "UartInit"
+osal_msg_receive    SYMBOL "osal_msg_receive"
+HalUARTWrite        SYMBOL "HalUARTWrite"
+osal_msg_deallocate SYMBOL "osal_msg_deallocate"
+osal_start_timerEx  SYMBOL "osal_start_timerEx"
+AF_DataRequest      SYMBOL "AF_DataRequest"
+Hal_UART_RxBufLen   SYMBOL "Hal_UART_RxBufLen"
+memset              SYMBOL "memset"
+HalUARTRead         SYMBOL "HalUARTRead"
+??AF_DataRequest?relay SYMBOL "?relay", AF_DataRequest
+??HalUARTRead?relay SYMBOL "?relay", HalUARTRead
+??HalUARTWrite?relay SYMBOL "?relay", HalUARTWrite
+??Hal_UART_RxBufLen?relay SYMBOL "?relay", Hal_UART_RxBufLen
+??UartInit?relay    SYMBOL "?relay", UartInit
+??afRegister?relay  SYMBOL "?relay", afRegister
+??memset?relay      SYMBOL "?relay", memset
+??osal_msg_deallocate?relay SYMBOL "?relay", osal_msg_deallocate
+??osal_msg_receive?relay SYMBOL "?relay", osal_msg_receive
+??osal_start_timerEx?relay SYMBOL "?relay", osal_start_timerEx
+S2APP_EndSendPeriodicMsg SYMBOL "S2APP_EndSendPeriodicMsg"
+??S2APP_EndSendPeriodicMsg?relay SYMBOL "?relay", S2APP_EndSendPeriodicMsg
+S2App_Init          SYMBOL "S2App_Init"
+??S2App_Init?relay  SYMBOL "?relay", S2App_Init
+S2App_ProcessEvent  SYMBOL "S2App_ProcessEvent"
+??S2App_ProcessEvent?relay SYMBOL "?relay", S2App_ProcessEvent
+UartCallback        SYMBOL "UartCallback"
+??UartCallback?relay SYMBOL "?relay", UartCallback
+
+        EXTERN afRegister
+        FUNCTION afRegister,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 9, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN UartInit
+        FUNCTION UartInit,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 9, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN osal_msg_receive
+        FUNCTION osal_msg_receive,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN HalUARTWrite
+        FUNCTION HalUARTWrite,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN osal_msg_deallocate
+        FUNCTION osal_msg_deallocate,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN osal_start_timerEx
+        FUNCTION osal_start_timerEx,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN AF_DataRequest
+        FUNCTION AF_DataRequest,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 19, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN Hal_UART_RxBufLen
+        FUNCTION Hal_UART_RxBufLen,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 140, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN memset
+        FUNCTION memset,010202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 142, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN HalUARTRead
+        FUNCTION HalUARTRead,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 140, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN ??AF_DataRequest?relay
+        FUNCTION ??AF_DataRequest?relay,00H
+        EXTERN ??HalUARTRead?relay
+        FUNCTION ??HalUARTRead?relay,00H
+        EXTERN ??HalUARTWrite?relay
+        FUNCTION ??HalUARTWrite?relay,00H
+        EXTERN ??Hal_UART_RxBufLen?relay
+        FUNCTION ??Hal_UART_RxBufLen?relay,00H
+        EXTERN ??UartInit?relay
+        FUNCTION ??UartInit?relay,00H
+        EXTERN ??afRegister?relay
+        FUNCTION ??afRegister?relay,00H
+        EXTERN ??memset?relay
+        FUNCTION ??memset?relay,00H
+        EXTERN ??osal_msg_deallocate?relay
+        FUNCTION ??osal_msg_deallocate?relay,00H
+        EXTERN ??osal_msg_receive?relay
+        FUNCTION ??osal_msg_receive?relay,00H
+        EXTERN ??osal_start_timerEx?relay
+        FUNCTION ??osal_start_timerEx?relay,00H
+
+// D:\s2\Projects\zstack\Samples\SampleApp\Source\s2App.c
+//    1 #include "iocc2530.h"
+
+        ASEGN SFR_AN:DATA:NOROOT,090H
+// union <unnamed> volatile __sfr _A_P1
+_A_P1:
+        DATA8
+        DS 1
+//    2 #include "AF.h"
+//    3 #include "s2app.h"
+//    4 #include "OnBoard.h"
+//    5 #include "string.h"
+//    6 #include "hal_uart.h"
+//    7 #include "OSAL.h"
+//    8 #include "ZGlobals.h"
+//    9 #include "aps_groups.h"
+//   10 #include "ZDApp.h"
+//   11 #include "OnBoard.h"
+//   12 /* HAL */
+//   13 #include "hal_lcd.h"
+//   14 #include "hal_led.h"
+//   15 #include "hal_key.h"
+//   16 
+//   17 
+//   18 //led1 ----  P1_0
+//   19 //led2 ----  P1_1
+//   20 
+
+        RSEG XDATA_I:XDATA:NOROOT(0)
+//   21 cId_t S2APP_ClusterIDS[S2APP_CLUSTER_NUM] = 
+S2APP_ClusterIDS:
+        DATA32
+        DS 4
+        REQUIRE `?<Initializer for S2APP_ClusterIDS>`
+        REQUIRE __INIT_XDATA_I
+//   22 {
+//   23   S2APP_LEDOFF_CLUSTER_ID,
+//   24   S2APP_LEDON_CLUSTER_ID
+//   25 };
+//   26 
+
+        RSEG XDATA_I:XDATA:NOROOT(0)
+//   27 SimpleDescriptionFormat_t  S2APP_SimpleDesc = 
+S2APP_SimpleDesc:
+        DATA8
+        DS 12
+        REQUIRE `?<Initializer for S2APP_SimpleDesc>`
+        REQUIRE __INIT_XDATA_I
+//   28 {
+//   29   S2APP_ENDPOINT,
+//   30   S2APP_PROFILE_ID,
+//   31   S2APP_DEVICE_ID,
+//   32   S2APP_DEVICE_VER,
+//   33   0,
+//   34   S2APP_CLUSTER_NUM,
+//   35   (cId_t*)S2APP_ClusterIDS,
+//   36   S2APP_CLUSTER_NUM,
+//   37   (cId_t*)S2APP_ClusterIDS
+//   38 };
+//   39 
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   40 uint8 S2AppTaskID;
+S2AppTaskID:
+        DS 1
+        REQUIRE __INIT_XDATA_Z
+//   41 
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   42 devStates_t S2App_NwkState;  //保存网络状态
+S2App_NwkState:
+        DS 1
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   43 uint8 S2App_TransID;            //保存消息ID
+S2App_TransID:
+        DS 1
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   44 afAddrType_t S2APP_Periodic_DstAddr;   //上传数据地址
+S2APP_Periodic_DstAddr:
+        DS 12
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   45 endPointDesc_t S2App_epDesc;     //端点描述符
+S2App_epDesc:
+        DS 6
+        REQUIRE __INIT_XDATA_Z
+//   46 
+//   47 
+//   48 
+//   49 void S2App_Init( uint8 task_id );
+//   50 uint16 S2App_ProcessEvent( uint8 task_id, uint16 events );
+//   51 void UartCallback(uint8 port,uint8 event);
+//   52 void S2APP_EndSendPeriodicMsg(void);
+//   53 
+//   54 
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//   55 void S2App_Init( uint8 task_id )
+S2App_Init:
+        CFI Block cfiBlock0 Using cfiCommon0
+        CFI Function S2App_Init
+        CODE
+//   56 {
+        FUNCALL S2App_Init, afRegister
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 9, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 9, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL S2App_Init, UartInit
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 9, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 9, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        MOV     A,#-0x9
+        LCALL   ?BANKED_ENTER_XDATA
+        CFI DPH0 load(1, XDATA, add(CFA_XSP16, literal(-1)))
+        CFI DPL0 load(1, XDATA, add(CFA_XSP16, literal(-2)))
+        CFI ?BRET_EXT load(1, XDATA, add(CFA_XSP16, literal(-3)))
+        CFI ?RET_HIGH load(1, XDATA, add(CFA_XSP16, literal(-4)))
+        CFI ?RET_LOW load(1, XDATA, add(CFA_XSP16, literal(-5)))
+        CFI R7 load(1, XDATA, add(CFA_XSP16, literal(-6)))
+        CFI V0 load(1, XDATA, add(CFA_XSP16, literal(-7)))
+        CFI VB load(1, XDATA, add(CFA_XSP16, literal(-8)))
+        CFI R6 load(1, XDATA, add(CFA_XSP16, literal(-9)))
+        CFI CFA_SP SP+0
+        CFI CFA_XSP16 add(XSP16, 9)
+        ; Saved register size: 9
+        ; Auto size: 0
+        MOV     A,R1
+//   57   S2AppTaskID = task_id;
+        MOV     DPTR,#S2AppTaskID
+        MOVX    @DPTR,A
+//   58   S2App_NwkState = DEV_INIT;
+        MOV     DPTR,#S2App_NwkState
+        MOV     A,#0x1
+        MOVX    @DPTR,A
+//   59   S2App_TransID = 0;
+        MOV     DPTR,#S2App_TransID
+        CLR     A
+        MOVX    @DPTR,A
+//   60   //设置目标地址
+//   61   S2APP_Periodic_DstAddr.addrMode = (afAddrMode_t) Addr16Bit;
+        MOV     DPTR,#S2APP_Periodic_DstAddr + 8
+        MOV     A,#0x2
+        MOVX    @DPTR,A
+//   62   S2APP_Periodic_DstAddr.endPoint = S2APP_ENDPOINT;
+        INC     DPTR
+        MOV     A,#0x1e
+        MOVX    @DPTR,A
+//   63   S2APP_Periodic_DstAddr.addr.shortAddr = 0x0;
+        MOV     DPTR,#S2APP_Periodic_DstAddr
+        CLR     A
+        MOVX    @DPTR,A
+        INC     DPTR
+        MOVX    @DPTR,A
+//   64   
+//   65   S2App_epDesc.endPoint = S2APP_ENDPOINT;   
+        MOV     DPTR,#S2App_epDesc
+        MOV     A,#0x1e
+        MOVX    @DPTR,A
+//   66   S2App_epDesc.task_id = &S2AppTaskID;
+        INC     DPTR
+        MOV     A,#S2AppTaskID & 0xff
+        MOVX    @DPTR,A
+        INC     DPTR
+        MOV     A,#(S2AppTaskID >> 8) & 0xff
+        MOVX    @DPTR,A
+//   67   S2App_epDesc.latencyReq = noLatencyReqs;
+        MOV     DPTR,#S2App_epDesc + 5
+        CLR     A
+        MOVX    @DPTR,A
+//   68   S2App_epDesc.simpleDesc = (SimpleDescriptionFormat_t*)&S2APP_SimpleDesc;
+        MOV     DPTR,#S2App_epDesc + 3
+        MOV     A,#S2APP_SimpleDesc & 0xff
+        MOVX    @DPTR,A
+        INC     DPTR
+        MOV     A,#(S2APP_SimpleDesc >> 8) & 0xff
+        MOVX    @DPTR,A
+//   69   afRegister(&S2App_epDesc);
+        ; Setup parameters for call to function afRegister
+        MOV     R2,#S2App_epDesc & 0xff
+        MOV     R3,#(S2App_epDesc >> 8) & 0xff
+        LCALL   ??afRegister?relay
+//   70   UartInit(UartCallback);
+        ; Setup parameters for call to function UartInit
+        MOV     R2,#??UartCallback?relay & 0xff
+        MOV     R3,#(??UartCallback?relay >> 8) & 0xff
+        LCALL   ??UartInit?relay
+//   71   //osal_start_timerEx(S2AppTaskID,S2APP_LED_PERIODIC_MSG_EVT,2000);
+//   72 }
+        MOV     R7,#0x1
+        LJMP    ?BANKED_LEAVE_XDATA
+        CFI EndBlock cfiBlock0
+//   73 
+//   74 
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//   75 uint16 S2App_ProcessEvent( uint8 task_id, uint16 events )
+S2App_ProcessEvent:
+        CFI Block cfiBlock1 Using cfiCommon0
+        CFI Function S2App_ProcessEvent
+        CODE
+//   76 {
+        FUNCALL S2App_ProcessEvent, osal_msg_receive
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 12, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL S2App_ProcessEvent, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 12, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL S2App_ProcessEvent, osal_msg_deallocate
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 12, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL S2App_ProcessEvent, osal_msg_receive
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 12, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL S2App_ProcessEvent, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 12, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL S2App_ProcessEvent, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 12, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL S2App_ProcessEvent, osal_start_timerEx
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 12, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL S2App_ProcessEvent, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 12, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL S2App_ProcessEvent, S2APP_EndSendPeriodicMsg
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 12, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL S2App_ProcessEvent, osal_start_timerEx
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 12, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 12, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        MOV     A,#-0xc
+        LCALL   ?BANKED_ENTER_XDATA
+        CFI DPH0 load(1, XDATA, add(CFA_XSP16, literal(-1)))
+        CFI DPL0 load(1, XDATA, add(CFA_XSP16, literal(-2)))
+        CFI ?BRET_EXT load(1, XDATA, add(CFA_XSP16, literal(-3)))
+        CFI ?RET_HIGH load(1, XDATA, add(CFA_XSP16, literal(-4)))
+        CFI ?RET_LOW load(1, XDATA, add(CFA_XSP16, literal(-5)))
+        CFI R7 load(1, XDATA, add(CFA_XSP16, literal(-6)))
+        CFI V3 load(1, XDATA, add(CFA_XSP16, literal(-7)))
+        CFI V2 load(1, XDATA, add(CFA_XSP16, literal(-8)))
+        CFI V1 load(1, XDATA, add(CFA_XSP16, literal(-9)))
+        CFI V0 load(1, XDATA, add(CFA_XSP16, literal(-10)))
+        CFI VB load(1, XDATA, add(CFA_XSP16, literal(-11)))
+        CFI R6 load(1, XDATA, add(CFA_XSP16, literal(-12)))
+        CFI CFA_SP SP+0
+        CFI CFA_XSP16 add(XSP16, 12)
+        ; Saved register size: 12
+        ; Auto size: 0
+        MOV     A,R2
+        MOV     R6,A
+        MOV     A,R3
+        MOV     R7,A
+//   77   afIncomingMSGPacket_t *MSGpkt;
+//   78   (void)task_id;  // Intentionally unreferenced parameter
+//   79 
+//   80   if ( events & SYS_EVENT_MSG )
+        ANL     A,#0x80
+        JZ      ??S2App_ProcessEvent_0
+//   81   {
+//   82     MSGpkt = (afIncomingMSGPacket_t *)osal_msg_receive( S2AppTaskID );
+        ; Setup parameters for call to function osal_msg_receive
+        SJMP    ??S2App_ProcessEvent_1
+//   83     while ( MSGpkt )
+//   84     {
+//   85       switch ( MSGpkt->hdr.event )
+//   86       {
+//   87         case ZDO_STATE_CHANGE:
+//   88         S2App_NwkState = (devStates_t)(MSGpkt->hdr.status);
+//   89         if(S2App_NwkState == DEV_ZB_COORD)
+//   90         {
+//   91           HalUARTWrite(0,"COOR",4);
+//   92         }
+//   93         else if(S2App_NwkState == DEV_ROUTER)
+//   94         {
+//   95           HalUARTWrite(0,"ROU",3);
+//   96         }
+//   97         else if(S2App_NwkState == DEV_END_DEVICE)
+//   98         {
+//   99           osal_start_timerEx(S2AppTaskID,S2APP_ENDDEVICE_PERIODIC_MSG_EVT,1000);
+//  100           HalUARTWrite(0,"END",3);
+//  101         }
+//  102         else
+//  103         {
+//  104           HalUARTWrite(0,"ERR",3);
+??S2App_ProcessEvent_2:
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0x3
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "ERR">` & 0xff
+        MOV     R3,#(`?<Constant "ERR">` >> 8) & 0xff
+??S2App_ProcessEvent_3:
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+//  105         }
+//  106         
+//  107         break;
+//  108         default:
+//  109           break;
+//  110       }
+//  111       // Release the memory
+//  112       osal_msg_deallocate( (uint8 *)MSGpkt );
+??S2App_ProcessEvent_4:
+        ; Setup parameters for call to function osal_msg_deallocate
+        MOV     R2,?V0 + 0
+        MOV     R3,?V0 + 1
+        LCALL   ??osal_msg_deallocate?relay
+//  113       // Next - if one is available
+//  114       MSGpkt = (afIncomingMSGPacket_t *)osal_msg_receive( S2AppTaskID );
+        ; Setup parameters for call to function osal_msg_receive
+??S2App_ProcessEvent_1:
+        MOV     DPTR,#S2AppTaskID
+        MOVX    A,@DPTR
+        MOV     R1,A
+        LCALL   ??osal_msg_receive?relay
+        MOV     ?V0 + 0,R2
+        MOV     ?V0 + 1,R3
+        MOV     A,?V0 + 0
+        ORL     A,?V0 + 1
+        JZ      ??S2App_ProcessEvent_5
+        MOV     DPL,?V0 + 0
+        MOV     DPH,?V0 + 1
+        MOVX    A,@DPTR
+        XRL     A,#0xd1
+        JNZ     ??S2App_ProcessEvent_4
+        INC     DPTR
+        MOVX    A,@DPTR
+        MOV     DPTR,#S2App_NwkState
+        MOVX    @DPTR,A
+        XRL     A,#0x9
+        JNZ     ??S2App_ProcessEvent_6
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0x4
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "COOR">` & 0xff
+        MOV     R3,#(`?<Constant "COOR">` >> 8) & 0xff
+        SJMP    ??S2App_ProcessEvent_3
+??S2App_ProcessEvent_6:
+        MOVX    A,@DPTR
+        XRL     A,#0x7
+        JNZ     ??S2App_ProcessEvent_7
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0x3
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "ROU">` & 0xff
+        MOV     R3,#(`?<Constant "ROU">` >> 8) & 0xff
+        SJMP    ??S2App_ProcessEvent_3
+??S2App_ProcessEvent_7:
+        MOVX    A,@DPTR
+        XRL     A,#0x6
+        JNZ     ??S2App_ProcessEvent_2
+        ; Setup parameters for call to function osal_start_timerEx
+        MOV     R4,#-0x18
+        MOV     R5,#0x3
+        MOV     R2,#0x1
+        MOV     R3,#0x0
+        MOV     DPTR,#S2AppTaskID
+        MOVX    A,@DPTR
+        MOV     R1,A
+        LCALL   ??osal_start_timerEx?relay
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0x3
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "END">` & 0xff
+        MOV     R3,#(`?<Constant "END">` >> 8) & 0xff
+        SJMP    ??S2App_ProcessEvent_3
+//  115     }
+//  116         // return unprocessed events
+//  117     return (events ^ SYS_EVENT_MSG);
+??S2App_ProcessEvent_5:
+        MOV     A,R6
+        MOV     R2,A
+        MOV     A,R7
+        XRL     A,#0x80
+??S2App_ProcessEvent_8:
+        MOV     R3,A
+        SJMP    ??S2App_ProcessEvent_9
+//  118   }
+//  119   if(events & S2APP_ENDDEVICE_PERIODIC_MSG_EVT)
+??S2App_ProcessEvent_0:
+        MOV     A,R6
+        MOV     C,0xE0 /* A   */.0
+        JNC     ??S2App_ProcessEvent_10
+//  120   {
+//  121     S2APP_EndSendPeriodicMsg();
+        ; Setup parameters for call to function S2APP_EndSendPeriodicMsg
+        LCALL   ??S2APP_EndSendPeriodicMsg?relay
+//  122     osal_start_timerEx(S2AppTaskID,S2APP_ENDDEVICE_PERIODIC_MSG_EVT,1000);
+        ; Setup parameters for call to function osal_start_timerEx
+        MOV     R4,#-0x18
+        MOV     R5,#0x3
+        MOV     R2,#0x1
+        MOV     R3,#0x0
+        MOV     DPTR,#S2AppTaskID
+        MOVX    A,@DPTR
+        MOV     R1,A
+        LCALL   ??osal_start_timerEx?relay
+//  123     return (events ^ S2APP_ENDDEVICE_PERIODIC_MSG_EVT);
+        MOV     A,R6
+        XRL     A,#0x1
+        MOV     R2,A
+        MOV     A,R7
+        SJMP    ??S2App_ProcessEvent_8
+//  124   }
+//  125   return 0;
+??S2App_ProcessEvent_10:
+        MOV     R2,#0x0
+        MOV     R3,#0x0
+        CFI EndBlock cfiBlock1
+??S2App_ProcessEvent_9:
+        REQUIRE ?Subroutine0
+        ; // Fall through to label ?Subroutine0
+//  126 }
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+?Subroutine0:
+        CFI Block cfiBlock2 Using cfiCommon0
+        CFI NoFunction
+        CFI CFA_SP SP+0
+        CFI CFA_XSP16 add(XSP16, 12)
+        CFI VB load(1, XDATA, add(CFA_XSP16, literal(-11)))
+        CFI DPL0 load(1, XDATA, add(CFA_XSP16, literal(-2)))
+        CFI DPH0 load(1, XDATA, add(CFA_XSP16, literal(-1)))
+        CFI R6 load(1, XDATA, add(CFA_XSP16, literal(-12)))
+        CFI R7 load(1, XDATA, add(CFA_XSP16, literal(-6)))
+        CFI V0 load(1, XDATA, add(CFA_XSP16, literal(-10)))
+        CFI V1 load(1, XDATA, add(CFA_XSP16, literal(-9)))
+        CFI V2 load(1, XDATA, add(CFA_XSP16, literal(-8)))
+        CFI V3 load(1, XDATA, add(CFA_XSP16, literal(-7)))
+        CFI ?BRET_EXT load(1, XDATA, add(CFA_XSP16, literal(-3)))
+        CFI ?RET_HIGH load(1, XDATA, add(CFA_XSP16, literal(-4)))
+        CFI ?RET_LOW load(1, XDATA, add(CFA_XSP16, literal(-5)))
+        MOV     R7,#0x4
+        LJMP    ?BANKED_LEAVE_XDATA
+        CFI EndBlock cfiBlock2
+//  127 
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//  128 void S2APP_EndSendPeriodicMsg(void)
+S2APP_EndSendPeriodicMsg:
+        CFI Block cfiBlock3 Using cfiCommon0
+        CFI Function S2APP_EndSendPeriodicMsg
+        CODE
+//  129 {
+        FUNCALL S2APP_EndSendPeriodicMsg, AF_DataRequest
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 19, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 19, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL S2APP_EndSendPeriodicMsg, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 10, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 10, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL S2APP_EndSendPeriodicMsg, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 10, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 10, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        MOV     A,#-0xa
+        LCALL   ?BANKED_ENTER_XDATA
+        CFI DPH0 load(1, XDATA, add(CFA_XSP16, literal(-1)))
+        CFI DPL0 load(1, XDATA, add(CFA_XSP16, literal(-2)))
+        CFI ?BRET_EXT load(1, XDATA, add(CFA_XSP16, literal(-3)))
+        CFI ?RET_HIGH load(1, XDATA, add(CFA_XSP16, literal(-4)))
+        CFI ?RET_LOW load(1, XDATA, add(CFA_XSP16, literal(-5)))
+        CFI R7 load(1, XDATA, add(CFA_XSP16, literal(-6)))
+        CFI V1 load(1, XDATA, add(CFA_XSP16, literal(-7)))
+        CFI V0 load(1, XDATA, add(CFA_XSP16, literal(-8)))
+        CFI VB load(1, XDATA, add(CFA_XSP16, literal(-9)))
+        CFI R6 load(1, XDATA, add(CFA_XSP16, literal(-10)))
+        CFI CFA_SP SP+0
+        CFI CFA_XSP16 add(XSP16, 10)
+        ; Saved register size: 10
+        ; Auto size: 0
+//  130   afStatus_t ret;
+//  131   ret = AF_DataRequest(&S2APP_Periodic_DstAddr,
+//  132                        &S2App_epDesc,
+//  133                        S2APP_LEDOFF_CLUSTER_ID,
+//  134                        5,
+//  135                        "HELLO",
+//  136                        &S2App_TransID,
+//  137                        AF_ACK_REQUEST,
+//  138                        AF_DEFAULT_RADIUS);
+//  139   if(ret == ZSuccess)
+        ; Setup parameters for call to function AF_DataRequest
+        MOV     ?V0 + 0,#0x1e
+        MOV     R0,#?V0 + 0
+        LCALL   ?PUSH_XSTACK_I_ONE
+        CFI CFA_XSP16 add(XSP16, 11)
+        MOV     ?V0 + 0,#S2App_TransID & 0xff
+        MOV     ?V0 + 1,#(S2App_TransID >> 8) & 0xff
+        MOV     R0,#?V0 + 0
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 13)
+        MOV     ?V0 + 0,#`?<Constant "HELLO">` & 0xff
+        MOV     ?V0 + 1,#(`?<Constant "HELLO">` >> 8) & 0xff
+        MOV     R0,#?V0 + 0
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 15)
+        MOV     ?V0 + 0,#0x5
+        MOV     ?V0 + 1,#0x0
+        MOV     R0,#?V0 + 0
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 17)
+        CLR     A
+        MOV     ?V0 + 0,A
+        MOV     R0,#?V0 + 0
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 19)
+        MOV     R1,#0x10
+        MOV     R4,#S2App_epDesc & 0xff
+        MOV     R5,#(S2App_epDesc >> 8) & 0xff
+        MOV     R2,#S2APP_Periodic_DstAddr & 0xff
+        MOV     R3,#(S2APP_Periodic_DstAddr >> 8) & 0xff
+        LCALL   ??AF_DataRequest?relay
+        MOV     A,#0x9
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 10)
+        MOV     A,R1
+        JNZ     ??S2APP_EndSendPeriodicMsg_0
+//  140   {
+//  141     HalUARTWrite(0,"OK",2);
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0x2
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "OK">` & 0xff
+        MOV     R3,#(`?<Constant "OK">` >> 8) & 0xff
+        SJMP    ??S2APP_EndSendPeriodicMsg_1
+//  142   }
+//  143   else
+//  144   {
+//  145     HalUARTWrite(0,"SENDERR",7);
+??S2APP_EndSendPeriodicMsg_0:
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0x7
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "SENDERR">` & 0xff
+        MOV     R3,#(`?<Constant "SENDERR">` >> 8) & 0xff
+??S2APP_EndSendPeriodicMsg_1:
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+//  146   }
+//  147 
+//  148                                       
+//  149 }
+        MOV     R7,#0x2
+        LJMP    ?BANKED_LEAVE_XDATA
+        CFI EndBlock cfiBlock3
+//  150 
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//  151 void UartCallback(uint8 port,uint8 event)
+UartCallback:
+        CFI Block cfiBlock4 Using cfiCommon0
+        CFI Function UartCallback
+        CODE
+//  152 {
+        FUNCALL UartCallback, Hal_UART_RxBufLen
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 140, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 140, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL UartCallback, memset
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 142, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 142, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL UartCallback, HalUARTRead
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 140, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 140, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        MOV     A,#-0xc
+        LCALL   ?BANKED_ENTER_XDATA
+        CFI DPH0 load(1, XDATA, add(CFA_XSP16, literal(-1)))
+        CFI DPL0 load(1, XDATA, add(CFA_XSP16, literal(-2)))
+        CFI ?BRET_EXT load(1, XDATA, add(CFA_XSP16, literal(-3)))
+        CFI ?RET_HIGH load(1, XDATA, add(CFA_XSP16, literal(-4)))
+        CFI ?RET_LOW load(1, XDATA, add(CFA_XSP16, literal(-5)))
+        CFI R7 load(1, XDATA, add(CFA_XSP16, literal(-6)))
+        CFI V3 load(1, XDATA, add(CFA_XSP16, literal(-7)))
+        CFI V2 load(1, XDATA, add(CFA_XSP16, literal(-8)))
+        CFI V1 load(1, XDATA, add(CFA_XSP16, literal(-9)))
+        CFI V0 load(1, XDATA, add(CFA_XSP16, literal(-10)))
+        CFI VB load(1, XDATA, add(CFA_XSP16, literal(-11)))
+        CFI R6 load(1, XDATA, add(CFA_XSP16, literal(-12)))
+        CFI CFA_SP SP+0
+        CFI CFA_XSP16 add(XSP16, 12)
+        ; Saved register size: 12
+        ; Auto size: 128
+        MOV     A,#-0x80
+        LCALL   ?ALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 140)
+//  153   uint16 rxCount;
+//  154   uint8  rxBuf[128];
+//  155   if(event&HAL_UART_RX_TIMEOUT)
+        MOV     A,R2
+        MOV     C,0xE0 /* A   */.2
+        JC      $+5
+        LJMP    ??UartCallback_0 & 0xFFFF
+//  156   {
+//  157     rxCount = Hal_UART_RxBufLen(0);
+        ; Setup parameters for call to function Hal_UART_RxBufLen
+        MOV     R1,#0x0
+        LCALL   ??Hal_UART_RxBufLen?relay
+        MOV     ?V0 + 2,R2
+        MOV     ?V0 + 3,R3
+        MOV     R6,?V0 + 2
+        MOV     R7,?V0 + 3
+//  158     memset(rxBuf,0,128);
+        ; Setup parameters for call to function memset
+        MOV     ?V0 + 2,#-0x80
+        MOV     ?V0 + 3,#0x0
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 142)
+        MOV     R4,#0x0
+        MOV     R5,#0x0
+        MOV     A,#0x2
+        LCALL   ?XSTACK_DISP0_8
+        MOV     R2,DPL
+        MOV     R3,DPH
+        LCALL   ??memset?relay
+        MOV     A,#0x2
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 140)
+//  159     if(rxCount == 4)
+        MOV     A,#0x4
+        XRL     A,R6
+        JNZ     ??UartCallback_1
+        MOV     A,R7
+??UartCallback_1:
+        JNZ     ??UartCallback_0
+//  160     {
+//  161       HalUARTRead(0,rxBuf,rxCount);
+        ; Setup parameters for call to function HalUARTRead
+        MOV     R4,#0x4
+        MOV     R5,#0x0
+        MOV     DPL,?XSP + 0
+        MOV     DPH,?XSP + 1
+        MOV     R2,DPL
+        MOV     R3,DPH
+        MOV     R1,#0x0
+        LCALL   ??HalUARTRead?relay
+//  162       if((rxBuf[0] == '*')&&(rxBuf[3] =='&'))
+        MOV     DPL,?XSP + 0
+        MOV     DPH,?XSP + 1
+        MOVX    A,@DPTR
+        XRL     A,#0x2a
+        JNZ     ??UartCallback_0
+        MOV     A,#0x3
+        LCALL   ?XSTACK_DISP0_8
+        MOVX    A,@DPTR
+        XRL     A,#0x26
+        JNZ     ??UartCallback_0
+//  163       {
+//  164         if(rxBuf[1] == '1')  //控制LED1
+        MOV     A,#0x1
+        LCALL   ?XSTACK_DISP0_8
+        MOVX    A,@DPTR
+        XRL     A,#0x31
+        JNZ     ??UartCallback_2
+//  165         {
+//  166           if(rxBuf[2] == '0')   //灯灭
+        MOV     A,#0x2
+        LCALL   ?XSTACK_DISP0_8
+        MOVX    A,@DPTR
+        XRL     A,#0x30
+        JNZ     ??UartCallback_3
+//  167           {
+//  168             P1_0 = 0;
+        CLR     0x90.0
+        SJMP    ??UartCallback_0
+//  169           }
+//  170           else if(rxBuf[2] == '1') //灯亮
+??UartCallback_3:
+        MOVX    A,@DPTR
+        XRL     A,#0x31
+        JNZ     ??UartCallback_0
+//  171           {
+//  172             P1_0 = 1;
+        SETB    0x90.0
+        SJMP    ??UartCallback_0
+//  173           }
+//  174           else
+//  175           {
+//  176             
+//  177           }
+//  178         }
+//  179         if(rxBuf[1] == '2')   //控制led2
+??UartCallback_2:
+        MOVX    A,@DPTR
+        XRL     A,#0x32
+        JNZ     ??UartCallback_0
+//  180         {
+//  181           if(rxBuf[2] == '0')   //灯灭
+        MOV     A,#0x2
+        LCALL   ?XSTACK_DISP0_8
+        MOVX    A,@DPTR
+        XRL     A,#0x30
+        JNZ     ??UartCallback_4
+//  182           {
+//  183             P1_1 = 0;
+        CLR     0x90.1
+        SJMP    ??UartCallback_0
+//  184           }
+//  185           else if(rxBuf[2] == '1') //灯亮
+??UartCallback_4:
+        MOVX    A,@DPTR
+        XRL     A,#0x31
+        JNZ     ??UartCallback_0
+//  186           {
+//  187             P1_1 = 1;
+        SETB    0x90.1
+//  188           }
+//  189           else
+//  190           {
+//  191             
+//  192           }
+//  193         }
+//  194       }
+//  195     }
+//  196   }
+//  197 }
+??UartCallback_0:
+        MOV     A,#-0x80
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 12)
+        LJMP    ?Subroutine0 & 0xFFFF
+        CFI EndBlock cfiBlock4
+        REQUIRE _A_P1
+
+        RSEG XDATA_ID:CODE:NOROOT(0)
+`?<Initializer for S2APP_ClusterIDS>`:
+        DATA16
+        DW 0
+        DW 1
+
+        RSEG XDATA_ID:CODE:NOROOT(0)
+`?<Initializer for S2APP_SimpleDesc>`:
+        DATA8
+        DB 30
+        DATA16
+        DW 3849
+        DW 0
+        DATA8
+        DB 0
+        DB 2
+        DATA16
+        DW S2APP_ClusterIDS
+        DATA8
+        DB 2
+        DATA16
+        DW S2APP_ClusterIDS
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??S2App_Init?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    S2App_Init
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??S2App_ProcessEvent?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    S2App_ProcessEvent
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??S2APP_EndSendPeriodicMsg?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    S2APP_EndSendPeriodicMsg
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??UartCallback?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    UartCallback
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "COOR">`:
+        DB "COOR"
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA32
+`?<Constant "ROU">`:
+        DB "ROU"
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA32
+`?<Constant "END">`:
+        DB "END"
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA32
+`?<Constant "ERR">`:
+        DB "ERR"
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "HELLO">`:
+        DB "HELLO"
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "OK">`:
+        DB "OK"
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "SENDERR">`:
+        DB "SENDERR"
+
+        END
+// 
+// 545 bytes in segment BANKED_CODE
+//  24 bytes in segment BANK_RELAYS
+//   1 byte  in segment SFR_AN
+//  16 bytes in segment XDATA_I
+//  16 bytes in segment XDATA_ID
+//  34 bytes in segment XDATA_ROM_C
+//  21 bytes in segment XDATA_Z
+// 
+// 585 bytes of CODE  memory
+//  34 bytes of CONST memory
+//   0 bytes of DATA  memory (+ 1 byte shared)
+//  37 bytes of XDATA memory
+//
+//Errors: none
+//Warnings: none

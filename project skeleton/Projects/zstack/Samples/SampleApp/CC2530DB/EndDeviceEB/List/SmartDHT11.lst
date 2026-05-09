@@ -1,0 +1,508 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.1.10194/W32 for 8051         26/Apr/2025  16:06:33 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  G:\钉钉\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\Source\SmartDHT11.c                #
+#    Command line       =  -f "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wEndev.cfg"            #
+#                          (-DCPU32MHZ -DROOT=__near_func                     #
+#                          -DMAC_CFG_TX_DATA_MAX=3 -DMAC_CFG_TX_MAX=6         #
+#                          -DMAC_CFG_RX_MAX=3) -f "G:\钉钉\zigbee\project     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wConfig.cfg"           #
+#                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0      #
+#                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00008000          #
+#                          -DZDAPP_CONFIG_PAN_ID=0x6531                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DLINK_STATUS_JITTER_MASK=0x007F                   #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116                           #
+#                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const     #
+#                          __code" -DGENERIC=__generic                        #
+#                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000        #
+#                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)   #
+#                          -DREJOIN_POLL_RATE=440 "G:\钉钉\zigbee\project     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\Source\ #
+#                          SmartDHT11.c" -D ZTOOL_P1 -lC                      #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\EndDeviceEB\List\" -lA   #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\EndDeviceEB\List\"       #
+#                          --diag_suppress Pe001,Pa010 -o                     #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\EndDeviceEB\Obj\" -e     #
+#                          --no_cse --no_unroll --no_inline --no_code_motion  #
+#                          --no_tbaa --debug --core=plain --dptr=16,1         #
+#                          --data_model=large --code_model=banked             #
+#                          --calling_convention=xdata_reentrant               #
+#                          --place_constants=data_rom --nr_virtual_regs 16    #
+#                          -I "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\" -I "G:\钉钉\zigbee\project                     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\Source\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\ZMain\TI2530DB\" -I                     #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\hal\include\" -I "G:\钉钉\zigbee\project         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\hal\target\CC2530EB\"  #
+#                          -I "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\include\" -I       #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\mac\high_level\" -I "G:\钉钉\zigbee\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\"  #
+#                          -I "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\si #
+#                          ngle_chip\" -I "G:\钉钉\zigbee\project             #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mt\" -I                #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\osal\include\" -I "G:\钉钉\zigbee\project        #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\services\saddr\" -I    #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\services\sdata\" -I "G:\钉钉\zigbee\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\af\" -I          #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\nwk\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sapi\" -I        #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\sec\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sys\" -I         #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\zdo\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\zmac\" -I              #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\zmac\f8w\" -On --require_prototypes              #
+#    List file          =  G:\钉钉\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\CC2530DB\EndDeviceEB\List\SmartDHT #
+#                          11.lst                                             #
+#    Object file        =  G:\钉钉\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\CC2530DB\EndDeviceEB\Obj\SmartDHT1 #
+#                          1.r51                                              #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+G:\钉钉\zigbee\project skeleton\Projects\zstack\Samples\SampleApp\Source\SmartDHT11.c
+      1          #include "SmartDHT11.h"
+
+   \                                 In  segment SFR_AN, at 0x80
+   \   union <unnamed> volatile __sfr _A_P0
+   \                     _A_P0:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0x8f
+   \   unsigned char volatile __sfr P0INP
+   \                     P0INP:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xf3
+   \   unsigned char volatile __sfr P0SEL
+   \                     P0SEL:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xf7
+   \   unsigned char volatile __sfr P2INP
+   \                     P2INP:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xfd
+   \   unsigned char volatile __sfr P0DIR
+   \                     P0DIR:
+   \   000000                DS 1
+      2          #include "OnBoard.h"
+      3          #define DATA  P0_7
+      4          
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+      5          unsigned char temperature=0,humidity=0;
+   \                     temperature:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+   \                     humidity:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+      6          void DATA_IO_input_Cfg(void) // 设置为上拉输入模式
+   \                     DATA_IO_input_Cfg:
+      7          {
+   \   000000                ; Saved register size: 0
+   \   000000                ; Auto size: 0
+      8              P0SEL &= 0x7F;   // 0111 1111，把P07设置为普通IO模式
+   \   000000   53F37F       ANL     0xf3,#0x7f
+      9              P0DIR &= 0x7F;   // 0111 1111，把P07设置为输入模式
+   \   000003   53FD7F       ANL     0xfd,#0x7f
+     10              P0INP &= 0x7F;   // 0111 1111，把P07设置为上下拉模式
+   \   000006   538F7F       ANL     0x8f,#0x7f
+     11              P2INP &= 0xDF;   // 1101 1111，把P0组设置为上拉模式
+   \   000009   53F7DF       ANL     0xf7,#0xdf
+     12          }
+   \   00000C   02....       LJMP    ?BRET
+   \   00000F                REQUIRE P0SEL
+   \   00000F                REQUIRE P0DIR
+   \   00000F                REQUIRE P0INP
+   \   00000F                REQUIRE P2INP
+     13          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     14          void DATA_IO_output_Cfg(void) // 设置为输出模式
+   \                     DATA_IO_output_Cfg:
+     15          {
+   \   000000                ; Saved register size: 0
+   \   000000                ; Auto size: 0
+     16              P0SEL &= 0x7F;   // 0111 1111，把P07设置为普通IO模式
+   \   000000   53F37F       ANL     0xf3,#0x7f
+     17              P0DIR |= 0x80;   // 1000 0000，把P07设置为输出模式
+   \   000003   43FD80       ORL     0xfd,#0x80
+     18              // P0INP |= 0x80; // 如果需要三态模式可以打开
+     19          }
+   \   000006   02....       LJMP    ?BRET
+   \   000009                REQUIRE P0SEL
+   \   000009                REQUIRE P0DIR
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     20          unsigned char Read_Byte(void)
+   \                     Read_Byte:
+     21          {
+   \   000000   74F4         MOV     A,#-0xc
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 12
+   \   000005                ; Auto size: 0
+     22            unsigned char tmp=0,i;
+   \   000005   75..00       MOV     ?V0 + 0,#0x0
+     23            for(i=0;i<8;i++)
+   \   000008   7E00         MOV     R6,#0x0
+   \                     ??Read_Byte_0:
+   \   00000A   EE           MOV     A,R6
+   \   00000B   C3           CLR     C
+   \   00000C   9408         SUBB    A,#0x8
+   \   00000E   5029         JNC     ??Read_Byte_1
+     24            {
+     25              while(!(DATA ==0));//每个bit都是从50us的低电平开始
+   \                     ??Read_Byte_2:
+   \   000010   A287         MOV     C,0x80.7
+   \   000012   40FC         JC      ??Read_Byte_2
+     26              while(!(DATA ==1));
+   \                     ??Read_Byte_3:
+   \   000014   A287         MOV     C,0x80.7
+   \   000016   50FC         JNC     ??Read_Byte_3
+     27              MicroWait(30);//延时30us
+   \   000018                ; Setup parameters for call to function Onboard_wait
+   \   000018   7A1E         MOV     R2,#0x1e
+   \   00001A   7B00         MOV     R3,#0x0
+   \   00001C   12....       LCALL   ??Onboard_wait?relay
+     28              if(DATA == 1)
+   \   00001F   A287         MOV     C,0x80.7
+   \   000021   5013         JNC     ??Read_Byte_4
+     29              {
+     30                tmp |= 1<<(7-i);//把该bit设置为1
+   \   000023   75..01       MOV     ?V0 + 2,#0x1
+   \   000026   75..00       MOV     ?V0 + 3,#0x0
+   \   000029   7407         MOV     A,#0x7
+   \   00002B   C3           CLR     C
+   \   00002C   9E           SUBB    A,R6
+   \   00002D   78..         MOV     R0,#?V0 + 2
+   \   00002F   12....       LCALL   ?S_SHL
+   \   000032   E5..         MOV     A,?V0 + 2
+   \   000034   42..         ORL     ?V0 + 0,A
+     31              }
+     32            }
+   \                     ??Read_Byte_4:
+   \   000036   0E           INC     R6
+   \   000037   80D1         SJMP    ??Read_Byte_0
+     33            return tmp;
+   \                     ??Read_Byte_1:
+   \   000039   A9..         MOV     R1,?V0 + 0
+   \   00003B   7F04         MOV     R7,#0x4
+   \   00003D   02....       LJMP    ?BANKED_LEAVE_XDATA
+   \   000040                REQUIRE _A_P0
+     34          }
+     35          
+     36          /*
+     37          @Start_DHT11 : 采集一次温湿度数据
+     38          @retval : 如果成功，把温湿度的值保存到全局变量，并返回1
+     39                    如果失败，返回0
+     40          */
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     41          int Start_DHT11(void)//开始采集数据
+   \                     Start_DHT11:
+     42          {
+   \   000000   74F6         MOV     A,#-0xa
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 10
+   \   000005                ; Auto size: 5
+   \   000005   74FB         MOV     A,#-0x5
+   \   000007   12....       LCALL   ?ALLOC_XSTACK8
+     43            unsigned char buf[5];
+     44            DATA_IO_output_Cfg();//设置为输出模式
+   \   00000A                ; Setup parameters for call to function DATA_IO_output_Cfg
+   \   00000A   12....       LCALL   ??DATA_IO_output_Cfg?relay
+     45            DATA = 0;//发送开始信号
+   \   00000D   C287         CLR     0x80.7
+     46            MicroWait(20000);//延时至少18ms
+   \   00000F                ; Setup parameters for call to function Onboard_wait
+   \   00000F   7A20         MOV     R2,#0x20
+   \   000011   7B4E         MOV     R3,#0x4e
+   \   000013   12....       LCALL   ??Onboard_wait?relay
+     47            DATA = 1;//拉高20~40us
+   \   000016   D287         SETB    0x80.7
+     48            MicroWait(40);
+   \   000018                ; Setup parameters for call to function Onboard_wait
+   \   000018   7A28         MOV     R2,#0x28
+   \   00001A   7B00         MOV     R3,#0x0
+   \   00001C   12....       LCALL   ??Onboard_wait?relay
+     49            
+     50            DATA_IO_input_Cfg();//设置为输入模式
+   \   00001F                ; Setup parameters for call to function DATA_IO_input_Cfg
+   \   00001F   12....       LCALL   ??DATA_IO_input_Cfg?relay
+     51            while(!(DATA ==0));//等DHT11回响应信号
+   \                     ??Start_DHT11_0:
+   \   000022   A287         MOV     C,0x80.7
+   \   000024   40FC         JC      ??Start_DHT11_0
+     52            while(!(DATA ==1));//等DHT11把总线拉高，准备接收数据
+   \                     ??Start_DHT11_1:
+   \   000026   A287         MOV     C,0x80.7
+   \   000028   50FC         JNC     ??Start_DHT11_1
+     53            buf[0] = Read_Byte();
+   \   00002A                ; Setup parameters for call to function Read_Byte
+   \   00002A   12....       LCALL   ??Read_Byte?relay
+   \   00002D   E9           MOV     A,R1
+   \   00002E   85..82       MOV     DPL,?XSP + 0
+   \   000031   85..83       MOV     DPH,?XSP + 1
+   \   000034   F0           MOVX    @DPTR,A
+     54            buf[1] = Read_Byte();
+   \   000035                ; Setup parameters for call to function Read_Byte
+   \   000035   12....       LCALL   ??Read_Byte?relay
+   \   000038   E9           MOV     A,R1
+   \   000039   C0E0         PUSH    A
+   \   00003B   7401         MOV     A,#0x1
+   \   00003D   12....       LCALL   ?XSTACK_DISP0_8
+   \   000040   D0E0         POP     A
+   \   000042   F0           MOVX    @DPTR,A
+     55            buf[2] = Read_Byte();
+   \   000043                ; Setup parameters for call to function Read_Byte
+   \   000043   12....       LCALL   ??Read_Byte?relay
+   \   000046   E9           MOV     A,R1
+   \   000047   C0E0         PUSH    A
+   \   000049   7402         MOV     A,#0x2
+   \   00004B   12....       LCALL   ?XSTACK_DISP0_8
+   \   00004E   D0E0         POP     A
+   \   000050   F0           MOVX    @DPTR,A
+     56            buf[3] = Read_Byte();
+   \   000051                ; Setup parameters for call to function Read_Byte
+   \   000051   12....       LCALL   ??Read_Byte?relay
+   \   000054   E9           MOV     A,R1
+   \   000055   C0E0         PUSH    A
+   \   000057   7403         MOV     A,#0x3
+   \   000059   12....       LCALL   ?XSTACK_DISP0_8
+   \   00005C   D0E0         POP     A
+   \   00005E   F0           MOVX    @DPTR,A
+     57            buf[4] = Read_Byte();
+   \   00005F                ; Setup parameters for call to function Read_Byte
+   \   00005F   12....       LCALL   ??Read_Byte?relay
+   \   000062   E9           MOV     A,R1
+   \   000063   C0E0         PUSH    A
+   \   000065   7404         MOV     A,#0x4
+   \   000067   12....       LCALL   ?XSTACK_DISP0_8
+   \   00006A   D0E0         POP     A
+   \   00006C   F0           MOVX    @DPTR,A
+     58          
+     59            
+     60            if((buf[0]+buf[1]+buf[2]+buf[3])%256 == buf[4])
+   \   00006D   85..82       MOV     DPL,?XSP + 0
+   \   000070   85..83       MOV     DPH,?XSP + 1
+   \   000073   E0           MOVX    A,@DPTR
+   \   000074   F8           MOV     R0,A
+   \   000075   7900         MOV     R1,#0x0
+   \   000077   7401         MOV     A,#0x1
+   \   000079   12....       LCALL   ?XSTACK_DISP0_8
+   \   00007C   E0           MOVX    A,@DPTR
+   \   00007D   FA           MOV     R2,A
+   \   00007E   7B00         MOV     R3,#0x0
+   \   000080   E8           MOV     A,R0
+   \   000081   2A           ADD     A,R2
+   \   000082   F8           MOV     R0,A
+   \   000083   E9           MOV     A,R1
+   \   000084   3B           ADDC    A,R3
+   \   000085   F9           MOV     R1,A
+   \   000086   7402         MOV     A,#0x2
+   \   000088   12....       LCALL   ?XSTACK_DISP0_8
+   \   00008B   E0           MOVX    A,@DPTR
+   \   00008C   FA           MOV     R2,A
+   \   00008D   7B00         MOV     R3,#0x0
+   \   00008F   E8           MOV     A,R0
+   \   000090   2A           ADD     A,R2
+   \   000091   F8           MOV     R0,A
+   \   000092   E9           MOV     A,R1
+   \   000093   3B           ADDC    A,R3
+   \   000094   F9           MOV     R1,A
+   \   000095   7403         MOV     A,#0x3
+   \   000097   12....       LCALL   ?XSTACK_DISP0_8
+   \   00009A   E0           MOVX    A,@DPTR
+   \   00009B   FA           MOV     R2,A
+   \   00009C   7B00         MOV     R3,#0x0
+   \   00009E   E8           MOV     A,R0
+   \   00009F   2A           ADD     A,R2
+   \   0000A0   F8           MOV     R0,A
+   \   0000A1   E9           MOV     A,R1
+   \   0000A2   3B           ADDC    A,R3
+   \   0000A3   F9           MOV     R1,A
+   \   0000A4   7A00         MOV     R2,#0x0
+   \   0000A6   7B01         MOV     R3,#0x1
+   \   0000A8   12....       LCALL   ?S_DIV_MOD
+   \   0000AB   8A..         MOV     ?V0 + 0,R2
+   \   0000AD   8B..         MOV     ?V0 + 1,R3
+   \   0000AF   7404         MOV     A,#0x4
+   \   0000B1   12....       LCALL   ?XSTACK_DISP0_8
+   \   0000B4   E0           MOVX    A,@DPTR
+   \   0000B5   F8           MOV     R0,A
+   \   0000B6   7900         MOV     R1,#0x0
+   \   0000B8   65..         XRL     A,?V0 + 0
+   \   0000BA   7003         JNZ     ??Start_DHT11_2
+   \   0000BC   E9           MOV     A,R1
+   \   0000BD   65..         XRL     A,?V0 + 1
+   \                     ??Start_DHT11_2:
+   \   0000BF   701B         JNZ     ??Start_DHT11_3
+     61            {
+     62              humidity = buf[0];
+   \   0000C1   85..82       MOV     DPL,?XSP + 0
+   \   0000C4   85..83       MOV     DPH,?XSP + 1
+   \   0000C7   E0           MOVX    A,@DPTR
+   \   0000C8   90....       MOV     DPTR,#humidity
+   \   0000CB   F0           MOVX    @DPTR,A
+     63              temperature = buf[2];
+   \   0000CC   7402         MOV     A,#0x2
+   \   0000CE   12....       LCALL   ?XSTACK_DISP0_8
+   \   0000D1   E0           MOVX    A,@DPTR
+   \   0000D2   90....       MOV     DPTR,#temperature
+   \   0000D5   F0           MOVX    @DPTR,A
+     64              return 1;
+   \   0000D6   7A01         MOV     R2,#0x1
+   \   0000D8   7B00         MOV     R3,#0x0
+   \   0000DA   8004         SJMP    ??Start_DHT11_4
+     65            }
+     66            return 0;
+   \                     ??Start_DHT11_3:
+   \   0000DC   7A00         MOV     R2,#0x0
+   \   0000DE   7B00         MOV     R3,#0x0
+   \                     ??Start_DHT11_4:
+   \   0000E0   7405         MOV     A,#0x5
+   \   0000E2   12....       LCALL   ?DEALLOC_XSTACK8
+   \   0000E5   7F02         MOV     R7,#0x2
+   \   0000E7   02....       LJMP    ?BANKED_LEAVE_XDATA
+   \   0000EA                REQUIRE _A_P0
+     67          }
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??DATA_IO_input_Cfg?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    DATA_IO_input_Cfg
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??DATA_IO_output_Cfg?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    DATA_IO_output_Cfg
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??Read_Byte?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    Read_Byte
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??Start_DHT11?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    Start_DHT11
+
+   Maximum stack usage in bytes:
+
+     Function                ISTACK PSTACK XSTACK
+     --------                ------ ------ ------
+     DATA_IO_input_Cfg           0      0     15
+     DATA_IO_output_Cfg          0      0     15
+     Read_Byte                   0      0     27
+       -> Onboard_wait           0      0     24
+     Start_DHT11                 1      0     15
+       -> DATA_IO_output_Cfg     0      0     30
+       -> Onboard_wait           0      0     30
+       -> Onboard_wait           0      0     30
+       -> DATA_IO_input_Cfg      0      0     30
+       -> Read_Byte              0      0     30
+       -> Read_Byte              0      0     30
+       -> Read_Byte              0      0     30
+       -> Read_Byte              0      0     30
+       -> Read_Byte              0      0     30
+
+
+   Segment part sizes:
+
+     Function/Label             Bytes
+     --------------             -----
+     _A_P0                         1
+     P0INP                         1
+     P0SEL                         1
+     P2INP                         1
+     P0DIR                         1
+     temperature                   1
+     humidity                      1
+     DATA_IO_input_Cfg            15
+     DATA_IO_output_Cfg            9
+     Read_Byte                    64
+     Start_DHT11                 234
+     ??DATA_IO_input_Cfg?relay     6
+     ??DATA_IO_output_Cfg?relay    6
+     ??Read_Byte?relay             6
+     ??Start_DHT11?relay           6
+
+ 
+ 322 bytes in segment BANKED_CODE
+  24 bytes in segment BANK_RELAYS
+   5 bytes in segment SFR_AN
+   2 bytes in segment XDATA_Z
+ 
+ 346 bytes of CODE  memory
+   0 bytes of DATA  memory (+ 5 bytes shared)
+   2 bytes of XDATA memory
+
+Errors: none
+Warnings: none

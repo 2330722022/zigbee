@@ -1,0 +1,50 @@
+[DebugChecksum]
+Checksum=-2146524192
+[DisAssemblyWindow]
+NumStates=_ 1
+State 1=_ 1
+[InstructionProfiling]
+Enabled=_ 0
+[CodeCoverage]
+Enabled=_ 0
+[StackPlugin]
+Enabled=1
+OverflowWarningsEnabled=1
+WarningThreshold=90
+SpWarningsEnabled=1
+WarnHow=0
+UseTrigger=1
+TriggerName=main
+LimitSize=0
+ByteLimit=50
+[Log file]
+LoggingEnabled=_ 0
+LogFile=_ ""
+Category=_ 0
+[TermIOLog]
+LoggingEnabled=_ 0
+LogFile=_ ""
+[Breakpoints]
+Bp0=_ "STD_CODE" "{$PROJ_DIR$\..\Source\SmartUltra.c}.5.24@1" 0 0 0 0 "" 0 ""
+Bp1=_ "STD_CODE" "{$PROJ_DIR$\..\Source\servo.c}.36.5@1" 0 0 0 0 "" 0 ""
+Bp2=_ "STD_CODE" "{$PROJ_DIR$\..\Source\MQ2.c}.59.5@1" 0 0 0 0 "" 0 ""
+Count=3
+[ChipconEmu]
+Stop timers on halt=1
+Leave target running=1
+[Aliases]
+A0=_ "C:\Users\23370\Desktop\project skeleton\Components\osal\mcu\cc2530\OSAL_Math.s51" ""
+A1=_ "C:\Users\23370\Desktop\project skeleton\Components\stack\sys\ZGlobals.c" ""
+A2=_ "C:\Users\23370\Desktop\project skeleton\Projects\zstack\ZMain\TI2530DB\ZMain.c" ""
+A3=_ "C:\Users\yoyong\Desktop\Zigbee 工具\示例项目\project skeleton\Components\stack\sys\ZGlobals.c" ""
+A4=_ "C:\Users\yoyong\Desktop\Zigbee 工具\示例项目\project skeleton\Projects\zstack\ZMain\TI2530DB\ZMain.c" ""
+A5=_ "D:\MooC_Projects\node-to-coor\Components\stack\sys\ZGlobals.c" ""
+A6=_ "D:\MooC_Projects\node-to-coor\Projects\zstack\ZMain\TI2530DB\ZMain.c" ""
+A7=_ "D:\s2\Components\osal\mcu\cc2530\OSAL_Math.s51" ""
+A8=_ "D:\wlwTXJS\project skeleton\Components\osal\mcu\cc2530\OSAL_Math.s51" ""
+A9=_ "D:\课程\物联网工程项目实战\示例项目\project skeleton\Components\osal\mcu\cc2530\OSAL_Math.s51" ""
+A10=_ "E:\RSSI test\v2\Data_Anchor_sink\Components\stack\sys\ZGlobals.c" ""
+A11=_ "E:\RSSI test\v2\Data_Anchor_sink\Projects\zstack\ZMain\TI2530DB\ZMain.c" ""
+A12=_ "G:\钉钉\project skeleton\Projects\zstack\ZMain\TI2530DB\ZMain.c" ""
+Count=13
+SuppressDialog=1

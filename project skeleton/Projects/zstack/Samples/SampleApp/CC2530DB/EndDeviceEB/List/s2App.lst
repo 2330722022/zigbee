@@ -1,0 +1,1148 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.1.10194/W32 for 8051         23/Sep/2017  15:41:39 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  D:\RSSI test\v2\Anchor\Projects\zstack\Samples\Sam #
+#                          pleApp\Source\s2App.c                              #
+#    Command line       =  -f "D:\RSSI test\v2\Anchor\Projects\zstack\Samples #
+#                          \SampleApp\CC2530DB\..\..\..\Tools\CC2530DB\f8wEnd #
+#                          ev.cfg" (-DCPU32MHZ -DROOT=__near_func             #
+#                          -DMAC_CFG_TX_DATA_MAX=3 -DMAC_CFG_TX_MAX=6         #
+#                          -DMAC_CFG_RX_MAX=3) -f "D:\RSSI                    #
+#                          test\v2\Anchor\Projects\zstack\Samples\SampleApp\C #
+#                          C2530DB\..\..\..\Tools\CC2530DB\f8wConfig.cfg"     #
+#                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0      #
+#                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00000800          #
+#                          -DZDAPP_CONFIG_PAN_ID=0x2134                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DLINK_STATUS_JITTER_MASK=0x007F                   #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116                           #
+#                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const     #
+#                          __code" -DGENERIC=__generic                        #
+#                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000        #
+#                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)   #
+#                          -DREJOIN_POLL_RATE=440 "D:\RSSI                    #
+#                          test\v2\Anchor\Projects\zstack\Samples\SampleApp\S #
+#                          ource\s2App.c" -D ZTOOL_P1 -lC "D:\RSSI            #
+#                          test\v2\Anchor\Projects\zstack\Samples\SampleApp\C #
+#                          C2530DB\EndDeviceEB\List\" -lA "D:\RSSI            #
+#                          test\v2\Anchor\Projects\zstack\Samples\SampleApp\C #
+#                          C2530DB\EndDeviceEB\List\" --diag_suppress         #
+#                          Pe001,Pa010 -o "D:\RSSI test\v2\Anchor\Projects\zs #
+#                          tack\Samples\SampleApp\CC2530DB\EndDeviceEB\Obj\"  #
+#                          -e --no_cse --no_unroll --no_inline                #
+#                          --no_code_motion --no_tbaa --debug --core=plain    #
+#                          --dptr=16,1 --data_model=large                     #
+#                          --code_model=banked --calling_convention=xdata_ree #
+#                          ntrant --place_constants=data_rom                  #
+#                          --nr_virtual_regs 16 -I "D:\RSSI                   #
+#                          test\v2\Anchor\Projects\zstack\Samples\SampleApp\C #
+#                          C2530DB\" -I "D:\RSSI test\v2\Anchor\Projects\zsta #
+#                          ck\Samples\SampleApp\CC2530DB\..\Source\" -I       #
+#                          "D:\RSSI test\v2\Anchor\Projects\zstack\Samples\Sa #
+#                          mpleApp\CC2530DB\..\..\..\ZMain\TI2530DB\" -I      #
+#                          "D:\RSSI test\v2\Anchor\Projects\zstack\Samples\Sa #
+#                          mpleApp\CC2530DB\..\..\..\..\..\Components\hal\inc #
+#                          lude\" -I "D:\RSSI test\v2\Anchor\Projects\zstack\ #
+#                          Samples\SampleApp\CC2530DB\..\..\..\..\..\Componen #
+#                          ts\hal\target\CC2530EB\" -I "D:\RSSI               #
+#                          test\v2\Anchor\Projects\zstack\Samples\SampleApp\C #
+#                          C2530DB\..\..\..\..\..\Components\mac\include\"    #
+#                          -I "D:\RSSI test\v2\Anchor\Projects\zstack\Samples #
+#                          \SampleApp\CC2530DB\..\..\..\..\..\Components\mac\ #
+#                          high_level\" -I "D:\RSSI                           #
+#                          test\v2\Anchor\Projects\zstack\Samples\SampleApp\C #
+#                          C2530DB\..\..\..\..\..\Components\mac\low_level\sr #
+#                          f04\" -I "D:\RSSI test\v2\Anchor\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\mac\low_level\srf04\single_chip\" -I "D:\RSSI    #
+#                          test\v2\Anchor\Projects\zstack\Samples\SampleApp\C #
+#                          C2530DB\..\..\..\..\..\Components\mt\" -I          #
+#                          "D:\RSSI test\v2\Anchor\Projects\zstack\Samples\Sa #
+#                          mpleApp\CC2530DB\..\..\..\..\..\Components\osal\in #
+#                          clude\" -I "D:\RSSI test\v2\Anchor\Projects\zstack #
+#                          \Samples\SampleApp\CC2530DB\..\..\..\..\..\Compone #
+#                          nts\services\saddr\" -I "D:\RSSI                   #
+#                          test\v2\Anchor\Projects\zstack\Samples\SampleApp\C #
+#                          C2530DB\..\..\..\..\..\Components\services\sdata\" #
+#                           -I "D:\RSSI test\v2\Anchor\Projects\zstack\Sample #
+#                          s\SampleApp\CC2530DB\..\..\..\..\..\Components\sta #
+#                          ck\af\" -I "D:\RSSI test\v2\Anchor\Projects\zstack #
+#                          \Samples\SampleApp\CC2530DB\..\..\..\..\..\Compone #
+#                          nts\stack\nwk\" -I "D:\RSSI                        #
+#                          test\v2\Anchor\Projects\zstack\Samples\SampleApp\C #
+#                          C2530DB\..\..\..\..\..\Components\stack\sapi\" -I  #
+#                          "D:\RSSI test\v2\Anchor\Projects\zstack\Samples\Sa #
+#                          mpleApp\CC2530DB\..\..\..\..\..\Components\stack\s #
+#                          ec\" -I "D:\RSSI test\v2\Anchor\Projects\zstack\Sa #
+#                          mples\SampleApp\CC2530DB\..\..\..\..\..\Components #
+#                          \stack\sys\" -I "D:\RSSI                           #
+#                          test\v2\Anchor\Projects\zstack\Samples\SampleApp\C #
+#                          C2530DB\..\..\..\..\..\Components\stack\zdo\" -I   #
+#                          "D:\RSSI test\v2\Anchor\Projects\zstack\Samples\Sa #
+#                          mpleApp\CC2530DB\..\..\..\..\..\Components\zmac\"  #
+#                          -I "D:\RSSI test\v2\Anchor\Projects\zstack\Samples #
+#                          \SampleApp\CC2530DB\..\..\..\..\..\Components\zmac #
+#                          \f8w\" -On --require_prototypes                    #
+#    List file          =  D:\RSSI test\v2\Anchor\Projects\zstack\Samples\Sam #
+#                          pleApp\CC2530DB\EndDeviceEB\List\s2App.lst         #
+#    Object file        =  D:\RSSI test\v2\Anchor\Projects\zstack\Samples\Sam #
+#                          pleApp\CC2530DB\EndDeviceEB\Obj\s2App.r51          #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+D:\RSSI test\v2\Anchor\Projects\zstack\Samples\SampleApp\Source\s2App.c
+      1          #include "iocc2530.h"
+      2          #include "AF.h"
+      3          #include "s2app.h"
+      4          #include "OnBoard.h"
+      5          #include "string.h"
+      6          #include "hal_uart.h"
+      7          #include "OSAL.h"
+      8          #include "ZGlobals.h"
+      9          #include "aps_groups.h"
+     10          #include "ZDApp.h"
+     11          #include "OnBoard.h"
+     12          /* HAL */
+     13          #include "hal_lcd.h"
+     14          #include "hal_led.h"
+     15          #include "hal_key.h"
+     16          #include "stdio.h"
+     17          
+
+   \                                 In  segment XDATA_I, align 1, keep-with-next
+     18          cId_t S2APP_ClusterIDS[S2APP_CLUSTER_NUM] = 
+   \                     S2APP_ClusterIDS:
+   \   000000                DS 8
+   \   000008                REQUIRE `?<Initializer for S2APP_ClusterIDS>`
+   \   000008                REQUIRE __INIT_XDATA_I
+     19          {
+     20            S2APP_RSSI_REPORT_CLUSTER_ID,  
+     21            S2APP_RSSI_REPORT_PERIODIC_CLUSTER_ID,
+     22            S2APP_RSSI_SINKADDR_ACK_CLUSTER_ID,
+     23            S2APP_RSSI_SINKADDR_REQ_CLUSTER_ID
+     24          };
+
+   \                                 In  segment XDATA_I, align 1, keep-with-next
+     25          SimpleDescriptionFormat_t  S2APP_SimpleDesc = 
+   \                     S2APP_SimpleDesc:
+   \   000000                DS 12
+   \   00000C                REQUIRE `?<Initializer for S2APP_SimpleDesc>`
+   \   00000C                REQUIRE __INIT_XDATA_I
+     26          {
+     27            S2APP_ENDPOINT,
+     28            S2APP_PROFILE_ID,
+     29            S2APP_DEVICE_ID,
+     30            S2APP_DEVICE_VER,
+     31            0,
+     32            S2APP_CLUSTER_NUM,
+     33            (cId_t*)S2APP_ClusterIDS,
+     34            S2APP_CLUSTER_NUM,
+     35            (cId_t*)S2APP_ClusterIDS
+     36          };
+     37          
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     38          uint8 S2AppTaskID;
+   \                     S2AppTaskID:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     39          uint8 out[30];
+   \                     out:
+   \   000000                DS 30
+   \   00001E                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     40          devStates_t S2App_NwkState;  //保存网络状态
+   \                     S2App_NwkState:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     41          uint8 S2App_TransID;            //保存消息ID
+   \                     S2App_TransID:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     42          afAddrType_t S2APP_Broadcast_Addr,S2APP_Sink_Addr;  //下行数据地址
+   \                     S2APP_Broadcast_Addr:
+   \   000000                DS 12
+   \   00000C                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+   \                     S2APP_Sink_Addr:
+   \   000000                DS 12
+   \   00000C                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     43          endPointDesc_t S2App_epDesc;     //端点描述符
+   \                     S2App_epDesc:
+   \   000000                DS 6
+   \   000006                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     44          uint8 nodeID;
+   \                     nodeID:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     45          uint8 hasAdd,localAddrLen;
+   \                     hasAdd:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+   \                     localAddrLen:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     46          uint16 localAddr;
+   \                     localAddr:
+   \   000000                DS 2
+   \   000002                REQUIRE __INIT_XDATA_Z
+     47          
+     48          void S2App_Init( uint8 task_id );
+     49          uint16 S2App_ProcessEvent( uint8 task_id, uint16 events );
+     50          void S2App_Anchor_MSGCB(afIncomingMSGPacket_t *pkt);
+     51          uint16 s2n(int8 * s);
+     52          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     53          void S2App_Init( uint8 task_id )
+   \                     S2App_Init:
+     54          {
+   \   000000   74F7         MOV     A,#-0x9
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 9
+   \   000005                ; Auto size: 0
+   \   000005   E9           MOV     A,R1
+   \   000006   FE           MOV     R6,A
+     55            S2AppTaskID = task_id;
+   \   000007   90....       MOV     DPTR,#S2AppTaskID
+   \   00000A   F0           MOVX    @DPTR,A
+     56            S2App_NwkState = DEV_INIT;
+   \   00000B   90....       MOV     DPTR,#S2App_NwkState
+   \   00000E   7401         MOV     A,#0x1
+   \   000010   F0           MOVX    @DPTR,A
+     57            S2App_TransID = 0;  
+   \   000011   90....       MOV     DPTR,#S2App_TransID
+   \   000014   7400         MOV     A,#0x0
+   \   000016   F0           MOVX    @DPTR,A
+     58            nodeID = 'a';
+   \   000017   90....       MOV     DPTR,#nodeID
+   \   00001A   7461         MOV     A,#0x61
+   \   00001C   F0           MOVX    @DPTR,A
+     59            hasAdd = 0;
+   \   00001D   90....       MOV     DPTR,#hasAdd
+   \   000020   7400         MOV     A,#0x0
+   \   000022   F0           MOVX    @DPTR,A
+     60            S2APP_Broadcast_Addr.addrMode = (afAddrMode_t) AddrBroadcast;
+   \   000023   90....       MOV     DPTR,#S2APP_Broadcast_Addr + 8
+   \   000026   740F         MOV     A,#0xf
+   \   000028   F0           MOVX    @DPTR,A
+     61            S2APP_Broadcast_Addr.endPoint = S2APP_ENDPOINT;
+   \   000029   90....       MOV     DPTR,#S2APP_Broadcast_Addr + 9
+   \   00002C   741E         MOV     A,#0x1e
+   \   00002E   F0           MOVX    @DPTR,A
+     62            S2APP_Broadcast_Addr.addr.shortAddr = 0xFFFF;  
+   \   00002F   90....       MOV     DPTR,#S2APP_Broadcast_Addr
+   \   000032   74FF         MOV     A,#-0x1
+   \   000034   F0           MOVX    @DPTR,A
+   \   000035   A3           INC     DPTR
+   \   000036   74FF         MOV     A,#-0x1
+   \   000038   F0           MOVX    @DPTR,A
+     63             S2APP_Sink_Addr.addrMode = (afAddrMode_t) Addr16Bit;
+   \   000039   90....       MOV     DPTR,#S2APP_Sink_Addr + 8
+   \   00003C   7402         MOV     A,#0x2
+   \   00003E   F0           MOVX    @DPTR,A
+     64            S2APP_Sink_Addr.endPoint = S2APP_ENDPOINT;
+   \   00003F   90....       MOV     DPTR,#S2APP_Sink_Addr + 9
+   \   000042   741E         MOV     A,#0x1e
+   \   000044   F0           MOVX    @DPTR,A
+     65            S2APP_Sink_Addr.addr.shortAddr = 0x0;    
+   \   000045   90....       MOV     DPTR,#S2APP_Sink_Addr
+   \   000048   7400         MOV     A,#0x0
+   \   00004A   F0           MOVX    @DPTR,A
+   \   00004B   A3           INC     DPTR
+   \   00004C   7400         MOV     A,#0x0
+   \   00004E   F0           MOVX    @DPTR,A
+     66            S2App_epDesc.endPoint = S2APP_ENDPOINT;   
+   \   00004F   90....       MOV     DPTR,#S2App_epDesc
+   \   000052   741E         MOV     A,#0x1e
+   \   000054   F0           MOVX    @DPTR,A
+     67            S2App_epDesc.task_id = &S2AppTaskID;
+   \   000055   90....       MOV     DPTR,#S2App_epDesc + 1
+   \   000058   74..         MOV     A,#S2AppTaskID & 0xff
+   \   00005A   F0           MOVX    @DPTR,A
+   \   00005B   A3           INC     DPTR
+   \   00005C   74..         MOV     A,#(S2AppTaskID >> 8) & 0xff
+   \   00005E   F0           MOVX    @DPTR,A
+     68            S2App_epDesc.latencyReq = noLatencyReqs;
+   \   00005F   90....       MOV     DPTR,#S2App_epDesc + 5
+   \   000062   7400         MOV     A,#0x0
+   \   000064   F0           MOVX    @DPTR,A
+     69            S2App_epDesc.simpleDesc = (SimpleDescriptionFormat_t*)&S2APP_SimpleDesc;
+   \   000065   90....       MOV     DPTR,#S2App_epDesc + 3
+   \   000068   74..         MOV     A,#S2APP_SimpleDesc & 0xff
+   \   00006A   F0           MOVX    @DPTR,A
+   \   00006B   A3           INC     DPTR
+   \   00006C   74..         MOV     A,#(S2APP_SimpleDesc >> 8) & 0xff
+   \   00006E   F0           MOVX    @DPTR,A
+     70            afRegister(&S2App_epDesc);  
+   \   00006F                ; Setup parameters for call to function afRegister
+   \   00006F   7A..         MOV     R2,#S2App_epDesc & 0xff
+   \   000071   7B..         MOV     R3,#(S2App_epDesc >> 8) & 0xff
+   \   000073   12....       LCALL   ??afRegister?relay
+   \   000076   E9           MOV     A,R1
+     71          }
+   \   000077   7F01         MOV     R7,#0x1
+   \   000079   02....       LJMP    ?BANKED_LEAVE_XDATA
+     72          
+     73          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     74          uint16 S2App_ProcessEvent( uint8 task_id, uint16 events )
+   \                     S2App_ProcessEvent:
+     75          {
+   \   000000   74F2         MOV     A,#-0xe
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 14
+   \   000005                ; Auto size: 0
+   \   000005   89..         MOV     ?V0 + 2,R1
+   \   000007   8A..         MOV     ?V0 + 0,R2
+   \   000009   8B..         MOV     ?V0 + 1,R3
+     76            afIncomingMSGPacket_t *MSGpkt;
+     77            (void)task_id;  
+     78            
+     79            if ( events & SYS_EVENT_MSG )
+   \   00000B   E5..         MOV     A,?V0 + 0
+   \   00000D   5400         ANL     A,#0x0
+   \   00000F   F8           MOV     R0,A
+   \   000010   E5..         MOV     A,?V0 + 1
+   \   000012   5480         ANL     A,#0x80
+   \   000014   F9           MOV     R1,A
+   \   000015   E8           MOV     A,R0
+   \   000016   49           ORL     A,R1
+   \   000017   7003         JNZ     $+5
+   \   000019   02....       LJMP    ??S2App_ProcessEvent_0 & 0xFFFF
+     80            {
+     81              MSGpkt = (afIncomingMSGPacket_t *)osal_msg_receive( S2AppTaskID );
+   \   00001C                ; Setup parameters for call to function osal_msg_receive
+   \   00001C   90....       MOV     DPTR,#S2AppTaskID
+   \   00001F   E0           MOVX    A,@DPTR
+   \   000020   F9           MOV     R1,A
+   \   000021   12....       LCALL   ??osal_msg_receive?relay
+   \   000024   8A..         MOV     ?V0 + 4,R2
+   \   000026   8B..         MOV     ?V0 + 5,R3
+   \   000028   AE..         MOV     R6,?V0 + 4
+   \   00002A   AF..         MOV     R7,?V0 + 5
+     82              while ( MSGpkt )
+   \                     ??S2App_ProcessEvent_1:
+   \   00002C   EE           MOV     A,R6
+   \   00002D   4F           ORL     A,R7
+   \   00002E   7003         JNZ     $+5
+   \   000030   02....       LJMP    ??S2App_ProcessEvent_2 & 0xFFFF
+     83              {
+     84                switch ( MSGpkt->hdr.event )
+   \   000033   8E82         MOV     DPL,R6
+   \   000035   8F83         MOV     DPH,R7
+   \   000037   E0           MOVX    A,@DPTR
+   \   000038   24E6         ADD     A,#-0x1a
+   \   00003A   6007         JZ      ??S2App_ProcessEvent_3
+   \   00003C   2449         ADD     A,#0x49
+   \   00003E   6015         JZ      ??S2App_ProcessEvent_4
+   \   000040   02....       LJMP    ??S2App_ProcessEvent_5 & 0xFFFF
+     85                {
+     86                case AF_INCOMING_MSG_CMD:
+     87                  if(S2App_NwkState == DEV_END_DEVICE)
+   \                     ??S2App_ProcessEvent_3:
+   \   000043   90....       MOV     DPTR,#S2App_NwkState
+   \   000046   E0           MOVX    A,@DPTR
+   \   000047   6406         XRL     A,#0x6
+   \   000049   7007         JNZ     ??S2App_ProcessEvent_6
+     88                  {
+     89                      S2App_Anchor_MSGCB(MSGpkt);
+   \   00004B                ; Setup parameters for call to function S2App_Anchor_MSGCB
+   \   00004B   EE           MOV     A,R6
+   \   00004C   FA           MOV     R2,A
+   \   00004D   EF           MOV     A,R7
+   \   00004E   FB           MOV     R3,A
+   \   00004F   12....       LCALL   ??S2App_Anchor_MSGCB?relay
+     90                  }      
+     91                  break;
+   \                     ??S2App_ProcessEvent_6:
+   \   000052   02....       LJMP    ??S2App_ProcessEvent_5 & 0xFFFF
+     92                case ZDO_STATE_CHANGE:
+     93                  S2App_NwkState = (devStates_t)(MSGpkt->hdr.status);
+   \                     ??S2App_ProcessEvent_4:
+   \   000055   8E82         MOV     DPL,R6
+   \   000057   8F83         MOV     DPH,R7
+   \   000059   A3           INC     DPTR
+   \   00005A   E0           MOVX    A,@DPTR
+   \   00005B   90....       MOV     DPTR,#S2App_NwkState
+   \   00005E   F0           MOVX    @DPTR,A
+     94                  if(S2App_NwkState == DEV_END_DEVICE || S2App_NwkState == DEV_ROUTER)
+   \   00005F   90....       MOV     DPTR,#S2App_NwkState
+   \   000062   E0           MOVX    A,@DPTR
+   \   000063   6406         XRL     A,#0x6
+   \   000065   6008         JZ      ??S2App_ProcessEvent_7
+   \   000067   90....       MOV     DPTR,#S2App_NwkState
+   \   00006A   E0           MOVX    A,@DPTR
+   \   00006B   6407         XRL     A,#0x7
+   \   00006D   7078         JNZ     ??S2App_ProcessEvent_5
+     95                  { 
+     96                    localAddr = NLME_GetShortAddr();
+   \                     ??S2App_ProcessEvent_7:
+   \   00006F                ; Setup parameters for call to function NLME_GetShortAddr
+   \   00006F   12....       LCALL   ??NLME_GetShortAddr?relay
+   \   000072   90....       MOV     DPTR,#localAddr
+   \   000075   EA           MOV     A,R2
+   \   000076   F0           MOVX    @DPTR,A
+   \   000077   A3           INC     DPTR
+   \   000078   EB           MOV     A,R3
+   \   000079   F0           MOVX    @DPTR,A
+     97                    localAddrLen = sprintf(out,"%5u",localAddr);
+                                                  ^
+Warning[Pe167]: argument of type "unsigned char *" is incompatible with
+          parameter of type "char *"
+   \   00007A                ; Setup parameters for call to function sprintf
+   \   00007A   90....       MOV     DPTR,#localAddr
+   \   00007D   12....       LCALL   ?PUSH_XSTACK8_X_TWO
+   \   000080   7C..         MOV     R4,#`?<Constant "%5u">` & 0xff
+   \   000082   7D..         MOV     R5,#(`?<Constant "%5u">` >> 8) & 0xff
+   \   000084   7A..         MOV     R2,#out & 0xff
+   \   000086   7B..         MOV     R3,#(out >> 8) & 0xff
+   \   000088   12....       LCALL   ??sprintf?relay
+   \   00008B   7402         MOV     A,#0x2
+   \   00008D   12....       LCALL   ?DEALLOC_XSTACK8
+   \   000090   EA           MOV     A,R2
+   \   000091   90....       MOV     DPTR,#localAddrLen
+   \   000094   F0           MOVX    @DPTR,A
+     98                    AF_DataRequest(&S2APP_Broadcast_Addr,
+     99                                 &S2App_epDesc,
+    100                                 S2APP_RSSI_SINKADDR_REQ_CLUSTER_ID,
+    101                                 localAddrLen,
+    102                                 out,
+    103                                 &S2App_TransID,
+    104                                 AF_DISCV_ROUTE,
+    105                                 AF_DEFAULT_RADIUS);            
+   \   000095                ; Setup parameters for call to function AF_DataRequest
+   \   000095   75..1E       MOV     ?V0 + 3,#0x1e
+   \   000098   78..         MOV     R0,#?V0 + 3
+   \   00009A   12....       LCALL   ?PUSH_XSTACK_I_ONE
+   \   00009D   75....       MOV     ?V0 + 4,#S2App_TransID & 0xff
+   \   0000A0   75....       MOV     ?V0 + 5,#(S2App_TransID >> 8) & 0xff
+   \   0000A3   78..         MOV     R0,#?V0 + 4
+   \   0000A5   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0000A8   75....       MOV     ?V0 + 4,#out & 0xff
+   \   0000AB   75....       MOV     ?V0 + 5,#(out >> 8) & 0xff
+   \   0000AE   78..         MOV     R0,#?V0 + 4
+   \   0000B0   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0000B3   90....       MOV     DPTR,#localAddrLen
+   \   0000B6   E0           MOVX    A,@DPTR
+   \   0000B7   F5..         MOV     ?V0 + 4,A
+   \   0000B9   75..00       MOV     ?V0 + 5,#0x0
+   \   0000BC   78..         MOV     R0,#?V0 + 4
+   \   0000BE   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0000C1   75..04       MOV     ?V0 + 4,#0x4
+   \   0000C4   75..00       MOV     ?V0 + 5,#0x0
+   \   0000C7   78..         MOV     R0,#?V0 + 4
+   \   0000C9   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0000CC   7920         MOV     R1,#0x20
+   \   0000CE   7C..         MOV     R4,#S2App_epDesc & 0xff
+   \   0000D0   7D..         MOV     R5,#(S2App_epDesc >> 8) & 0xff
+   \   0000D2   7A..         MOV     R2,#S2APP_Broadcast_Addr & 0xff
+   \   0000D4   7B..         MOV     R3,#(S2APP_Broadcast_Addr >> 8) & 0xff
+   \   0000D6   12....       LCALL   ??AF_DataRequest?relay
+   \   0000D9   7409         MOV     A,#0x9
+   \   0000DB   12....       LCALL   ?DEALLOC_XSTACK8
+   \   0000DE   E9           MOV     A,R1
+    106                    HalLedSet(HAL_LED_1,HAL_LED_MODE_ON);
+   \   0000DF                ; Setup parameters for call to function HalLedSet
+   \   0000DF   7A01         MOV     R2,#0x1
+   \   0000E1   7901         MOV     R1,#0x1
+   \   0000E3   12....       LCALL   ??HalLedSet?relay
+   \   0000E6   E9           MOV     A,R1
+    107                  }       
+    108                  break;
+    109                default:
+    110                  break;
+    111                }      
+    112                osal_msg_deallocate( (uint8 *)MSGpkt );      
+   \                     ??S2App_ProcessEvent_5:
+   \   0000E7                ; Setup parameters for call to function osal_msg_deallocate
+   \   0000E7   EE           MOV     A,R6
+   \   0000E8   FA           MOV     R2,A
+   \   0000E9   EF           MOV     A,R7
+   \   0000EA   FB           MOV     R3,A
+   \   0000EB   12....       LCALL   ??osal_msg_deallocate?relay
+   \   0000EE   E9           MOV     A,R1
+    113                MSGpkt = (afIncomingMSGPacket_t *)osal_msg_receive( S2AppTaskID );
+   \   0000EF                ; Setup parameters for call to function osal_msg_receive
+   \   0000EF   90....       MOV     DPTR,#S2AppTaskID
+   \   0000F2   E0           MOVX    A,@DPTR
+   \   0000F3   F9           MOV     R1,A
+   \   0000F4   12....       LCALL   ??osal_msg_receive?relay
+   \   0000F7   8A..         MOV     ?V0 + 4,R2
+   \   0000F9   8B..         MOV     ?V0 + 5,R3
+   \   0000FB   AE..         MOV     R6,?V0 + 4
+   \   0000FD   AF..         MOV     R7,?V0 + 5
+   \   0000FF   02....       LJMP    ??S2App_ProcessEvent_1 & 0xFFFF
+    114              }   
+    115              return (events ^ SYS_EVENT_MSG);
+   \                     ??S2App_ProcessEvent_2:
+   \   000102   E5..         MOV     A,?V0 + 0
+   \   000104   6400         XRL     A,#0x0
+   \   000106   FA           MOV     R2,A
+   \   000107   E5..         MOV     A,?V0 + 1
+   \   000109   6480         XRL     A,#0x80
+   \   00010B   FB           MOV     R3,A
+   \   00010C   8004         SJMP    ??S2App_ProcessEvent_8
+    116            } 
+    117            return 0;
+   \                     ??S2App_ProcessEvent_0:
+   \   00010E   7A00         MOV     R2,#0x0
+   \   000110   7B00         MOV     R3,#0x0
+   \                     ??S2App_ProcessEvent_8:
+   \   000112   7F06         MOV     R7,#0x6
+   \   000114   02....       LJMP    ?BANKED_LEAVE_XDATA
+    118          }
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+    119          void S2App_Anchor_MSGCB(afIncomingMSGPacket_t *pkt)
+   \                     S2App_Anchor_MSGCB:
+    120          {  
+   \   000000   74F5         MOV     A,#-0xb
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 11
+   \   000005                ; Auto size: 0
+   \   000005   EA           MOV     A,R2
+   \   000006   FE           MOV     R6,A
+   \   000007   EB           MOV     A,R3
+   \   000008   FF           MOV     R7,A
+    121            if(S2APP_RSSI_REPORT_PERIODIC_CLUSTER_ID == pkt->clusterId && 1==hasAdd)
+   \   000009   8E82         MOV     DPL,R6
+   \   00000B   8F83         MOV     DPH,R7
+   \   00000D   A3           INC     DPTR
+   \   00000E   A3           INC     DPTR
+   \   00000F   A3           INC     DPTR
+   \   000010   A3           INC     DPTR
+   \   000011   E0           MOVX    A,@DPTR
+   \   000012   6402         XRL     A,#0x2
+   \   000014   7004         JNZ     ??S2App_Anchor_MSGCB_0
+   \   000016   A3           INC     DPTR
+   \   000017   E0           MOVX    A,@DPTR
+   \   000018   6400         XRL     A,#0x0
+   \                     ??S2App_Anchor_MSGCB_0:
+   \   00001A   6003         JZ      $+5
+   \   00001C   02....       LJMP    ??S2App_Anchor_MSGCB_1 & 0xFFFF
+   \   00001F   90....       MOV     DPTR,#hasAdd
+   \   000022   E0           MOVX    A,@DPTR
+   \   000023   6401         XRL     A,#0x1
+   \   000025   6003         JZ      $+5
+   \   000027   02....       LJMP    ??S2App_Anchor_MSGCB_1 & 0xFFFF
+    122            {
+    123              osal_memset(out,0,30);
+   \   00002A                ; Setup parameters for call to function osal_memset
+   \   00002A   7C1E         MOV     R4,#0x1e
+   \   00002C   7D00         MOV     R5,#0x0
+   \   00002E   7900         MOV     R1,#0x0
+   \   000030   7A..         MOV     R2,#out & 0xff
+   \   000032   7B..         MOV     R3,#(out >> 8) & 0xff
+   \   000034   12....       LCALL   ??osal_memset?relay
+    124              osal_memcpy(out,pkt->cmd.Data,5);
+   \   000037                ; Setup parameters for call to function osal_memcpy
+   \   000037   EE           MOV     A,R6
+   \   000038   2422         ADD     A,#0x22
+   \   00003A   F582         MOV     DPL,A
+   \   00003C   EF           MOV     A,R7
+   \   00003D   3400         ADDC    A,#0x0
+   \   00003F   F583         MOV     DPH,A
+   \   000041   E0           MOVX    A,@DPTR
+   \   000042   F5..         MOV     ?V0 + 0,A
+   \   000044   A3           INC     DPTR
+   \   000045   E0           MOVX    A,@DPTR
+   \   000046   F5..         MOV     ?V0 + 1,A
+   \   000048   75..00       MOV     ?V0 + 2,#0x0
+   \   00004B   78..         MOV     R0,#?V0 + 0
+   \   00004D   12....       LCALL   ?PUSH_XSTACK_I_THREE
+   \   000050   7C05         MOV     R4,#0x5
+   \   000052   7D00         MOV     R5,#0x0
+   \   000054   7A..         MOV     R2,#out & 0xff
+   \   000056   7B..         MOV     R3,#(out >> 8) & 0xff
+   \   000058   12....       LCALL   ??osal_memcpy?relay
+   \   00005B   7403         MOV     A,#0x3
+   \   00005D   12....       LCALL   ?DEALLOC_XSTACK8
+    125              out[5]=nodeID;
+   \   000060   90....       MOV     DPTR,#nodeID
+   \   000063   E0           MOVX    A,@DPTR
+   \   000064   90....       MOV     DPTR,#out + 5
+   \   000067   F0           MOVX    @DPTR,A
+    126              sprintf(&out[6],"%4d",pkt->rssi);   
+                             ^
+Warning[Pe167]: argument of type "unsigned char *" is incompatible with
+          parameter of type "char *"
+   \   000068                ; Setup parameters for call to function sprintf
+   \   000068   EE           MOV     A,R6
+   \   000069   2418         ADD     A,#0x18
+   \   00006B   F582         MOV     DPL,A
+   \   00006D   EF           MOV     A,R7
+   \   00006E   3400         ADDC    A,#0x0
+   \   000070   F583         MOV     DPH,A
+   \   000072   E0           MOVX    A,@DPTR
+   \   000073   F5..         MOV     ?V0 + 0,A
+   \   000075   33           RLC     A
+   \   000076   95E0         SUBB    A,0xE0 /* A   */
+   \   000078   F5..         MOV     ?V0 + 1,A
+   \   00007A   78..         MOV     R0,#?V0 + 0
+   \   00007C   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   00007F   7C..         MOV     R4,#`?<Constant "%4d">` & 0xff
+   \   000081   7D..         MOV     R5,#(`?<Constant "%4d">` >> 8) & 0xff
+   \   000083   7A..         MOV     R2,#(out + 6) & 0xff
+   \   000085   7B..         MOV     R3,#((out + 6) >> 8) & 0xff
+   \   000087   12....       LCALL   ??sprintf?relay
+   \   00008A   7402         MOV     A,#0x2
+   \   00008C   12....       LCALL   ?DEALLOC_XSTACK8
+    127              AF_DataRequest(&S2APP_Sink_Addr,
+    128                                 &S2App_epDesc,
+    129                                 S2APP_RSSI_REPORT_CLUSTER_ID,
+    130                                 10,
+    131                                 out,
+    132                                 &S2App_TransID,
+    133                                 AF_DISCV_ROUTE,
+    134                                 AF_DEFAULT_RADIUS);      
+   \   00008F                ; Setup parameters for call to function AF_DataRequest
+   \   00008F   75..1E       MOV     ?V0 + 0,#0x1e
+   \   000092   78..         MOV     R0,#?V0 + 0
+   \   000094   12....       LCALL   ?PUSH_XSTACK_I_ONE
+   \   000097   75....       MOV     ?V0 + 0,#S2App_TransID & 0xff
+   \   00009A   75....       MOV     ?V0 + 1,#(S2App_TransID >> 8) & 0xff
+   \   00009D   78..         MOV     R0,#?V0 + 0
+   \   00009F   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0000A2   75....       MOV     ?V0 + 0,#out & 0xff
+   \   0000A5   75....       MOV     ?V0 + 1,#(out >> 8) & 0xff
+   \   0000A8   78..         MOV     R0,#?V0 + 0
+   \   0000AA   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0000AD   75..0A       MOV     ?V0 + 0,#0xa
+   \   0000B0   75..00       MOV     ?V0 + 1,#0x0
+   \   0000B3   78..         MOV     R0,#?V0 + 0
+   \   0000B5   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0000B8   75..01       MOV     ?V0 + 0,#0x1
+   \   0000BB   75..00       MOV     ?V0 + 1,#0x0
+   \   0000BE   78..         MOV     R0,#?V0 + 0
+   \   0000C0   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0000C3   7920         MOV     R1,#0x20
+   \   0000C5   7C..         MOV     R4,#S2App_epDesc & 0xff
+   \   0000C7   7D..         MOV     R5,#(S2App_epDesc >> 8) & 0xff
+   \   0000C9   7A..         MOV     R2,#S2APP_Sink_Addr & 0xff
+   \   0000CB   7B..         MOV     R3,#(S2APP_Sink_Addr >> 8) & 0xff
+   \   0000CD   12....       LCALL   ??AF_DataRequest?relay
+   \   0000D0   7409         MOV     A,#0x9
+   \   0000D2   12....       LCALL   ?DEALLOC_XSTACK8
+   \   0000D5   E9           MOV     A,R1
+    135            }
+    136            if(S2APP_RSSI_SINKADDR_ACK_CLUSTER_ID == pkt->clusterId )
+   \                     ??S2App_Anchor_MSGCB_1:
+   \   0000D6   8E82         MOV     DPL,R6
+   \   0000D8   8F83         MOV     DPH,R7
+   \   0000DA   A3           INC     DPTR
+   \   0000DB   A3           INC     DPTR
+   \   0000DC   A3           INC     DPTR
+   \   0000DD   A3           INC     DPTR
+   \   0000DE   E0           MOVX    A,@DPTR
+   \   0000DF   6403         XRL     A,#0x3
+   \   0000E1   7004         JNZ     ??S2App_Anchor_MSGCB_2
+   \   0000E3   A3           INC     DPTR
+   \   0000E4   E0           MOVX    A,@DPTR
+   \   0000E5   6400         XRL     A,#0x0
+   \                     ??S2App_Anchor_MSGCB_2:
+   \   0000E7   7020         JNZ     ??S2App_Anchor_MSGCB_3
+    137            {    
+    138              S2APP_Sink_Addr.addr.shortAddr = s2n(pkt->cmd.Data);
+                                                          ^
+Warning[Pe167]: argument of type "unsigned char *" is incompatible with
+          parameter of type "int8 *"
+   \   0000E9                ; Setup parameters for call to function s2n
+   \   0000E9   EE           MOV     A,R6
+   \   0000EA   2422         ADD     A,#0x22
+   \   0000EC   F582         MOV     DPL,A
+   \   0000EE   EF           MOV     A,R7
+   \   0000EF   3400         ADDC    A,#0x0
+   \   0000F1   F583         MOV     DPH,A
+   \   0000F3   E0           MOVX    A,@DPTR
+   \   0000F4   FA           MOV     R2,A
+   \   0000F5   A3           INC     DPTR
+   \   0000F6   E0           MOVX    A,@DPTR
+   \   0000F7   FB           MOV     R3,A
+   \   0000F8   12....       LCALL   ??s2n?relay
+   \   0000FB   90....       MOV     DPTR,#S2APP_Sink_Addr
+   \   0000FE   EA           MOV     A,R2
+   \   0000FF   F0           MOVX    @DPTR,A
+   \   000100   A3           INC     DPTR
+   \   000101   EB           MOV     A,R3
+   \   000102   F0           MOVX    @DPTR,A
+    139              hasAdd = 1;
+   \   000103   90....       MOV     DPTR,#hasAdd
+   \   000106   7401         MOV     A,#0x1
+   \   000108   F0           MOVX    @DPTR,A
+    140            }
+    141          }
+   \                     ??S2App_Anchor_MSGCB_3:
+   \   000109   7F03         MOV     R7,#0x3
+   \   00010B   02....       LJMP    ?BANKED_LEAVE_XDATA
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+    142          uint16 s2n(int8 * s)
+   \                     s2n:
+    143          {
+   \   000000   74F7         MOV     A,#-0x9
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 9
+   \   000005                ; Auto size: 0
+   \   000005   EA           MOV     A,R2
+   \   000006   F8           MOV     R0,A
+   \   000007   EB           MOV     A,R3
+   \   000008   F9           MOV     R1,A
+    144            uint16 addr = 0;
+   \   000009   7A00         MOV     R2,#0x0
+   \   00000B   7B00         MOV     R3,#0x0
+    145            if(s[0]>='0' && s[0] <='9')
+   \   00000D   8882         MOV     DPL,R0
+   \   00000F   8983         MOV     DPH,R1
+   \   000011   E0           MOVX    A,@DPTR
+   \   000012   C3           CLR     C
+   \   000013   9430         SUBB    A,#0x30
+   \   000015   A2D2         MOV     C,0xD0 /* PSW */.2
+   \   000017   65D0         XRL     A,PSW
+   \   000019   33           RLC     A
+   \   00001A   403C         JC      ??s2n_0
+   \   00001C   8882         MOV     DPL,R0
+   \   00001E   8983         MOV     DPH,R1
+   \   000020   E0           MOVX    A,@DPTR
+   \   000021   C3           CLR     C
+   \   000022   943A         SUBB    A,#0x3a
+   \   000024   A2D2         MOV     C,0xD0 /* PSW */.2
+   \   000026   65D0         XRL     A,PSW
+   \   000028   33           RLC     A
+   \   000029   502D         JNC     ??s2n_0
+    146            {
+    147               addr+=(s[0]-'0')*10000;
+   \   00002B   8882         MOV     DPL,R0
+   \   00002D   8983         MOV     DPH,R1
+   \   00002F   E0           MOVX    A,@DPTR
+   \   000030   FC           MOV     R4,A
+   \   000031   33           RLC     A
+   \   000032   95E0         SUBB    A,0xE0 /* A   */
+   \   000034   FD           MOV     R5,A
+   \   000035   EC           MOV     A,R4
+   \   000036   24D0         ADD     A,#-0x30
+   \   000038   FC           MOV     R4,A
+   \   000039   ED           MOV     A,R5
+   \   00003A   34FF         ADDC    A,#-0x1
+   \   00003C   FD           MOV     R5,A
+   \   00003D   EC           MOV     A,R4
+   \   00003E   75F010       MOV     B,#0x10
+   \   000041   A4           MUL     AB
+   \   000042   CC           XCH     A,R4
+   \   000043   AEF0         MOV     R6,B
+   \   000045   75F027       MOV     B,#0x27
+   \   000048   A4           MUL     AB
+   \   000049   2E           ADD     A,R6
+   \   00004A   FE           MOV     R6,A
+   \   00004B   75F010       MOV     B,#0x10
+   \   00004E   ED           MOV     A,R5
+   \   00004F   A4           MUL     AB
+   \   000050   2E           ADD     A,R6
+   \   000051   FD           MOV     R5,A
+   \   000052   EA           MOV     A,R2
+   \   000053   2C           ADD     A,R4
+   \   000054   FA           MOV     R2,A
+   \   000055   EB           MOV     A,R3
+   \   000056   3D           ADDC    A,R5
+   \   000057   FB           MOV     R3,A
+    148            }
+    149            if(s[1]>='0' && s[1] <='9')
+   \                     ??s2n_0:
+   \   000058   8882         MOV     DPL,R0
+   \   00005A   8983         MOV     DPH,R1
+   \   00005C   A3           INC     DPTR
+   \   00005D   E0           MOVX    A,@DPTR
+   \   00005E   C3           CLR     C
+   \   00005F   9430         SUBB    A,#0x30
+   \   000061   A2D2         MOV     C,0xD0 /* PSW */.2
+   \   000063   65D0         XRL     A,PSW
+   \   000065   33           RLC     A
+   \   000066   403E         JC      ??s2n_1
+   \   000068   8882         MOV     DPL,R0
+   \   00006A   8983         MOV     DPH,R1
+   \   00006C   A3           INC     DPTR
+   \   00006D   E0           MOVX    A,@DPTR
+   \   00006E   C3           CLR     C
+   \   00006F   943A         SUBB    A,#0x3a
+   \   000071   A2D2         MOV     C,0xD0 /* PSW */.2
+   \   000073   65D0         XRL     A,PSW
+   \   000075   33           RLC     A
+   \   000076   502E         JNC     ??s2n_1
+    150            {
+    151               addr+=(s[1]-'0')*1000;
+   \   000078   8882         MOV     DPL,R0
+   \   00007A   8983         MOV     DPH,R1
+   \   00007C   A3           INC     DPTR
+   \   00007D   E0           MOVX    A,@DPTR
+   \   00007E   FC           MOV     R4,A
+   \   00007F   33           RLC     A
+   \   000080   95E0         SUBB    A,0xE0 /* A   */
+   \   000082   FD           MOV     R5,A
+   \   000083   EC           MOV     A,R4
+   \   000084   24D0         ADD     A,#-0x30
+   \   000086   FC           MOV     R4,A
+   \   000087   ED           MOV     A,R5
+   \   000088   34FF         ADDC    A,#-0x1
+   \   00008A   FD           MOV     R5,A
+   \   00008B   EC           MOV     A,R4
+   \   00008C   75F0E8       MOV     B,#-0x18
+   \   00008F   A4           MUL     AB
+   \   000090   CC           XCH     A,R4
+   \   000091   AEF0         MOV     R6,B
+   \   000093   75F003       MOV     B,#0x3
+   \   000096   A4           MUL     AB
+   \   000097   2E           ADD     A,R6
+   \   000098   FE           MOV     R6,A
+   \   000099   75F0E8       MOV     B,#-0x18
+   \   00009C   ED           MOV     A,R5
+   \   00009D   A4           MUL     AB
+   \   00009E   2E           ADD     A,R6
+   \   00009F   FD           MOV     R5,A
+   \   0000A0   EA           MOV     A,R2
+   \   0000A1   2C           ADD     A,R4
+   \   0000A2   FA           MOV     R2,A
+   \   0000A3   EB           MOV     A,R3
+   \   0000A4   3D           ADDC    A,R5
+   \   0000A5   FB           MOV     R3,A
+    152            }
+    153            if(s[2]>='0' && s[2] <='9')
+   \                     ??s2n_1:
+   \   0000A6   8882         MOV     DPL,R0
+   \   0000A8   8983         MOV     DPH,R1
+   \   0000AA   A3           INC     DPTR
+   \   0000AB   A3           INC     DPTR
+   \   0000AC   E0           MOVX    A,@DPTR
+   \   0000AD   C3           CLR     C
+   \   0000AE   9430         SUBB    A,#0x30
+   \   0000B0   A2D2         MOV     C,0xD0 /* PSW */.2
+   \   0000B2   65D0         XRL     A,PSW
+   \   0000B4   33           RLC     A
+   \   0000B5   4040         JC      ??s2n_2
+   \   0000B7   8882         MOV     DPL,R0
+   \   0000B9   8983         MOV     DPH,R1
+   \   0000BB   A3           INC     DPTR
+   \   0000BC   A3           INC     DPTR
+   \   0000BD   E0           MOVX    A,@DPTR
+   \   0000BE   C3           CLR     C
+   \   0000BF   943A         SUBB    A,#0x3a
+   \   0000C1   A2D2         MOV     C,0xD0 /* PSW */.2
+   \   0000C3   65D0         XRL     A,PSW
+   \   0000C5   33           RLC     A
+   \   0000C6   502F         JNC     ??s2n_2
+    154            {
+    155               addr+=(s[2]-'0')*100;
+   \   0000C8   8882         MOV     DPL,R0
+   \   0000CA   8983         MOV     DPH,R1
+   \   0000CC   A3           INC     DPTR
+   \   0000CD   A3           INC     DPTR
+   \   0000CE   E0           MOVX    A,@DPTR
+   \   0000CF   FC           MOV     R4,A
+   \   0000D0   33           RLC     A
+   \   0000D1   95E0         SUBB    A,0xE0 /* A   */
+   \   0000D3   FD           MOV     R5,A
+   \   0000D4   EC           MOV     A,R4
+   \   0000D5   24D0         ADD     A,#-0x30
+   \   0000D7   FC           MOV     R4,A
+   \   0000D8   ED           MOV     A,R5
+   \   0000D9   34FF         ADDC    A,#-0x1
+   \   0000DB   FD           MOV     R5,A
+   \   0000DC   EC           MOV     A,R4
+   \   0000DD   75F064       MOV     B,#0x64
+   \   0000E0   A4           MUL     AB
+   \   0000E1   CC           XCH     A,R4
+   \   0000E2   AEF0         MOV     R6,B
+   \   0000E4   75F000       MOV     B,#0x0
+   \   0000E7   A4           MUL     AB
+   \   0000E8   2E           ADD     A,R6
+   \   0000E9   FE           MOV     R6,A
+   \   0000EA   75F064       MOV     B,#0x64
+   \   0000ED   ED           MOV     A,R5
+   \   0000EE   A4           MUL     AB
+   \   0000EF   2E           ADD     A,R6
+   \   0000F0   FD           MOV     R5,A
+   \   0000F1   EA           MOV     A,R2
+   \   0000F2   2C           ADD     A,R4
+   \   0000F3   FA           MOV     R2,A
+   \   0000F4   EB           MOV     A,R3
+   \   0000F5   3D           ADDC    A,R5
+   \   0000F6   FB           MOV     R3,A
+    156            }
+    157            if(s[3]>='0' && s[3] <='9')
+   \                     ??s2n_2:
+   \   0000F7   8882         MOV     DPL,R0
+   \   0000F9   8983         MOV     DPH,R1
+   \   0000FB   A3           INC     DPTR
+   \   0000FC   A3           INC     DPTR
+   \   0000FD   A3           INC     DPTR
+   \   0000FE   E0           MOVX    A,@DPTR
+   \   0000FF   C3           CLR     C
+   \   000100   9430         SUBB    A,#0x30
+   \   000102   A2D2         MOV     C,0xD0 /* PSW */.2
+   \   000104   65D0         XRL     A,PSW
+   \   000106   33           RLC     A
+   \   000107   4042         JC      ??s2n_3
+   \   000109   8882         MOV     DPL,R0
+   \   00010B   8983         MOV     DPH,R1
+   \   00010D   A3           INC     DPTR
+   \   00010E   A3           INC     DPTR
+   \   00010F   A3           INC     DPTR
+   \   000110   E0           MOVX    A,@DPTR
+   \   000111   C3           CLR     C
+   \   000112   943A         SUBB    A,#0x3a
+   \   000114   A2D2         MOV     C,0xD0 /* PSW */.2
+   \   000116   65D0         XRL     A,PSW
+   \   000118   33           RLC     A
+   \   000119   5030         JNC     ??s2n_3
+    158            {
+    159               addr+=(s[3]-'0')*10;
+   \   00011B   8882         MOV     DPL,R0
+   \   00011D   8983         MOV     DPH,R1
+   \   00011F   A3           INC     DPTR
+   \   000120   A3           INC     DPTR
+   \   000121   A3           INC     DPTR
+   \   000122   E0           MOVX    A,@DPTR
+   \   000123   FC           MOV     R4,A
+   \   000124   33           RLC     A
+   \   000125   95E0         SUBB    A,0xE0 /* A   */
+   \   000127   FD           MOV     R5,A
+   \   000128   EC           MOV     A,R4
+   \   000129   24D0         ADD     A,#-0x30
+   \   00012B   FC           MOV     R4,A
+   \   00012C   ED           MOV     A,R5
+   \   00012D   34FF         ADDC    A,#-0x1
+   \   00012F   FD           MOV     R5,A
+   \   000130   EC           MOV     A,R4
+   \   000131   75F00A       MOV     B,#0xa
+   \   000134   A4           MUL     AB
+   \   000135   CC           XCH     A,R4
+   \   000136   AEF0         MOV     R6,B
+   \   000138   75F000       MOV     B,#0x0
+   \   00013B   A4           MUL     AB
+   \   00013C   2E           ADD     A,R6
+   \   00013D   FE           MOV     R6,A
+   \   00013E   75F00A       MOV     B,#0xa
+   \   000141   ED           MOV     A,R5
+   \   000142   A4           MUL     AB
+   \   000143   2E           ADD     A,R6
+   \   000144   FD           MOV     R5,A
+   \   000145   EA           MOV     A,R2
+   \   000146   2C           ADD     A,R4
+   \   000147   FA           MOV     R2,A
+   \   000148   EB           MOV     A,R3
+   \   000149   3D           ADDC    A,R5
+   \   00014A   FB           MOV     R3,A
+    160            }
+    161            if(s[4]>='0' && s[4] <='9')
+   \                     ??s2n_3:
+   \   00014B   8882         MOV     DPL,R0
+   \   00014D   8983         MOV     DPH,R1
+   \   00014F   A3           INC     DPTR
+   \   000150   A3           INC     DPTR
+   \   000151   A3           INC     DPTR
+   \   000152   A3           INC     DPTR
+   \   000153   E0           MOVX    A,@DPTR
+   \   000154   C3           CLR     C
+   \   000155   9430         SUBB    A,#0x30
+   \   000157   A2D2         MOV     C,0xD0 /* PSW */.2
+   \   000159   65D0         XRL     A,PSW
+   \   00015B   33           RLC     A
+   \   00015C   402F         JC      ??s2n_4
+   \   00015E   8882         MOV     DPL,R0
+   \   000160   8983         MOV     DPH,R1
+   \   000162   A3           INC     DPTR
+   \   000163   A3           INC     DPTR
+   \   000164   A3           INC     DPTR
+   \   000165   A3           INC     DPTR
+   \   000166   E0           MOVX    A,@DPTR
+   \   000167   C3           CLR     C
+   \   000168   943A         SUBB    A,#0x3a
+   \   00016A   A2D2         MOV     C,0xD0 /* PSW */.2
+   \   00016C   65D0         XRL     A,PSW
+   \   00016E   33           RLC     A
+   \   00016F   501C         JNC     ??s2n_4
+    162            {
+    163               addr+=(s[4]-'0');
+   \   000171   8882         MOV     DPL,R0
+   \   000173   8983         MOV     DPH,R1
+   \   000175   A3           INC     DPTR
+   \   000176   A3           INC     DPTR
+   \   000177   A3           INC     DPTR
+   \   000178   A3           INC     DPTR
+   \   000179   E0           MOVX    A,@DPTR
+   \   00017A   FC           MOV     R4,A
+   \   00017B   33           RLC     A
+   \   00017C   95E0         SUBB    A,0xE0 /* A   */
+   \   00017E   FD           MOV     R5,A
+   \   00017F   EC           MOV     A,R4
+   \   000180   24D0         ADD     A,#-0x30
+   \   000182   FC           MOV     R4,A
+   \   000183   ED           MOV     A,R5
+   \   000184   34FF         ADDC    A,#-0x1
+   \   000186   FD           MOV     R5,A
+   \   000187   EA           MOV     A,R2
+   \   000188   2C           ADD     A,R4
+   \   000189   FA           MOV     R2,A
+   \   00018A   EB           MOV     A,R3
+   \   00018B   3D           ADDC    A,R5
+   \   00018C   FB           MOV     R3,A
+    164            }        
+    165            return addr;
+   \                     ??s2n_4:
+   \   00018D   7F01         MOV     R7,#0x1
+   \   00018F   02....       LJMP    ?BANKED_LEAVE_XDATA
+    166          }
+
+   \                                 In  segment XDATA_ID, align 1, keep-with-next
+   \                     `?<Initializer for S2APP_ClusterIDS>`:
+   \   000000   0100         DW 1
+   \   000002   0200         DW 2
+   \   000004   0300         DW 3
+   \   000006   0400         DW 4
+
+   \                                 In  segment XDATA_ID, align 1, keep-with-next
+   \                     `?<Initializer for S2APP_SimpleDesc>`:
+   \   000000   1E           DB 30
+   \   000001   090F         DW 3849
+   \   000003   0000         DW 0
+   \   000005   00           DB 0
+   \   000006   04           DB 4
+   \   000007   ....         DW S2APP_ClusterIDS
+   \   000009   04           DB 4
+   \   00000A   ....         DW S2APP_ClusterIDS
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??S2App_Init?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    S2App_Init
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??S2App_ProcessEvent?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    S2App_ProcessEvent
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??S2App_Anchor_MSGCB?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    S2App_Anchor_MSGCB
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??s2n?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    s2n
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "%5u">`:
+   \   000000   25357500     DB "%5u"
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "%4d">`:
+   \   000000   25346400     DB "%4d"
+
+   Maximum stack usage in bytes:
+
+     Function                 ISTACK PSTACK XSTACK
+     --------                 ------ ------ ------
+     S2App_Anchor_MSGCB           0      0     34
+       -> osal_memset             0      0     22
+       -> osal_memcpy             0      0     28
+       -> sprintf                 0      0     26
+       -> AF_DataRequest          0      0     40
+       -> s2n                     0      0     22
+     S2App_Init                   0      0      9
+       -> afRegister              0      0     18
+     S2App_ProcessEvent           0      0     23
+       -> osal_msg_receive        0      0     28
+       -> S2App_Anchor_MSGCB      0      0     28
+       -> NLME_GetShortAddr       0      0     28
+       -> sprintf                 0      0     32
+       -> AF_DataRequest          0      0     46
+       -> HalLedSet               0      0     28
+       -> osal_msg_deallocate     0      0     28
+       -> osal_msg_receive        0      0     28
+     s2n                          0      0     20
+
+
+   Segment part sizes:
+
+     Function/Label                      Bytes
+     --------------                      -----
+     S2APP_ClusterIDS                       8
+     S2APP_SimpleDesc                      12
+     S2AppTaskID                            1
+     out                                   30
+     S2App_NwkState                         1
+     S2App_TransID                          1
+     S2APP_Broadcast_Addr                  12
+     S2APP_Sink_Addr                       12
+     S2App_epDesc                           6
+     nodeID                                 1
+     hasAdd                                 1
+     localAddrLen                           1
+     localAddr                              2
+     S2App_Init                           124
+     S2App_ProcessEvent                   279
+     S2App_Anchor_MSGCB                   270
+     s2n                                  402
+     ?<Initializer for S2APP_ClusterIDS>    8
+     ?<Initializer for S2APP_SimpleDesc>   12
+     ??S2App_Init?relay                     6
+     ??S2App_ProcessEvent?relay             6
+     ??S2App_Anchor_MSGCB?relay             6
+     ??s2n?relay                            6
+     ?<Constant "%5u">                      4
+     ?<Constant "%4d">                      4
+
+ 
+ 1 075 bytes in segment BANKED_CODE
+    24 bytes in segment BANK_RELAYS
+    20 bytes in segment XDATA_I
+    20 bytes in segment XDATA_ID
+     8 bytes in segment XDATA_ROM_C
+    68 bytes in segment XDATA_Z
+ 
+ 1 119 bytes of CODE  memory
+     8 bytes of CONST memory
+    88 bytes of XDATA memory
+
+Errors: none
+Warnings: 3

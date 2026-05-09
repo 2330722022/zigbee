@@ -1,0 +1,298 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.1.10194/W32 for 8051         27/Jun/2024  10:41:02 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  G:\¶¤¶¤\project skeleton\Projects\zstack\Samples\S #
+#                          ampleApp\Source\Temperature.c                      #
+#    Command line       =  -f "G:\¶¤¶¤\project skeleton\Projects\zstack\Sampl #
+#                          es\SampleApp\CC2530DB\..\..\..\Tools\CC2530DB\f8wC #
+#                          oord.cfg" (-DCPU32MHZ -DROOT=__near_func           #
+#                          -DMAC_CFG_APP_PENDING_QUEUE=TRUE                   #
+#                          -DMAC_CFG_TX_DATA_MAX=5 -DMAC_CFG_TX_MAX=8         #
+#                          -DMAC_CFG_RX_MAX=5 -DZDO_COORDINATOR -DRTR_NWK)    #
+#                          -f "G:\¶¤¶¤\project skeleton\Projects\zstack\Sampl #
+#                          es\SampleApp\CC2530DB\..\..\..\Tools\CC2530DB\f8wC #
+#                          onfig.cfg" (-DZIGBEEPRO -DSECURE=0                 #
+#                          -DZG_SECURE_DYNAMIC=0 -DREFLECTOR                  #
+#                          -DDEFAULT_CHANLIST=0x00020000                      #
+#                          -DZDAPP_CONFIG_PAN_ID=0x9234                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DLINK_STATUS_JITTER_MASK=0x007F                   #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116                           #
+#                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const     #
+#                          __code" -DGENERIC=__generic                        #
+#                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000        #
+#                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)   #
+#                          -DREJOIN_POLL_RATE=440 "G:\¶¤¶¤\project            #
+#                          skeleton\Projects\zstack\Samples\SampleApp\Source\ #
+#                          Temperature.c" -D ZTOOL_P1 -D xMT_TASK -D          #
+#                          xMT_SYS_FUNC -D xMT_ZDO_FUNC -lC "G:\¶¤¶¤\project  #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\CoordinatorEB\List\" -lA "G:\¶¤¶¤\project        #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\CoordinatorEB\List\" --diag_suppress             #
+#                          Pe001,Pa010 -o "G:\¶¤¶¤\project                    #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\CoordinatorEB\Obj\" -e --no_cse --no_unroll      #
+#                          --no_inline --no_code_motion --no_tbaa --debug     #
+#                          --core=plain --dptr=16,1 --data_model=large        #
+#                          --code_model=banked --calling_convention=xdata_ree #
+#                          ntrant --place_constants=data_rom                  #
+#                          --nr_virtual_regs 16 -I "G:\¶¤¶¤\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\" -I "G:\¶¤¶¤\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\Source\" -I           #
+#                          "G:\¶¤¶¤\project skeleton\Projects\zstack\Samples\ #
+#                          SampleApp\CC2530DB\..\..\..\ZMain\TI2530DB\" -I    #
+#                          "G:\¶¤¶¤\project skeleton\Projects\zstack\Samples\ #
+#                          SampleApp\CC2530DB\..\..\..\..\..\Components\hal\i #
+#                          nclude\" -I "G:\¶¤¶¤\project                       #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\hal\target\CC2530EB\"  #
+#                          -I "G:\¶¤¶¤\project skeleton\Projects\zstack\Sampl #
+#                          es\SampleApp\CC2530DB\..\..\..\..\..\Components\ma #
+#                          c\include\" -I "G:\¶¤¶¤\project                    #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\high_level\" -I    #
+#                          "G:\¶¤¶¤\project skeleton\Projects\zstack\Samples\ #
+#                          SampleApp\CC2530DB\..\..\..\..\..\Components\mac\l #
+#                          ow_level\srf04\" -I "G:\¶¤¶¤\project               #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\si #
+#                          ngle_chip\" -I "G:\¶¤¶¤\project                    #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mt\" -I                #
+#                          "G:\¶¤¶¤\project skeleton\Projects\zstack\Samples\ #
+#                          SampleApp\CC2530DB\..\..\..\..\..\Components\osal\ #
+#                          include\" -I "G:\¶¤¶¤\project                      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\services\saddr\" -I    #
+#                          "G:\¶¤¶¤\project skeleton\Projects\zstack\Samples\ #
+#                          SampleApp\CC2530DB\..\..\..\..\..\Components\servi #
+#                          ces\sdata\" -I "G:\¶¤¶¤\project                    #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\af\" -I          #
+#                          "G:\¶¤¶¤\project skeleton\Projects\zstack\Samples\ #
+#                          SampleApp\CC2530DB\..\..\..\..\..\Components\stack #
+#                          \nwk\" -I "G:\¶¤¶¤\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sapi\" -I        #
+#                          "G:\¶¤¶¤\project skeleton\Projects\zstack\Samples\ #
+#                          SampleApp\CC2530DB\..\..\..\..\..\Components\stack #
+#                          \sec\" -I "G:\¶¤¶¤\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sys\" -I         #
+#                          "G:\¶¤¶¤\project skeleton\Projects\zstack\Samples\ #
+#                          SampleApp\CC2530DB\..\..\..\..\..\Components\stack #
+#                          \zdo\" -I "G:\¶¤¶¤\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\zmac\" -I              #
+#                          "G:\¶¤¶¤\project skeleton\Projects\zstack\Samples\ #
+#                          SampleApp\CC2530DB\..\..\..\..\..\Components\zmac\ #
+#                          f8w\" -On --require_prototypes                     #
+#    List file          =  G:\¶¤¶¤\project skeleton\Projects\zstack\Samples\S #
+#                          ampleApp\CC2530DB\CoordinatorEB\List\Temperature.l #
+#                          st                                                 #
+#    Object file        =  G:\¶¤¶¤\project skeleton\Projects\zstack\Samples\S #
+#                          ampleApp\CC2530DB\CoordinatorEB\Obj\Temperature.r5 #
+#                          1                                                  #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+G:\¶¤¶¤\project skeleton\Projects\zstack\Samples\SampleApp\Source\Temperature.c
+      1          #include "hal_adc.h"
+      2          #include "Temperature.h"
+      3          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+      4          void Temperature_Init(void)
+   \                     Temperature_Init:
+      5          {//³õÊ¼»¯ADºÍÎÂ¶È´«¸ÐÆ÷
+   \   000000   C082         PUSH    DPL
+   \   000002   C083         PUSH    DPH
+   \   000004                ; Saved register size: 2
+   \   000004                ; Auto size: 0
+      6              //APCFG |= 0x20;
+      7              TR0 |= 0x01;
+   \   000004   90624B       MOV     DPTR,#0x624b
+   \   000007   E0           MOVX    A,@DPTR
+   \   000008   D2E0         SETB    0xE0 /* A   */.0
+   \   00000A   F0           MOVX    @DPTR,A
+      8              ATEST &= 0xC0;
+   \   00000B   9061BD       MOV     DPTR,#0x61bd
+   \   00000E   E0           MOVX    A,@DPTR
+   \   00000F   54C0         ANL     A,#0xc0
+   \   000011   F0           MOVX    @DPTR,A
+      9              ATEST |= 0x01;
+   \   000012   9061BD       MOV     DPTR,#0x61bd
+   \   000015   E0           MOVX    A,@DPTR
+   \   000016   D2E0         SETB    0xE0 /* A   */.0
+   \   000018   F0           MOVX    @DPTR,A
+     10              HalAdcInit ();
+   \   000019                ; Setup parameters for call to function HalAdcInit
+   \   000019   12....       LCALL   ??HalAdcInit?relay
+     11              HalAdcSetReference(HAL_ADC_REF_125V);
+   \   00001C                ; Setup parameters for call to function HalAdcSetReference
+   \   00001C   7900         MOV     R1,#0x0
+   \   00001E   12....       LCALL   ??HalAdcSetReference?relay
+     12          }
+   \   000021   D083         POP     DPH
+   \   000023   D082         POP     DPL
+   \   000025   02....       LJMP    ?BRET
+     13          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     14          uint8 Temperature_GetVal(uint8 *buf)
+   \                     Temperature_GetVal:
+     15          {//²É¼¯ÎÂ¶È£¬·ÅÈëÊý×é
+   \   000000   74EC         MOV     A,#-0x14
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 20
+   \   000005                ; Auto size: 0
+   \   000005   EA           MOV     A,R2
+   \   000006   FE           MOV     R6,A
+   \   000007   EB           MOV     A,R3
+   \   000008   FF           MOV     R7,A
+     16              uint16 adcdata = HalAdcRead(HAL_ADC_CHANNEL_TEMP, HAL_ADC_RESOLUTION_12);
+   \   000009                ; Setup parameters for call to function HalAdcRead
+   \   000009   7A03         MOV     R2,#0x3
+   \   00000B   790E         MOV     R1,#0xe
+   \   00000D   12....       LCALL   ??HalAdcRead?relay
+   \   000010   8A..         MOV     ?V0 + 2,R2
+   \   000012   8B..         MOV     ?V0 + 3,R3
+   \   000014   85....       MOV     ?V0 + 0,?V0 + 2
+   \   000017   85....       MOV     ?V0 + 1,?V0 + 3
+     17              uint16 temperature = (uint16)((adcdata - 1367.5) / 4.5);
+   \   00001A   85....       MOV     ?V0 + 4,?V0 + 0
+   \   00001D   85....       MOV     ?V0 + 5,?V0 + 1
+   \   000020   E4           CLR     A
+   \   000021   F5..         MOV     ?V0 + 6,A
+   \   000023   F5..         MOV     ?V0 + 7,A
+   \   000025   78..         MOV     R0,#?V0 + 4
+   \   000027   12....       LCALL   ?UL_TO_FLT
+   \   00002A   90....       MOV     DPTR,#__Constant_c4aaf000
+   \   00002D   78..         MOV     R0,#?V0 + 8
+   \   00002F   12....       LCALL   ?L_MOV_X
+   \   000032   78..         MOV     R0,#?V0 + 4
+   \   000034   79..         MOV     R1,#?V0 + 8
+   \   000036   12....       LCALL   ?FLT_ADD
+   \   000039   90....       MOV     DPTR,#__Constant_40900000
+   \   00003C   78..         MOV     R0,#?V0 + 8
+   \   00003E   12....       LCALL   ?L_MOV_X
+   \   000041   78..         MOV     R0,#?V0 + 4
+   \   000043   79..         MOV     R1,#?V0 + 8
+   \   000045   12....       LCALL   ?FLT_DIV
+   \   000048   78..         MOV     R0,#?V0 + 4
+   \   00004A   12....       LCALL   ?FLT_TO_L
+   \   00004D   AC..         MOV     R4,?V0 + 4
+   \   00004F   AD..         MOV     R5,?V0 + 5
+     18              buf[0] = temperature / 10 + '0';
+   \   000051   EC           MOV     A,R4
+   \   000052   F8           MOV     R0,A
+   \   000053   ED           MOV     A,R5
+   \   000054   F9           MOV     R1,A
+   \   000055   7A0A         MOV     R2,#0xa
+   \   000057   7B00         MOV     R3,#0x0
+   \   000059   12....       LCALL   ?US_DIV_MOD
+   \   00005C   E8           MOV     A,R0
+   \   00005D   2430         ADD     A,#0x30
+   \   00005F   8E82         MOV     DPL,R6
+   \   000061   8F83         MOV     DPH,R7
+   \   000063   F0           MOVX    @DPTR,A
+     19              buf[1] = temperature % 10 + '0';
+   \   000064   EC           MOV     A,R4
+   \   000065   F8           MOV     R0,A
+   \   000066   ED           MOV     A,R5
+   \   000067   F9           MOV     R1,A
+   \   000068   7A0A         MOV     R2,#0xa
+   \   00006A   7B00         MOV     R3,#0x0
+   \   00006C   12....       LCALL   ?US_DIV_MOD
+   \   00006F   EA           MOV     A,R2
+   \   000070   2430         ADD     A,#0x30
+   \   000072   8E82         MOV     DPL,R6
+   \   000074   8F83         MOV     DPH,R7
+   \   000076   A3           INC     DPTR
+   \   000077   F0           MOVX    @DPTR,A
+     20              buf[2] = ' ';
+   \   000078   8E82         MOV     DPL,R6
+   \   00007A   8F83         MOV     DPH,R7
+   \   00007C   A3           INC     DPTR
+   \   00007D   A3           INC     DPTR
+   \   00007E   7420         MOV     A,#0x20
+   \   000080   F0           MOVX    @DPTR,A
+     21              return TEMPERATURE_GET_OK;
+   \   000081   7901         MOV     R1,#0x1
+   \   000083   7F0C         MOV     R7,#0xc
+   \   000085   02....       LJMP    ?BANKED_LEAVE_XDATA
+     22          }
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     __Constant_c4aaf000:
+   \   000000   00F0AAC4     DD 0C4AAF000H
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     __Constant_40900000:
+   \   000000   00009040     DD 40900000H
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??Temperature_Init?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    Temperature_Init
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??Temperature_GetVal?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    Temperature_GetVal
+
+   Maximum stack usage in bytes:
+
+     Function                ISTACK PSTACK XSTACK
+     --------                ------ ------ ------
+     Temperature_GetVal          1      0     20
+       -> HalAdcRead             0      0     40
+     Temperature_Init            2      0      0
+       -> HalAdcInit             4      0      0
+       -> HalAdcSetReference     4      0      0
+
+
+   Segment part sizes:
+
+     Function/Label             Bytes
+     --------------             -----
+     Temperature_Init             40
+     Temperature_GetVal          136
+     __Constant_c4aaf000           4
+     __Constant_40900000           4
+     ??Temperature_Init?relay      6
+     ??Temperature_GetVal?relay    6
+
+ 
+ 176 bytes in segment BANKED_CODE
+  12 bytes in segment BANK_RELAYS
+   8 bytes in segment XDATA_ROM_C
+ 
+ 188 bytes of CODE  memory
+   0 bytes of CONST memory (+ 8 bytes shared)
+
+Errors: none
+Warnings: none

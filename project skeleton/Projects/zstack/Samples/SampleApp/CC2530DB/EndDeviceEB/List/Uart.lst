@@ -1,0 +1,476 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.1.10194/W32 for 8051         09/Jul/2024  10:37:28 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  G:\钉钉\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\Source\Uart.c                      #
+#    Command line       =  -f "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wEndev.cfg"            #
+#                          (-DCPU32MHZ -DROOT=__near_func                     #
+#                          -DMAC_CFG_TX_DATA_MAX=3 -DMAC_CFG_TX_MAX=6         #
+#                          -DMAC_CFG_RX_MAX=3) -f "G:\钉钉\zigbee\project     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wConfig.cfg"           #
+#                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0      #
+#                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00002000          #
+#                          -DZDAPP_CONFIG_PAN_ID=0x6521                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DLINK_STATUS_JITTER_MASK=0x007F                   #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116                           #
+#                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const     #
+#                          __code" -DGENERIC=__generic                        #
+#                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000        #
+#                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)   #
+#                          -DREJOIN_POLL_RATE=440 "G:\钉钉\zigbee\project     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\Source\ #
+#                          Uart.c" -D ZTOOL_P1 -lC "G:\钉钉\zigbee\project    #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\EndDeviceEB\List\" -lA "G:\钉钉\zigbee\project   #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\EndDeviceEB\List\" --diag_suppress Pe001,Pa010   #
+#                          -o "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\EndDeviceEB\Obj\" -e --no_cse --no_unroll        #
+#                          --no_inline --no_code_motion --no_tbaa --debug     #
+#                          --core=plain --dptr=16,1 --data_model=large        #
+#                          --code_model=banked --calling_convention=xdata_ree #
+#                          ntrant --place_constants=data_rom                  #
+#                          --nr_virtual_regs 16 -I "G:\钉钉\zigbee\project    #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\" -I "G:\钉钉\zigbee\project                     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\Source\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\ZMain\TI2530DB\" -I                     #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\hal\include\" -I "G:\钉钉\zigbee\project         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\hal\target\CC2530EB\"  #
+#                          -I "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\include\" -I       #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\mac\high_level\" -I "G:\钉钉\zigbee\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\"  #
+#                          -I "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\si #
+#                          ngle_chip\" -I "G:\钉钉\zigbee\project             #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mt\" -I                #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\osal\include\" -I "G:\钉钉\zigbee\project        #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\services\saddr\" -I    #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\services\sdata\" -I "G:\钉钉\zigbee\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\af\" -I          #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\nwk\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sapi\" -I        #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\sec\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sys\" -I         #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\zdo\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\zmac\" -I              #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\zmac\f8w\" -On --require_prototypes              #
+#    List file          =  G:\钉钉\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\CC2530DB\EndDeviceEB\List\Uart.lst #
+#    Object file        =  G:\钉钉\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\CC2530DB\EndDeviceEB\Obj\Uart.r51  #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+G:\钉钉\zigbee\project skeleton\Projects\zstack\Samples\SampleApp\Source\Uart.c
+      1          #include <ioCC2530.h>
+
+   \                                 In  segment SFR_AN, at 0x86
+   \   unsigned char volatile __sfr U0CSR
+   \                     U0CSR:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0x90
+   \   union <unnamed> volatile __sfr _A_P1
+   \                     _A_P1:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0x9e
+   \   unsigned char volatile __sfr CLKCONSTA
+   \                     CLKCONSTA:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xa8
+   \   union <unnamed> volatile __sfr _A_IEN0
+   \                     _A_IEN0:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xbe
+   \   unsigned char volatile __sfr SLEEPCMD
+   \                     SLEEPCMD:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xc1
+   \   unsigned char volatile __sfr U0DBUF
+   \                     U0DBUF:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xc2
+   \   unsigned char volatile __sfr U0BAUD
+   \                     U0BAUD:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xc5
+   \   unsigned char volatile __sfr U0GCR
+   \                     U0GCR:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xc6
+   \   unsigned char volatile __sfr CLKCONCMD
+   \                     CLKCONCMD:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xe8
+   \   union <unnamed> volatile __sfr _A_IRCON2
+   \                     _A_IRCON2:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xf1
+   \   unsigned char volatile __sfr PERCFG
+   \                     PERCFG:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xf3
+   \   unsigned char volatile __sfr P0SEL
+   \                     P0SEL:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xfe
+   \   unsigned char volatile __sfr P1DIR
+   \                     P1DIR:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xff
+   \   unsigned char volatile __sfr P2DIR
+   \                     P2DIR:
+   \   000000                DS 1
+      2          #include <string.h>
+      3          #define uint unsigned int
+      4          #define uchar unsigned char
+      5          //定义控制LED灯的端口
+      6          #define LED1 P1_0    //定义LED1为P10口控制
+      7          #define LED2 P1_1    //定义LED1为P11口控制
+      8          //函数声明
+      9          void Delayms(uint xms);    //延时函数
+     10          void InitLed(void);        //初始化P1口
+     11          void InitUart(void);           //初始化串口
+     12          void Uart_Send_String(char *Data,int len);
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     13          char Rxdata[50];
+   \                     Rxdata:
+   \   000000                DS 50
+   \   000032                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_I, align 1, keep-with-next
+     14          uchar RXTXflag = 1; 
+   \                     RXTXflag:
+   \   000000                DS 1
+   \   000001                REQUIRE `?<Initializer for RXTXflag>`
+   \   000001                REQUIRE __INIT_XDATA_I
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     15          char temp; 
+   \                     temp:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     16          uchar  datanumber = 0;
+   \                     datanumber:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+     17          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     18          void Delayms(uint xms)   
+   \                     Delayms:
+     19          {
+   \   000000                ; Saved register size: 0
+   \   000000                ; Auto size: 0
+     20            uint i,j;
+     21            for(i=xms;i>0;i--)
+   \   000000   EA           MOV     A,R2
+   \   000001   FC           MOV     R4,A
+   \   000002   EB           MOV     A,R3
+   \   000003   FD           MOV     R5,A
+   \                     ??Delayms_0:
+   \   000004   EC           MOV     A,R4
+   \   000005   4D           ORL     A,R5
+   \   000006   601C         JZ      ??Delayms_1
+     22              for(j=587;j>0;j--);
+   \   000008   784B         MOV     R0,#0x4b
+   \   00000A   7902         MOV     R1,#0x2
+   \                     ??Delayms_2:
+   \   00000C   E8           MOV     A,R0
+   \   00000D   49           ORL     A,R1
+   \   00000E   600A         JZ      ??Delayms_3
+   \   000010   E8           MOV     A,R0
+   \   000011   24FF         ADD     A,#-0x1
+   \   000013   F8           MOV     R0,A
+   \   000014   E9           MOV     A,R1
+   \   000015   34FF         ADDC    A,#-0x1
+   \   000017   F9           MOV     R1,A
+   \   000018   80F2         SJMP    ??Delayms_2
+   \                     ??Delayms_3:
+   \   00001A   EC           MOV     A,R4
+   \   00001B   24FF         ADD     A,#-0x1
+   \   00001D   FC           MOV     R4,A
+   \   00001E   ED           MOV     A,R5
+   \   00001F   34FF         ADDC    A,#-0x1
+   \   000021   FD           MOV     R5,A
+   \   000022   80E0         SJMP    ??Delayms_0
+     23          }  
+   \                     ??Delayms_1:
+   \   000024   02....       LJMP    ?BRET
+     24          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     25          void InitLed(void)
+   \                     InitLed:
+     26          {
+   \   000000                ; Saved register size: 0
+   \   000000                ; Auto size: 0
+     27            P1DIR |= 0x03; //P10、P11定义为输出
+   \   000000   43FE03       ORL     0xfe,#0x3
+     28            LED1 = 0;     //关LED1
+   \   000003   C290         CLR     0x90.0
+     29            LED2 = 0;     //关LD2
+   \   000005   C291         CLR     0x90.1
+     30          }
+   \   000007   02....       LJMP    ?BRET
+   \   00000A                REQUIRE P1DIR
+   \   00000A                REQUIRE _A_P1
+     31           
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     32          void InitUart(void)
+   \                     InitUart:
+     33          {
+   \   000000                ; Saved register size: 0
+   \   000000                ; Auto size: 0
+     34              CLKCONCMD &= ~0x40;      // 设置系统时钟源为 32MHZ晶振
+   \   000000   53C6BF       ANL     0xc6,#0xbf
+     35              while(CLKCONSTA & 0x40);    // 等待晶振稳定 
+   \                     ??InitUart_0:
+   \   000003   E59E         MOV     A,0x9e
+   \   000005   A2E6         MOV     C,0xE0 /* A   */.6
+   \   000007   40FA         JC      ??InitUart_0
+     36              CLKCONCMD &= ~0x47;      // 设置系统主时钟频率为 32MHZ
+   \   000009   53C6B8       ANL     0xc6,#0xb8
+     37              SLEEPCMD|=0x04;        //关闭不用的RC振荡器
+   \   00000C   43BE04       ORL     0xbe,#0x4
+     38               
+     39              PERCFG = 0x00;           //使用串口1的备用位置1 P0口 
+   \   00000F   75F100       MOV     0xf1,#0x0
+     40              P0SEL  = 0x3c;           //P0_2,P0_3,P0_4,P0_5用作串口,第二功能 
+   \   000012   75F33C       MOV     0xf3,#0x3c
+     41              P2DIR &= ~0XC0;         //P0优先作为UART0 ，优先级
+   \   000015   53FF3F       ANL     0xff,#0x3f
+     42               
+     43              U0CSR |= 0x80;           //UART 方式 
+   \   000018   438680       ORL     0x86,#0x80
+     44              U0GCR |= 8;              //U0GCR与U0BAUD配合     
+   \   00001B   43C508       ORL     0xc5,#0x8
+     45              U0BAUD = 216;            //波特率设为9600
+   \   00001E   75C2D8       MOV     0xc2,#-0x28
+     46              UTX0IF = 1;              //UART0 TX 中断标志初始置位1  （收发时候）
+   \   000021   D2E9         SETB    0xe8.1
+     47              U0CSR |= 0X40;           //允许接收 
+   \   000023   438640       ORL     0x86,#0x40
+     48              IEN0 |= 0x84;             //开总中断，接收中断    
+   \   000026   43A884       ORL     0xa8,#0x84
+     49          }
+   \   000029   02....       LJMP    ?BRET
+   \   00002C                REQUIRE CLKCONCMD
+   \   00002C                REQUIRE CLKCONSTA
+   \   00002C                REQUIRE SLEEPCMD
+   \   00002C                REQUIRE PERCFG
+   \   00002C                REQUIRE P0SEL
+   \   00002C                REQUIRE P2DIR
+   \   00002C                REQUIRE U0CSR
+   \   00002C                REQUIRE U0GCR
+   \   00002C                REQUIRE U0BAUD
+   \   00002C                REQUIRE _A_IRCON2
+   \   00002C                REQUIRE _A_IEN0
+     50          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     51          void Uart_Send_String(char *Data,int len) 
+   \                     Uart_Send_String:
+     52          { 
+   \   000000   74F7         MOV     A,#-0x9
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 9
+   \   000005                ; Auto size: 0
+     53              int j; 
+     54              for(j=0;j<len;j++) 
+   \   000005   7800         MOV     R0,#0x0
+   \   000007   7900         MOV     R1,#0x0
+   \                     ??Uart_Send_String_0:
+   \   000009   C3           CLR     C
+   \   00000A   E8           MOV     A,R0
+   \   00000B   9C           SUBB    A,R4
+   \   00000C   E9           MOV     A,R1
+   \   00000D   9D           SUBB    A,R5
+   \   00000E   A2D2         MOV     C,0xD0 /* PSW */.2
+   \   000010   65D0         XRL     A,PSW
+   \   000012   33           RLC     A
+   \   000013   5020         JNC     ??Uart_Send_String_1
+     55              { 
+     56                  U0DBUF = *Data++; 
+   \   000015   8A82         MOV     DPL,R2
+   \   000017   8B83         MOV     DPH,R3
+   \   000019   E0           MOVX    A,@DPTR
+   \   00001A   F5C1         MOV     0xc1,A
+   \   00001C   8A82         MOV     DPL,R2
+   \   00001E   8B83         MOV     DPH,R3
+   \   000020   A3           INC     DPTR
+   \   000021   AA82         MOV     R2,DPL
+   \   000023   AB83         MOV     R3,DPH
+     57                  while(UTX0IF == 0);      //发送完成标志位
+   \                     ??Uart_Send_String_2:
+   \   000025   A2E9         MOV     C,0xe8.1
+   \   000027   50FC         JNC     ??Uart_Send_String_2
+     58                  UTX0IF = 0;    //UART0 TX中断标志清0
+   \   000029   C2E9         CLR     0xe8.1
+     59              } 
+   \   00002B   E8           MOV     A,R0
+   \   00002C   2401         ADD     A,#0x1
+   \   00002E   F8           MOV     R0,A
+   \   00002F   E9           MOV     A,R1
+   \   000030   3400         ADDC    A,#0x0
+   \   000032   F9           MOV     R1,A
+   \   000033   80D4         SJMP    ??Uart_Send_String_0
+     60          }
+   \                     ??Uart_Send_String_1:
+   \   000035   7F01         MOV     R7,#0x1
+   \   000037   02....       LJMP    ?BANKED_LEAVE_XDATA
+   \   00003A                REQUIRE U0DBUF
+   \   00003A                REQUIRE _A_IRCON2
+
+   \                                 In  segment XDATA_ID, align 1, keep-with-next
+   \                     `?<Initializer for RXTXflag>`:
+   \   000000   01           DB 1
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??Delayms?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    Delayms
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??InitLed?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    InitLed
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??InitUart?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    InitUart
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??Uart_Send_String?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    Uart_Send_String
+
+   Maximum stack usage in bytes:
+
+     Function         ISTACK PSTACK XSTACK
+     --------         ------ ------ ------
+     Delayms              0      0      0
+     InitLed              0      0      0
+     InitUart             0      0      0
+     Uart_Send_String     0      0      9
+
+
+   Segment part sizes:
+
+     Function/Label              Bytes
+     --------------              -----
+     U0CSR                          1
+     _A_P1                          1
+     CLKCONSTA                      1
+     _A_IEN0                        1
+     SLEEPCMD                       1
+     U0DBUF                         1
+     U0BAUD                         1
+     U0GCR                          1
+     CLKCONCMD                      1
+     _A_IRCON2                      1
+     PERCFG                         1
+     P0SEL                          1
+     P1DIR                          1
+     P2DIR                          1
+     Rxdata                        50
+     RXTXflag                       1
+     temp                           1
+     datanumber                     1
+     Delayms                       39
+     InitLed                       10
+     InitUart                      44
+     Uart_Send_String              58
+     ?<Initializer for RXTXflag>    1
+     ??Delayms?relay                6
+     ??InitLed?relay                6
+     ??InitUart?relay               6
+     ??Uart_Send_String?relay       6
+
+ 
+ 151 bytes in segment BANKED_CODE
+  24 bytes in segment BANK_RELAYS
+  14 bytes in segment SFR_AN
+   1 byte  in segment XDATA_I
+   1 byte  in segment XDATA_ID
+  52 bytes in segment XDATA_Z
+ 
+ 176 bytes of CODE  memory
+   0 bytes of DATA  memory (+ 14 bytes shared)
+  53 bytes of XDATA memory
+
+Errors: none
+Warnings: none

@@ -1,0 +1,422 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.1.10194/W32 for 8051         22/Mar/2025  14:47:53 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  G:\钉钉\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\Source\MQ2.c                       #
+#    Command line       =  -f "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wCoord.cfg"            #
+#                          (-DCPU32MHZ -DROOT=__near_func                     #
+#                          -DMAC_CFG_APP_PENDING_QUEUE=TRUE                   #
+#                          -DMAC_CFG_TX_DATA_MAX=5 -DMAC_CFG_TX_MAX=8         #
+#                          -DMAC_CFG_RX_MAX=5 -DZDO_COORDINATOR -DRTR_NWK)    #
+#                          -f "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wConfig.cfg"           #
+#                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0      #
+#                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00008000          #
+#                          -DZDAPP_CONFIG_PAN_ID=0x6531                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DLINK_STATUS_JITTER_MASK=0x007F                   #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116                           #
+#                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const     #
+#                          __code" -DGENERIC=__generic                        #
+#                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000        #
+#                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)   #
+#                          -DREJOIN_POLL_RATE=440 "G:\钉钉\zigbee\project     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\Source\ #
+#                          MQ2.c" -D ZTOOL_P1 -D xMT_TASK -D xMT_SYS_FUNC -D  #
+#                          xMT_ZDO_FUNC -lC "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\CoordinatorEB\List\" -lA                         #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\CoordinatorEB\List\"     #
+#                          --diag_suppress Pe001,Pa010 -o                     #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\CoordinatorEB\Obj\" -e   #
+#                          --no_cse --no_unroll --no_inline --no_code_motion  #
+#                          --no_tbaa --debug --core=plain --dptr=16,1         #
+#                          --data_model=large --code_model=banked             #
+#                          --calling_convention=xdata_reentrant               #
+#                          --place_constants=data_rom --nr_virtual_regs 16    #
+#                          -I "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\" -I "G:\钉钉\zigbee\project                     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\Source\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\ZMain\TI2530DB\" -I                     #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\hal\include\" -I "G:\钉钉\zigbee\project         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\hal\target\CC2530EB\"  #
+#                          -I "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\include\" -I       #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\mac\high_level\" -I "G:\钉钉\zigbee\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\"  #
+#                          -I "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\si #
+#                          ngle_chip\" -I "G:\钉钉\zigbee\project             #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mt\" -I                #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\osal\include\" -I "G:\钉钉\zigbee\project        #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\services\saddr\" -I    #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\services\sdata\" -I "G:\钉钉\zigbee\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\af\" -I          #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\nwk\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sapi\" -I        #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\sec\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sys\" -I         #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\zdo\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\zmac\" -I              #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\zmac\f8w\" -On --require_prototypes              #
+#    List file          =  G:\钉钉\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\CC2530DB\CoordinatorEB\List\MQ2.ls #
+#                          t                                                  #
+#    Object file        =  G:\钉钉\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\CC2530DB\CoordinatorEB\Obj\MQ2.r51 #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+G:\钉钉\zigbee\project skeleton\Projects\zstack\Samples\SampleApp\Source\MQ2.c
+      1          #include "MQ2.h"
+      2          #include "ioCC2530.h"
+
+   \                                 In  segment SFR_AN, at 0xb4
+   \   unsigned char volatile __sfr ADCCON1
+   \                     ADCCON1:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xb6
+   \   unsigned char volatile __sfr ADCCON3
+   \                     ADCCON3:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xba
+   \   unsigned char volatile __sfr ADCL
+   \                     ADCL:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xbb
+   \   unsigned char volatile __sfr ADCH
+   \                     ADCH:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xf3
+   \   unsigned char volatile __sfr P0SEL
+   \                     P0SEL:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xfd
+   \   unsigned char volatile __sfr P0DIR
+   \                     P0DIR:
+   \   000000                DS 1
+      3          #include "stdio.h"
+      4          
+      5          #define MQ2_ADC_CHANNEL 6
+      6          #define MQ2_SENSOR_GET_OK 0
+      7          #define MQ2_SENSOR_GET_ERROR 1
+      8          
+      9          // 初始化MQ2传感器
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     10          void MQ2_Init(void) {
+   \                     MQ2_Init:
+   \   000000                ; Saved register size: 0
+   \   000000                ; Auto size: 0
+     11              // 配置P0_6为ADC输入
+     12              P0SEL |= (1 << MQ2_ADC_CHANNEL);  // P0_6作为外设功能（ADC）
+   \   000000   43F340       ORL     0xf3,#0x40
+     13              P0DIR &= ~(1 << MQ2_ADC_CHANNEL); // P0_6为输入
+   \   000003   53FDBF       ANL     0xfd,#0xbf
+     14              ADCCON3 = (0x0E << 4) | MQ2_ADC_CHANNEL; // 参考电压AVDD5，12位分辨率，选择通道6
+   \   000006   75B6E6       MOV     0xb6,#-0x1a
+     15              ADCCON1 |= 0x30;  // 选择ADC的启动模式为手动
+   \   000009   43B430       ORL     0xb4,#0x30
+     16          }
+   \   00000C   02....       LJMP    ?BRET
+   \   00000F                REQUIRE P0SEL
+   \   00000F                REQUIRE P0DIR
+   \   00000F                REQUIRE ADCCON3
+   \   00000F                REQUIRE ADCCON1
+     17          
+     18          // 读取MQ2传感器的ADC值
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     19          uint16 MQ2_ReadADC(void) {
+   \                     MQ2_ReadADC:
+   \   000000   C0..         PUSH    ?V0 + 0
+   \   000002   C0..         PUSH    ?V0 + 1
+   \   000004                ; Saved register size: 2
+   \   000004                ; Auto size: 0
+     20              uint8 low, high;
+     21              uint16 timeout = 10000;
+   \   000004   7810         MOV     R0,#0x10
+   \   000006   7927         MOV     R1,#0x27
+     22          
+     23              // 配置ADC转换
+     24              ADCCON3 = (0x00 << 4) | MQ2_ADC_CHANNEL; // VDD参考电压, 12位, 通道6
+   \   000008   75B606       MOV     0xb6,#0x6
+     25              ADCCON1 |= 0x40;  // 启动ADC转换
+   \   00000B   43B440       ORL     0xb4,#0x40
+     26          
+     27              // 等待ADC转换完成，最多等待timeout次
+     28              while (!(ADCCON1 & 0x80) && timeout--) {
+   \                     ??MQ2_ReadADC_0:
+   \   00000E   E5B4         MOV     A,0xb4
+   \   000010   A2E7         MOV     C,0xE0 /* A   */.7
+   \   000012   4010         JC      ??MQ2_ReadADC_1
+   \   000014   E8           MOV     A,R0
+   \   000015   FA           MOV     R2,A
+   \   000016   E9           MOV     A,R1
+   \   000017   FB           MOV     R3,A
+   \   000018   EA           MOV     A,R2
+   \   000019   24FF         ADD     A,#-0x1
+   \   00001B   F8           MOV     R0,A
+   \   00001C   EB           MOV     A,R3
+   \   00001D   34FF         ADDC    A,#-0x1
+   \   00001F   F9           MOV     R1,A
+   \   000020   EA           MOV     A,R2
+   \   000021   4B           ORL     A,R3
+   \   000022   70EA         JNZ     ??MQ2_ReadADC_0
+     29                  // 等待完成
+     30              }
+     31              
+     32              // 如果超时，返回错误值
+     33              if (timeout == 0) {
+   \                     ??MQ2_ReadADC_1:
+   \   000024   E8           MOV     A,R0
+   \   000025   49           ORL     A,R1
+   \   000026   7006         JNZ     ??MQ2_ReadADC_2
+     34                  return 0xFFFF;  // 超时返回0xFFFF表示错误
+   \   000028   7AFF         MOV     R2,#-0x1
+   \   00002A   7BFF         MOV     R3,#-0x1
+   \   00002C   801A         SJMP    ??MQ2_ReadADC_3
+     35              }
+     36          
+     37              // 读取ADC数据
+     38              low = ADCL;  
+   \                     ??MQ2_ReadADC_2:
+   \   00002E   E5BA         MOV     A,0xba
+   \   000030   F5..         MOV     ?V0 + 0,A
+     39              high = ADCH & 0x0F; // 只保留高4位
+   \   000032   E5BB         MOV     A,0xbb
+   \   000034   540F         ANL     A,#0xf
+   \   000036   FC           MOV     R4,A
+     40          
+     41              // 组合并返回12位的ADC值
+     42              return ((uint16)high << 8) | low;
+   \   000037   FA           MOV     R2,A
+   \   000038   7B00         MOV     R3,#0x0
+   \   00003A   E4           CLR     A
+   \   00003B   CA           XCH     A,R2
+   \   00003C   FB           MOV     R3,A
+   \   00003D   75..00       MOV     ?V0 + 1,#0x0
+   \   000040   EA           MOV     A,R2
+   \   000041   45..         ORL     A,?V0 + 0
+   \   000043   FA           MOV     R2,A
+   \   000044   EB           MOV     A,R3
+   \   000045   45..         ORL     A,?V0 + 1
+   \   000047   FB           MOV     R3,A
+   \                     ??MQ2_ReadADC_3:
+   \   000048   D0..         POP     ?V0 + 1
+   \   00004A   D0..         POP     ?V0 + 0
+   \   00004C   02....       LJMP    ?BRET
+   \   00004F                REQUIRE ADCCON3
+   \   00004F                REQUIRE ADCCON1
+   \   00004F                REQUIRE ADCL
+   \   00004F                REQUIRE ADCH
+     43          }
+     44          
+     45          // 获取MQ2传感器的读取值并格式化
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     46          uint8 MQ2_GetVal(uint8 *buf, uint8 *buflen) {
+   \                     MQ2_GetVal:
+   \   000000   74F2         MOV     A,#-0xe
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 14
+   \   000005                ; Auto size: 0
+   \   000005   EA           MOV     A,R2
+   \   000006   FE           MOV     R6,A
+   \   000007   EB           MOV     A,R3
+   \   000008   FF           MOV     R7,A
+   \   000009   8C..         MOV     ?V0 + 0,R4
+   \   00000B   8D..         MOV     ?V0 + 1,R5
+     47              uint16 adcValue;
+     48          
+     49              // 获取ADC值
+     50              adcValue = MQ2_ReadADC();
+   \   00000D                ; Setup parameters for call to function MQ2_ReadADC
+   \   00000D   12....       LCALL   ??MQ2_ReadADC?relay
+   \   000010   8A..         MOV     ?V0 + 4,R2
+   \   000012   8B..         MOV     ?V0 + 5,R3
+   \   000014   85....       MOV     ?V0 + 2,?V0 + 4
+   \   000017   85....       MOV     ?V0 + 3,?V0 + 5
+     51          
+     52              // 如果读取失败，返回错误信息
+     53              if (adcValue == 0xFFFF) {
+   \   00001A   74FF         MOV     A,#-0x1
+   \   00001C   65..         XRL     A,?V0 + 2
+   \   00001E   7004         JNZ     ??MQ2_GetVal_0
+   \   000020   74FF         MOV     A,#-0x1
+   \   000022   65..         XRL     A,?V0 + 3
+   \                     ??MQ2_GetVal_0:
+   \   000024   7017         JNZ     ??MQ2_GetVal_1
+     54                  *buflen = sprintf((char *)buf, "MQ2:Error");
+   \   000026                ; Setup parameters for call to function sprintf
+   \   000026   7C..         MOV     R4,#`?<Constant "MQ2:Error">` & 0xff
+   \   000028   7D..         MOV     R5,#(`?<Constant "MQ2:Error">` >> 8) & 0xff
+   \   00002A   EE           MOV     A,R6
+   \   00002B   FA           MOV     R2,A
+   \   00002C   EF           MOV     A,R7
+   \   00002D   FB           MOV     R3,A
+   \   00002E   12....       LCALL   ??sprintf?relay
+   \   000031   EA           MOV     A,R2
+   \   000032   85..82       MOV     DPL,?V0 + 0
+   \   000035   85..83       MOV     DPH,?V0 + 1
+   \   000038   F0           MOVX    @DPTR,A
+     55                  return MQ2_SENSOR_GET_ERROR;
+   \   000039   7901         MOV     R1,#0x1
+   \   00003B   801F         SJMP    ??MQ2_GetVal_2
+     56              }   
+     57          
+     58              // 格式化并保存值到buf
+     59              *buflen = sprintf((char *)buf, "mq2:%u", adcValue);
+   \                     ??MQ2_GetVal_1:
+   \   00003D                ; Setup parameters for call to function sprintf
+   \   00003D   78..         MOV     R0,#?V0 + 2
+   \   00003F   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   000042   7C..         MOV     R4,#`?<Constant "mq2:%u">` & 0xff
+   \   000044   7D..         MOV     R5,#(`?<Constant "mq2:%u">` >> 8) & 0xff
+   \   000046   EE           MOV     A,R6
+   \   000047   FA           MOV     R2,A
+   \   000048   EF           MOV     A,R7
+   \   000049   FB           MOV     R3,A
+   \   00004A   12....       LCALL   ??sprintf?relay
+   \   00004D   7402         MOV     A,#0x2
+   \   00004F   12....       LCALL   ?DEALLOC_XSTACK8
+   \   000052   EA           MOV     A,R2
+   \   000053   85..82       MOV     DPL,?V0 + 0
+   \   000056   85..83       MOV     DPH,?V0 + 1
+   \   000059   F0           MOVX    @DPTR,A
+     60              return MQ2_SENSOR_GET_OK;
+   \   00005A   7900         MOV     R1,#0x0
+   \                     ??MQ2_GetVal_2:
+   \   00005C   7F06         MOV     R7,#0x6
+   \   00005E   02....       LJMP    ?BANKED_LEAVE_XDATA
+     61          }
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??MQ2_Init?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    MQ2_Init
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??MQ2_ReadADC?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    MQ2_ReadADC
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??MQ2_GetVal?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    MQ2_GetVal
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "MQ2:Error">`:
+   \   000000   4D51323A     DB "MQ2:Error"
+   \            4572726F
+   \            7200    
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "mq2:%u">`:
+   \   000000   6D71323A     DB "mq2:%u"
+   \            257500  
+
+   Maximum stack usage in bytes:
+
+     Function         ISTACK PSTACK XSTACK
+     --------         ------ ------ ------
+     MQ2_GetVal           1      0     16
+       -> MQ2_ReadADC     0      0     28
+       -> sprintf         0      0     28
+       -> sprintf         0      0     32
+     MQ2_Init             0      0      0
+     MQ2_ReadADC          2      0     14
+
+
+   Segment part sizes:
+
+     Function/Label          Bytes
+     --------------          -----
+     ADCCON1                    1
+     ADCCON3                    1
+     ADCL                       1
+     ADCH                       1
+     P0SEL                      1
+     P0DIR                      1
+     MQ2_Init                  15
+     MQ2_ReadADC               79
+     MQ2_GetVal                97
+     ??MQ2_Init?relay           6
+     ??MQ2_ReadADC?relay        6
+     ??MQ2_GetVal?relay         6
+     ?<Constant "MQ2:Error">   10
+     ?<Constant "mq2:%u">       7
+
+ 
+ 191 bytes in segment BANKED_CODE
+  18 bytes in segment BANK_RELAYS
+   6 bytes in segment SFR_AN
+  17 bytes in segment XDATA_ROM_C
+ 
+ 209 bytes of CODE  memory
+  17 bytes of CONST memory
+   0 bytes of DATA  memory (+ 6 bytes shared)
+
+Errors: none
+Warnings: none

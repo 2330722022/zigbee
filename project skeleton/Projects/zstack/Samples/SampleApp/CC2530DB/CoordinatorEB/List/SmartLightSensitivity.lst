@@ -1,0 +1,349 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.1.10194/W32 for 8051         05/Mar/2025  18:25:46 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  G:\钉钉\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\Source\SmartLightSensitivity.c     #
+#    Command line       =  -f "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wCoord.cfg"            #
+#                          (-DCPU32MHZ -DROOT=__near_func                     #
+#                          -DMAC_CFG_APP_PENDING_QUEUE=TRUE                   #
+#                          -DMAC_CFG_TX_DATA_MAX=5 -DMAC_CFG_TX_MAX=8         #
+#                          -DMAC_CFG_RX_MAX=5 -DZDO_COORDINATOR -DRTR_NWK)    #
+#                          -f "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wConfig.cfg"           #
+#                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0      #
+#                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00004000          #
+#                          -DZDAPP_CONFIG_PAN_ID=0x6543                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DLINK_STATUS_JITTER_MASK=0x007F                   #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116                           #
+#                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const     #
+#                          __code" -DGENERIC=__generic                        #
+#                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000        #
+#                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)   #
+#                          -DREJOIN_POLL_RATE=440 "G:\钉钉\zigbee\project     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\Source\ #
+#                          SmartLightSensitivity.c" -D ZTOOL_P1 -D xMT_TASK   #
+#                          -D xMT_SYS_FUNC -D xMT_ZDO_FUNC -lC                #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\CoordinatorEB\List\"     #
+#                          -lA "G:\钉钉\zigbee\project                        #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\CoordinatorEB\List\" --diag_suppress             #
+#                          Pe001,Pa010 -o "G:\钉钉\zigbee\project             #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\CoordinatorEB\Obj\" -e --no_cse --no_unroll      #
+#                          --no_inline --no_code_motion --no_tbaa --debug     #
+#                          --core=plain --dptr=16,1 --data_model=large        #
+#                          --code_model=banked --calling_convention=xdata_ree #
+#                          ntrant --place_constants=data_rom                  #
+#                          --nr_virtual_regs 16 -I "G:\钉钉\zigbee\project    #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\" -I "G:\钉钉\zigbee\project                     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\Source\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\ZMain\TI2530DB\" -I                     #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\hal\include\" -I "G:\钉钉\zigbee\project         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\hal\target\CC2530EB\"  #
+#                          -I "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\include\" -I       #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\mac\high_level\" -I "G:\钉钉\zigbee\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\"  #
+#                          -I "G:\钉钉\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\si #
+#                          ngle_chip\" -I "G:\钉钉\zigbee\project             #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mt\" -I                #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\osal\include\" -I "G:\钉钉\zigbee\project        #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\services\saddr\" -I    #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\services\sdata\" -I "G:\钉钉\zigbee\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\af\" -I          #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\nwk\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sapi\" -I        #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\sec\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sys\" -I         #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\zdo\" -I "G:\钉钉\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\zmac\" -I              #
+#                          "G:\钉钉\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\zmac\f8w\" -On --require_prototypes              #
+#    List file          =  G:\钉钉\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\CC2530DB\CoordinatorEB\List\SmartL #
+#                          ightSensitivity.lst                                #
+#    Object file        =  G:\钉钉\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\CC2530DB\CoordinatorEB\Obj\SmartLi #
+#                          ghtSensitivity.r51                                 #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+G:\钉钉\zigbee\project skeleton\Projects\zstack\Samples\SampleApp\Source\SmartLightSensitivity.c
+      1          #include "OnBoard.h"
+
+   \                                 In  segment SFR_AN, at 0x8f
+   \   unsigned char volatile __sfr P0INP
+   \                     P0INP:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xfd
+   \   unsigned char volatile __sfr P0DIR
+   \                     P0DIR:
+   \   000000                DS 1
+      2          #include "osal.h"
+      3          #include "SmartLightSensitivity.h"
+      4          #include "SmartTimer.h"
+      5          #include "stdio.h"
+      6          #include "hal_adc.h" // 包含ADC头文件
+      7          
+      8          typedef unsigned int uint;
+      9          typedef unsigned char uchar;
+     10          
+     11          #define LIGHT P0_0 // 光敏引脚
+     12          
+     13          void LightInit();
+     14          uchar LightScan();
+     15          
+     16          // 初始化光敏传感器
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     17          void SmartLightSensitivity_Init() {
+   \                     SmartLightSensitivity_Init:
+   \   000000   C082         PUSH    DPL
+   \   000002   C083         PUSH    DPH
+   \   000004                ; Saved register size: 2
+   \   000004                ; Auto size: 0
+     18              P0DIR &= ~(1 << 0); // 设置 P0_0 为输入
+   \   000004   53FDFE       ANL     0xfd,#0xfe
+     19              P0INP &= ~(1 << 0); // 打开 P0_0 的上拉电阻
+   \   000007   538FFE       ANL     0x8f,#0xfe
+     20              HalAdcSetReference(HAL_ADC_REF_AVDD); // 设置ADC参考电压
+   \   00000A                ; Setup parameters for call to function HalAdcSetReference
+   \   00000A   7980         MOV     R1,#-0x80
+   \   00000C   12....       LCALL   ??HalAdcSetReference?relay
+     21              HalAdcInit(); // 初始化ADC
+   \   00000F                ; Setup parameters for call to function HalAdcInit
+   \   00000F   12....       LCALL   ??HalAdcInit?relay
+     22          }
+   \   000012   D083         POP     DPH
+   \   000014   D082         POP     DPL
+   \   000016   02....       LJMP    ?BRET
+   \   000019                REQUIRE P0DIR
+   \   000019                REQUIRE P0INP
+     23          
+     24          // 获取光敏传感器的ADC值
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     25          uint16 SmartLightSensitivity_GetAnalogVal() {
+   \                     SmartLightSensitivity_GetAnalogVal:
+   \   000000   74F6         MOV     A,#-0xa
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 10
+   \   000005                ; Auto size: 0
+     26              uint16 adcValue;
+     27              adcValue = HalAdcRead(HAL_ADC_CHANNEL_0, HAL_ADC_RESOLUTION_10); // 读取ADC值
+   \   000005                ; Setup parameters for call to function HalAdcRead
+   \   000005   7A02         MOV     R2,#0x2
+   \   000007   7900         MOV     R1,#0x0
+   \   000009   12....       LCALL   ??HalAdcRead?relay
+   \   00000C   8A..         MOV     ?V0 + 0,R2
+   \   00000E   8B..         MOV     ?V0 + 1,R3
+   \   000010   AE..         MOV     R6,?V0 + 0
+   \   000012   AF..         MOV     R7,?V0 + 1
+     28              return adcValue;
+   \   000014   E5..         MOV     A,?V0 + 0
+   \   000016   AA..         MOV     R2,?V0 + 0
+   \   000018   E5..         MOV     A,?V0 + 1
+   \   00001A   AB..         MOV     R3,?V0 + 1
+   \   00001C   7F02         MOV     R7,#0x2
+   \   00001E   02....       LJMP    ?BANKED_LEAVE_XDATA
+     29          }
+     30          
+     31          // 数据采集函数
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     32          uint8 SmartLightSensitivity_GetVal(uint8 *buf, uint8 *buflen) {
+   \                     SmartLightSensitivity_GetVal:
+   \   000000   74F2         MOV     A,#-0xe
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 14
+   \   000005                ; Auto size: 10
+   \   000005   74F6         MOV     A,#-0xa
+   \   000007   12....       LCALL   ?ALLOC_XSTACK8
+   \   00000A   EA           MOV     A,R2
+   \   00000B   FE           MOV     R6,A
+   \   00000C   EB           MOV     A,R3
+   \   00000D   FF           MOV     R7,A
+   \   00000E   8C..         MOV     ?V0 + 0,R4
+   \   000010   8D..         MOV     ?V0 + 1,R5
+     33              uint16 adcValue;
+     34              char adcStr[10];
+     35              adcValue = SmartLightSensitivity_GetAnalogVal(); // 获取ADC值
+   \   000012                ; Setup parameters for call to function SmartLightSensitivity_GetAnalogVal
+   \   000012   12....       LCALL   ??SmartLightSensitivity_GetAnalogVal?relay
+   \   000015   8A..         MOV     ?V0 + 2,R2
+   \   000017   8B..         MOV     ?V0 + 3,R3
+   \   000019   85....       MOV     ?V0 + 4,?V0 + 2
+   \   00001C   85....       MOV     ?V0 + 5,?V0 + 3
+     36              
+     37              // 将ADC值格式化为字符串
+     38              sprintf(adcStr, "%u", adcValue);
+   \   00001F                ; Setup parameters for call to function sprintf
+   \   00001F   78..         MOV     R0,#?V0 + 4
+   \   000021   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   000024   7C..         MOV     R4,#`?<Constant "%u">` & 0xff
+   \   000026   7D..         MOV     R5,#(`?<Constant "%u">` >> 8) & 0xff
+   \   000028   7402         MOV     A,#0x2
+   \   00002A   12....       LCALL   ?XSTACK_DISP0_8
+   \   00002D   AA82         MOV     R2,DPL
+   \   00002F   AB83         MOV     R3,DPH
+   \   000031   12....       LCALL   ??sprintf?relay
+   \   000034   7402         MOV     A,#0x2
+   \   000036   12....       LCALL   ?DEALLOC_XSTACK8
+     39              
+     40              // 格式化输出 "light: 具体ADC值"
+     41              *buflen = sprintf((char *)buf, "light: %s", adcStr);
+   \   000039                ; Setup parameters for call to function sprintf
+   \   000039   85..82       MOV     DPL,?XSP + 0
+   \   00003C   85..83       MOV     DPH,?XSP + 1
+   \   00003F   8582..       MOV     ?V0 + 2,DPL
+   \   000042   8583..       MOV     ?V0 + 3,DPH
+   \   000045   78..         MOV     R0,#?V0 + 2
+   \   000047   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   00004A   7C..         MOV     R4,#`?<Constant "light: %s">` & 0xff
+   \   00004C   7D..         MOV     R5,#(`?<Constant "light: %s">` >> 8) & 0xff
+   \   00004E   EE           MOV     A,R6
+   \   00004F   FA           MOV     R2,A
+   \   000050   EF           MOV     A,R7
+   \   000051   FB           MOV     R3,A
+   \   000052   12....       LCALL   ??sprintf?relay
+   \   000055   7402         MOV     A,#0x2
+   \   000057   12....       LCALL   ?DEALLOC_XSTACK8
+   \   00005A   EA           MOV     A,R2
+   \   00005B   85..82       MOV     DPL,?V0 + 0
+   \   00005E   85..83       MOV     DPH,?V0 + 1
+   \   000061   F0           MOVX    @DPTR,A
+     42              
+     43              return SMART_SENSOR_GET_OK;
+   \   000062   7900         MOV     R1,#0x0
+   \   000064   740A         MOV     A,#0xa
+   \   000066   12....       LCALL   ?DEALLOC_XSTACK8
+   \   000069   7F06         MOV     R7,#0x6
+   \   00006B   02....       LJMP    ?BANKED_LEAVE_XDATA
+     44          }
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??SmartLightSensitivity_Init?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    SmartLightSensitivity_Init
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??SmartLightSensitivity_GetAnalogVal?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    SmartLightSensitivity_GetAnalogVal
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??SmartLightSensitivity_GetVal?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    SmartLightSensitivity_GetVal
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "%u">`:
+   \   000000   257500       DB "%u"
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "light: %s">`:
+   \   000000   6C696768     DB "light: %s"
+   \            743A2025
+   \            7300    
+
+   Maximum stack usage in bytes:
+
+     Function                       ISTACK PSTACK XSTACK
+     --------                       ------ ------ ------
+     SmartLightSensitivity_GetAnalogVal
+                                        0      0     34
+       -> HalAdcRead                    0      0     20
+     SmartLightSensitivity_GetVal       1      0     26
+       -> SmartLightSensitivity_GetAnalogVal
+                                        0      0     48
+       -> sprintf                       0      0     52
+       -> sprintf                       0      0     52
+     SmartLightSensitivity_Init         2      0      0
+       -> HalAdcSetReference            4      0      0
+       -> HalAdcInit                    4      0      0
+
+
+   Segment part sizes:
+
+     Function/Label                             Bytes
+     --------------                             -----
+     P0INP                                         1
+     P0DIR                                         1
+     SmartLightSensitivity_Init                   25
+     SmartLightSensitivity_GetAnalogVal
+                                                  33
+     SmartLightSensitivity_GetVal                110
+     ??SmartLightSensitivity_Init?relay            6
+     ??SmartLightSensitivity_GetAnalogVal?relay    6
+     ??SmartLightSensitivity_GetVal?relay          6
+     ?<Constant "%u">                              3
+     ?<Constant "light: %s">                      10
+
+ 
+ 168 bytes in segment BANKED_CODE
+  18 bytes in segment BANK_RELAYS
+   2 bytes in segment SFR_AN
+  13 bytes in segment XDATA_ROM_C
+ 
+ 186 bytes of CODE  memory
+  13 bytes of CONST memory
+   0 bytes of DATA  memory (+ 2 bytes shared)
+
+Errors: none
+Warnings: none

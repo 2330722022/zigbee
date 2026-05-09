@@ -1,0 +1,41 @@
+[DebugChecksum]
+Checksum=1168070869
+[DisAssemblyWindow]
+NumStates=_ 1
+State 1=_ 1
+[InstructionProfiling]
+Enabled=_ 0
+[CodeCoverage]
+Enabled=_ 0
+[StackPlugin]
+Enabled=1
+OverflowWarningsEnabled=1
+WarningThreshold=90
+SpWarningsEnabled=1
+WarnHow=0
+UseTrigger=1
+TriggerName=main
+LimitSize=0
+ByteLimit=50
+[Log file]
+LoggingEnabled=_ 0
+LogFile=_ ""
+Category=_ 0
+[TermIOLog]
+LoggingEnabled=_ 0
+LogFile=_ ""
+[Breakpoints]
+Bp0=_ "STD_CODE" "{$PROJ_DIR$\..\Source\s2App.c}.137.3@1" 1 0 0 0 "" 0 ""
+Bp1=_ "STD_CODE" "{$PROJ_DIR$\..\Source\s2App.c}.133.3@1" 1 0 0 0 "" 0 ""
+Bp2=_ "STD_CODE" "{$PROJ_DIR$\..\Source\s2App.c}.74.5@1" 1 0 0 0 "" 0 ""
+Count=3
+[ChipconEmu]
+Stop timers on halt=0
+Leave target running=1
+[Aliases]
+A0=_ "D:\s2\Components\osal\mcu\cc2530\OSAL_Math.s51" ""
+A1=_ "E:\s2\Projects\zstack\ZMain\TI2530DB\ZMain.c" ""
+A2=_ "E:\s2\s2\Components\osal\common\OSAL_Memory.c" ""
+A3=_ "E:\s2\s2\Projects\zstack\ZMain\TI2530DB\ZMain.c" ""
+Count=4
+SuppressDialog=1

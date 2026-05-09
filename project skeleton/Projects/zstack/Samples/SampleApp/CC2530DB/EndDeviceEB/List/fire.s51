@@ -1,0 +1,397 @@
+///////////////////////////////////////////////////////////////////////////////
+//                                                                            /
+// IAR C/C++ Compiler V8.10.1.10194/W32 for 8051        18/Jul/2024  15:49:19 /
+// Copyright 2004-2011 IAR Systems AB.                                        /
+//                                                                            /
+//    Core               =  plain                                             /
+//    Code model         =  banked                                            /
+//    Data model         =  large                                             /
+//    Calling convention =  xdata reentrant                                   /
+//    Constant location  =  data_rom                                          /
+//    Dptr setup         =  1,16                                              /
+//    Source file        =  G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S /
+//                          amples\SampleApp\Source\fire.c                    /
+//    Command line       =  -f "G:\¶¤¶¤\zigbee\project                        /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\Tools\CC2530DB\f8wEndev.cfg"          /
+//                          (-DCPU32MHZ -DROOT=__near_func                    /
+//                          -DMAC_CFG_TX_DATA_MAX=3 -DMAC_CFG_TX_MAX=6        /
+//                          -DMAC_CFG_RX_MAX=3) -f "G:\¶¤¶¤\zigbee\project    /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\Tools\CC2530DB\f8wConfig.cfg"         /
+//                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0     /
+//                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00002000         /
+//                          -DZDAPP_CONFIG_PAN_ID=0x6521                      /
+//                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_M /
+//                          ASK=0x007F -DBEACON_REQUEST_DELAY=100             /
+//                          -DBEACON_REQ_DELAY_MASK=0x00FF                    /
+//                          -DLINK_STATUS_JITTER_MASK=0x007F                  /
+//                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_P /
+//                          OLLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7           /
+//                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3   /
+//                          -DNWK_MAX_DATA_RETRIES=2                          /
+//                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9        /
+//                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40          /
+//                          -DNWK_MAX_BINDING_ENTRIES=4                       /
+//                          -DMAX_BINDING_CLUSTER_IDS=4                       /
+//                          "-DDEFAULT_KEY={0x01, 0x03, 0x05, 0x07, 0x09,     /
+//                          0x0B, 0x0D, 0x0F, 0x00, 0x02, 0x04, 0x06, 0x08,   /
+//                          0x0A, 0x0C, 0x0D}" -DMAC_MAX_FRAME_SIZE=116       /
+//                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const    /
+//                          __code" -DGENERIC=__generic                       /
+//                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000       /
+//                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)  /
+//                          -DREJOIN_POLL_RATE=440 "G:\¶¤¶¤\zigbee\project    /
+//                          skeleton\Projects\zstack\Samples\SampleApp\Source /
+//                          \fire.c" -D ZTOOL_P1 -lC "G:\¶¤¶¤\zigbee\project  /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\EndDeviceEB\List\" -lA                         /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\EndDeviceEB\List\" --diag_suppress             /
+//                          Pe001,Pa010 -o "G:\¶¤¶¤\zigbee\project            /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\EndDeviceEB\Obj\" -e --no_cse --no_unroll      /
+//                          --no_inline --no_code_motion --no_tbaa --debug    /
+//                          --core=plain --dptr=16,1 --data_model=large       /
+//                          --code_model=banked --calling_convention=xdata_re /
+//                          entrant --place_constants=data_rom                /
+//                          --nr_virtual_regs 16 -I "G:\¶¤¶¤\zigbee\project   /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\" -I "G:\¶¤¶¤\zigbee\project                   /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\Source\" -I "G:\¶¤¶¤\zigbee\project         /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\ZMain\TI2530DB\" -I                   /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\hal\include\" -I     /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\hal\target\CC2530EB\ /
+//                          " -I "G:\¶¤¶¤\zigbee\project                      /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\include\" -I     /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\high_level\" -I  /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\low_level\srf04\ /
+//                          " -I "G:\¶¤¶¤\zigbee\project                      /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\low_level\srf04\ /
+//                          single_chip\" -I "G:\¶¤¶¤\zigbee\project          /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mt\" -I              /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\osal\include\" -I    /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\services\saddr\" -I  /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\services\sdata\" -I  /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\af\" -I        /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\nwk\" -I       /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\sapi\" -I      /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\sec\" -I       /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\sys\" -I       /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\zdo\" -I       /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\zmac\" -I            /
+//                          "G:\¶¤¶¤\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\zmac\f8w\" -On       /
+//                          --require_prototypes                              /
+//    List file          =  G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S /
+//                          amples\SampleApp\CC2530DB\EndDeviceEB\List\fire.s /
+//                          51                                                /
+//                                                                            /
+//                                                                            /
+///////////////////////////////////////////////////////////////////////////////
+
+        NAME fire
+
+        RTMODEL "__SystemLibrary", "CLib"
+        RTMODEL "__calling_convention", "xdata_reentrant"
+        RTMODEL "__code_model", "banked"
+        RTMODEL "__core", "plain"
+        RTMODEL "__data_model", "large"
+        RTMODEL "__dptr_size", "16"
+        RTMODEL "__extended_stack", "disabled"
+        RTMODEL "__location_for_constants", "data"
+        RTMODEL "__number_of_dptrs", "1"
+        RTMODEL "__rt_version", "1"
+
+        RSEG DOVERLAY:DATA:NOROOT(0)
+        RSEG IOVERLAY:IDATA:NOROOT(0)
+        RSEG ISTACK:IDATA:NOROOT(0)
+        RSEG PSTACK:XDATA:NOROOT(0)
+        RSEG XSTACK:XDATA:NOROOT(0)
+
+        EXTERN ?BDISPATCH
+        EXTERN ?BRET
+
+        PUBLIC ??FlameSensor_GetVal?relay
+        FUNCTION ??FlameSensor_GetVal?relay,0203H
+        PUBLIC ??FlameSensor_Init?relay
+        FUNCTION ??FlameSensor_Init?relay,0203H
+        PUBLIC FlameSensor_GetVal
+        FUNCTION FlameSensor_GetVal,0203H
+        ARGFRAME XSTACK, 0, STACK
+        LOCFRAME ISTACK, 2, STACK
+        PUBLIC FlameSensor_Init
+        FUNCTION FlameSensor_Init,0203H
+        ARGFRAME XSTACK, 0, STACK
+        PUBWEAK P0DIR
+        PUBWEAK P0INP
+        PUBWEAK _A_P0
+        
+        CFI Names cfiNames0
+        CFI StackFrame CFA_SP SP IDATA
+        CFI StackFrame CFA_PSP16 PSP16 XDATA
+        CFI StackFrame CFA_XSP16 XSP16 XDATA
+        CFI StaticOverlayFrame CFA_IOVERLAY IOVERLAY
+        CFI StaticOverlayFrame CFA_DOVERLAY DOVERLAY
+        CFI Resource `PSW.CY`:1, `B.BR0`:1, `B.BR1`:1, `B.BR2`:1, `B.BR3`:1
+        CFI Resource `B.BR4`:1, `B.BR5`:1, `B.BR6`:1, `B.BR7`:1, `VB.BR8`:1
+        CFI Resource `VB.BR9`:1, `VB.BR10`:1, `VB.BR11`:1, `VB.BR12`:1
+        CFI Resource `VB.BR13`:1, `VB.BR14`:1, `VB.BR15`:1, VB:8, B:8, A:8
+        CFI Resource PSW:8, DPL0:8, DPH0:8, R0:8, R1:8, R2:8, R3:8, R4:8, R5:8
+        CFI Resource R6:8, R7:8, V0:8, V1:8, V2:8, V3:8, V4:8, V5:8, V6:8, V7:8
+        CFI Resource V8:8, V9:8, V10:8, V11:8, V12:8, V13:8, V14:8, V15:8, SP:8
+        CFI Resource PSPH:8, PSPL:8, PSP16:16, XSPH:8, XSPL:8, XSP16:16
+        CFI VirtualResource ?RET:24
+        CFI Resource ?BRET_EXT:8
+        CFI VirtualResource ?RET_HIGH:8, ?RET_LOW:8
+        CFI ResourceParts PSP16 PSPH, PSPL
+        CFI ResourceParts XSP16 XSPH, XSPL
+        CFI ResourceParts ?RET ?BRET_EXT, ?RET_HIGH, ?RET_LOW
+        CFI EndNames cfiNames0
+        
+        CFI Common cfiCommon0 Using cfiNames0
+        CFI CodeAlign 1
+        CFI DataAlign -1
+        CFI ReturnAddress ?RET CODE
+        CFI CFA_DOVERLAY Used
+        CFI CFA_IOVERLAY Used
+        CFI CFA_SP SP+-3
+        CFI CFA_PSP16 PSP16+0
+        CFI CFA_XSP16 XSP16+0
+        CFI `PSW.CY` SameValue
+        CFI `B.BR0` SameValue
+        CFI `B.BR1` SameValue
+        CFI `B.BR2` SameValue
+        CFI `B.BR3` SameValue
+        CFI `B.BR4` SameValue
+        CFI `B.BR5` SameValue
+        CFI `B.BR6` SameValue
+        CFI `B.BR7` SameValue
+        CFI `VB.BR8` SameValue
+        CFI `VB.BR9` SameValue
+        CFI `VB.BR10` SameValue
+        CFI `VB.BR11` SameValue
+        CFI `VB.BR12` SameValue
+        CFI `VB.BR13` SameValue
+        CFI `VB.BR14` SameValue
+        CFI `VB.BR15` SameValue
+        CFI VB SameValue
+        CFI B Undefined
+        CFI A Undefined
+        CFI PSW SameValue
+        CFI DPL0 SameValue
+        CFI DPH0 SameValue
+        CFI R0 Undefined
+        CFI R1 Undefined
+        CFI R2 Undefined
+        CFI R3 Undefined
+        CFI R4 Undefined
+        CFI R5 Undefined
+        CFI R6 SameValue
+        CFI R7 SameValue
+        CFI V0 SameValue
+        CFI V1 SameValue
+        CFI V2 SameValue
+        CFI V3 SameValue
+        CFI V4 SameValue
+        CFI V5 SameValue
+        CFI V6 SameValue
+        CFI V7 SameValue
+        CFI V8 SameValue
+        CFI V9 SameValue
+        CFI V10 SameValue
+        CFI V11 SameValue
+        CFI V12 SameValue
+        CFI V13 SameValue
+        CFI V14 SameValue
+        CFI V15 SameValue
+        CFI PSPH Undefined
+        CFI PSPL Undefined
+        CFI XSPH Undefined
+        CFI XSPL Undefined
+        CFI ?RET Concat
+        CFI ?BRET_EXT Frame(CFA_SP, 3)
+        CFI ?RET_HIGH Frame(CFA_SP, 2)
+        CFI ?RET_LOW Frame(CFA_SP, 1)
+        CFI EndCommon cfiCommon0
+        
+FlameSensor_GetVal  SYMBOL "FlameSensor_GetVal"
+??FlameSensor_GetVal?relay SYMBOL "?relay", FlameSensor_GetVal
+FlameSensor_Init    SYMBOL "FlameSensor_Init"
+??FlameSensor_Init?relay SYMBOL "?relay", FlameSensor_Init
+
+// G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\Samples\SampleApp\Source\fire.c
+//    1 #include "OnBoard.h"
+
+        ASEGN SFR_AN:DATA:NOROOT,080H
+// union <unnamed> volatile __sfr _A_P0
+_A_P0:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,08fH
+// unsigned char volatile __sfr P0INP
+P0INP:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0fdH
+// unsigned char volatile __sfr P0DIR
+P0DIR:
+        DATA8
+        DS 1
+//    2 #include "osal.h"
+//    3 #include "fire.h"
+//    4 #include "SmartTimer.h"
+//    5 #include "stdio.h"
+//    6 
+//    7 typedef unsigned int uint;
+//    8 typedef unsigned char uchar;
+//    9 
+//   10 #define FIRE P0_2 // »ðÑæ´«¸ÐÆ÷Òý½Å P0_2
+//   11 
+//   12 void FlameSensor_Init(); // ³õÊ¼»¯»ðÑæ´«¸ÐÆ÷
+//   13 uint8 FlameSensor_GetVal(uint8 *buf, uint8 *buflen); // »ñÈ¡»ðÑæ´«¸ÐÆ÷Öµ
+//   14 
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//   15 void FlameSensor_Init() // ³õÊ¼»¯º¯Êý
+FlameSensor_Init:
+        CFI Block cfiBlock0 Using cfiCommon0
+        CFI Function FlameSensor_Init
+        CODE
+//   16 {
+        ; Saved register size: 0
+        ; Auto size: 0
+//   17     // ÉèÖÃP0.2ÎªÄ£ÄâÊäÈë
+//   18   P0DIR &= ~1<<2;//p0.0×öÊä³ö
+        ANL     0xfd,#0xf8
+//   19   P0INP &= ~1<<2;//´ò¿ªp0.0ÉÏÀ­µç×è
+        ANL     0x8f,#0xf8
+//   20 
+//   21 }
+        LJMP    ?BRET
+        CFI EndBlock cfiBlock0
+        REQUIRE P0DIR
+        REQUIRE P0INP
+//   22 
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//   23 uint8 FlameSensor_GetVal(uint8 *buf, uint8 *buflen) // »ñÈ¡»ðÑæ´«¸ÐÆ÷Öµ
+FlameSensor_GetVal:
+        CFI Block cfiBlock1 Using cfiCommon0
+        CFI Function FlameSensor_GetVal
+        CODE
+//   24 {
+        PUSH    DPL
+        CFI DPL0 Frame(CFA_SP, 4)
+        CFI CFA_SP SP+-4
+        PUSH    DPH
+        CFI DPH0 Frame(CFA_SP, 5)
+        CFI CFA_SP SP+-5
+        ; Saved register size: 2
+        ; Auto size: 0
+//   25     
+//   26     if (FIRE == 0)
+        MOV     C,0x80.2
+        JC      ??FlameSensor_GetVal_0
+//   27     {
+//   28         *buf = '1';
+        MOV     DPL,R2
+        MOV     DPH,R3
+        MOV     A,#0x31
+        MOVX    @DPTR,A
+//   29         *buflen = 1;
+        MOV     DPL,R4
+        MOV     DPH,R5
+        MOV     A,#0x1
+        MOVX    @DPTR,A
+        SJMP    ??FlameSensor_GetVal_1
+//   30     }
+//   31     else
+//   32     {
+//   33         *buf = '0';
+??FlameSensor_GetVal_0:
+        MOV     DPL,R2
+        MOV     DPH,R3
+        MOV     A,#0x30
+        MOVX    @DPTR,A
+//   34         *buflen = 1;
+        MOV     DPL,R4
+        MOV     DPH,R5
+        MOV     A,#0x1
+        MOVX    @DPTR,A
+//   35     }
+//   36     return FIRE_SENSOR_GET_OK;
+??FlameSensor_GetVal_1:
+        MOV     R1,#0x3
+        POP     DPH
+        CFI DPH0 SameValue
+        CFI CFA_SP SP+-4
+        POP     DPL
+        CFI DPL0 SameValue
+        CFI CFA_SP SP+-3
+        LJMP    ?BRET
+        CFI EndBlock cfiBlock1
+        REQUIRE _A_P0
+//   37 }
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??FlameSensor_Init?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    FlameSensor_Init
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??FlameSensor_GetVal?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    FlameSensor_GetVal
+
+        END
+//   38 
+// 
+// 56 bytes in segment BANKED_CODE
+// 12 bytes in segment BANK_RELAYS
+//  3 bytes in segment SFR_AN
+// 
+// 68 bytes of CODE memory
+//  0 bytes of DATA memory (+ 3 bytes shared)
+//
+//Errors: none
+//Warnings: none

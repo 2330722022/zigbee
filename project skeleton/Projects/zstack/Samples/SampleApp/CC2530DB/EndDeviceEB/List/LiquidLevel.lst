@@ -1,0 +1,304 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.1.10194/W32 for 8051         08/Mar/2025  19:30:59 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\Source\LiquidLevel.c               #
+#    Command line       =  -f "G:\¶¤¶¤\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wEndev.cfg"            #
+#                          (-DCPU32MHZ -DROOT=__near_func                     #
+#                          -DMAC_CFG_TX_DATA_MAX=3 -DMAC_CFG_TX_MAX=6         #
+#                          -DMAC_CFG_RX_MAX=3) -f "G:\¶¤¶¤\zigbee\project     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wConfig.cfg"           #
+#                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0      #
+#                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00008000          #
+#                          -DZDAPP_CONFIG_PAN_ID=0x6531                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DLINK_STATUS_JITTER_MASK=0x007F                   #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116                           #
+#                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const     #
+#                          __code" -DGENERIC=__generic                        #
+#                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000        #
+#                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)   #
+#                          -DREJOIN_POLL_RATE=440 "G:\¶¤¶¤\zigbee\project     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\Source\ #
+#                          LiquidLevel.c" -D ZTOOL_P1 -lC                     #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\EndDeviceEB\List\" -lA   #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\EndDeviceEB\List\"       #
+#                          --diag_suppress Pe001,Pa010 -o                     #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\EndDeviceEB\Obj\" -e     #
+#                          --no_cse --no_unroll --no_inline --no_code_motion  #
+#                          --no_tbaa --debug --core=plain --dptr=16,1         #
+#                          --data_model=large --code_model=banked             #
+#                          --calling_convention=xdata_reentrant               #
+#                          --place_constants=data_rom --nr_virtual_regs 16    #
+#                          -I "G:\¶¤¶¤\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\" -I "G:\¶¤¶¤\zigbee\project                     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\Source\" -I "G:\¶¤¶¤\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\ZMain\TI2530DB\" -I                     #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\hal\include\" -I "G:\¶¤¶¤\zigbee\project         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\hal\target\CC2530EB\"  #
+#                          -I "G:\¶¤¶¤\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\include\" -I       #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\mac\high_level\" -I "G:\¶¤¶¤\zigbee\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\"  #
+#                          -I "G:\¶¤¶¤\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\si #
+#                          ngle_chip\" -I "G:\¶¤¶¤\zigbee\project             #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mt\" -I                #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\osal\include\" -I "G:\¶¤¶¤\zigbee\project        #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\services\saddr\" -I    #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\services\sdata\" -I "G:\¶¤¶¤\zigbee\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\af\" -I          #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\nwk\" -I "G:\¶¤¶¤\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sapi\" -I        #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\sec\" -I "G:\¶¤¶¤\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sys\" -I         #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\zdo\" -I "G:\¶¤¶¤\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\zmac\" -I              #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\zmac\f8w\" -On --require_prototypes              #
+#    List file          =  G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\CC2530DB\EndDeviceEB\List\LiquidLe #
+#                          vel.lst                                            #
+#    Object file        =  G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\CC2530DB\EndDeviceEB\Obj\LiquidLev #
+#                          el.r51                                             #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\Samples\SampleApp\Source\LiquidLevel.c
+      1          #include "LiquidLevel.h"
+
+   \                                 In  segment SFR_AN, at 0xb4
+   \   unsigned char volatile __sfr ADCCON1
+   \                     ADCCON1:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xb5
+   \   unsigned char volatile __sfr ADCCON2
+   \                     ADCCON2:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xf3
+   \   unsigned char volatile __sfr P0SEL
+   \                     P0SEL:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xfd
+   \   unsigned char volatile __sfr P0DIR
+   \                     P0DIR:
+   \   000000                DS 1
+      2          #include "stdio.h"
+      3          #include "OnBoard.h"
+      4          #include "hal_adc.h" // °üº¬ADCÍ·ÎÄ¼þ
+      5          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+      6          void LiquidLevel_init(void) {
+   \                     LiquidLevel_init:
+   \   000000                ; Saved register size: 0
+   \   000000                ; Auto size: 0
+      7              // ÅäÖÃP0.0ÎªÄ£ÄâÊäÈë
+      8              P0SEL |= 0x01;  // P0.0ÉèÎª¹¦ÄÜÒý½Å
+   \   000000   43F301       ORL     0xf3,#0x1
+      9              P0DIR &= ~0x01; // P0.0ÉèÎªÊäÈë
+   \   000003   53FDFE       ANL     0xfd,#0xfe
+     10              
+     11              // ADCÅäÖÃ
+     12              ADCCON1 = 0x30; // 12Î»Ä£Ê½
+   \   000006   75B430       MOV     0xb4,#0x30
+     13              ADCCON2 = 0x00; // Ê¹ÓÃÍ¨µÀ0 (P0.0)
+   \   000009   75B500       MOV     0xb5,#0x0
+     14          }
+   \   00000C   02....       LJMP    ?BRET
+   \   00000F                REQUIRE P0SEL
+   \   00000F                REQUIRE P0DIR
+   \   00000F                REQUIRE ADCCON1
+   \   00000F                REQUIRE ADCCON2
+     15          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     16          void readLiquidLevel(char *buffer, uint8 *buflen) {
+   \                     readLiquidLevel:
+   \   000000   74F2         MOV     A,#-0xe
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 14
+   \   000005                ; Auto size: 10
+   \   000005   74F6         MOV     A,#-0xa
+   \   000007   12....       LCALL   ?ALLOC_XSTACK8
+   \   00000A   EA           MOV     A,R2
+   \   00000B   FE           MOV     R6,A
+   \   00000C   EB           MOV     A,R3
+   \   00000D   FF           MOV     R7,A
+   \   00000E   8C..         MOV     ?V0 + 0,R4
+   \   000010   8D..         MOV     ?V0 + 1,R5
+     17              uint16 adcValue;
+     18              char adcStr[10];
+     19          
+     20              // Æô¶¯ADC×ª»»
+     21              adcValue = HalAdcRead(HAL_ADC_CHANNEL_0, HAL_ADC_RESOLUTION_12); // ¶ÁÈ¡ADCÖµ
+   \   000012                ; Setup parameters for call to function HalAdcRead
+   \   000012   7A03         MOV     R2,#0x3
+   \   000014   7900         MOV     R1,#0x0
+   \   000016   12....       LCALL   ??HalAdcRead?relay
+   \   000019   8A..         MOV     ?V0 + 2,R2
+   \   00001B   8B..         MOV     ?V0 + 3,R3
+   \   00001D   85....       MOV     ?V0 + 4,?V0 + 2
+   \   000020   85....       MOV     ?V0 + 5,?V0 + 3
+     22              
+     23              // ½«ADCÖµ¸ñÊ½»¯Îª×Ö·û´®
+     24              sprintf(adcStr, "%u", adcValue);
+   \   000023                ; Setup parameters for call to function sprintf
+   \   000023   78..         MOV     R0,#?V0 + 4
+   \   000025   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   000028   7C..         MOV     R4,#`?<Constant "%u">` & 0xff
+   \   00002A   7D..         MOV     R5,#(`?<Constant "%u">` >> 8) & 0xff
+   \   00002C   7402         MOV     A,#0x2
+   \   00002E   12....       LCALL   ?XSTACK_DISP0_8
+   \   000031   AA82         MOV     R2,DPL
+   \   000033   AB83         MOV     R3,DPH
+   \   000035   12....       LCALL   ??sprintf?relay
+   \   000038   7402         MOV     A,#0x2
+   \   00003A   12....       LCALL   ?DEALLOC_XSTACK8
+     25              
+     26              // ¸ñÊ½»¯Êä³ö "LiquidLevel: ¾ßÌåADCÖµ"
+     27              *buflen = sprintf(buffer, "LiquidLevel: %s", adcStr);
+   \   00003D                ; Setup parameters for call to function sprintf
+   \   00003D   85..82       MOV     DPL,?XSP + 0
+   \   000040   85..83       MOV     DPH,?XSP + 1
+   \   000043   8582..       MOV     ?V0 + 2,DPL
+   \   000046   8583..       MOV     ?V0 + 3,DPH
+   \   000049   78..         MOV     R0,#?V0 + 2
+   \   00004B   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   00004E   7C..         MOV     R4,#`?<Constant "LiquidLevel: %s">` & 0xff
+   \   000050   7D..         MOV     R5,#(`?<Constant "LiquidLevel: %s">` >> 8) & 0xff
+   \   000052   EE           MOV     A,R6
+   \   000053   FA           MOV     R2,A
+   \   000054   EF           MOV     A,R7
+   \   000055   FB           MOV     R3,A
+   \   000056   12....       LCALL   ??sprintf?relay
+   \   000059   7402         MOV     A,#0x2
+   \   00005B   12....       LCALL   ?DEALLOC_XSTACK8
+   \   00005E   EA           MOV     A,R2
+   \   00005F   85..82       MOV     DPL,?V0 + 0
+   \   000062   85..83       MOV     DPH,?V0 + 1
+   \   000065   F0           MOVX    @DPTR,A
+     28          }
+   \   000066   740A         MOV     A,#0xa
+   \   000068   12....       LCALL   ?DEALLOC_XSTACK8
+   \   00006B   7F06         MOV     R7,#0x6
+   \   00006D   02....       LJMP    ?BANKED_LEAVE_XDATA
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??LiquidLevel_init?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    LiquidLevel_init
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??readLiquidLevel?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    readLiquidLevel
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "%u">`:
+   \   000000   257500       DB "%u"
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "LiquidLevel: %s">`:
+   \   000000   4C697175     DB "LiquidLevel: %s"
+   \            69644C65
+   \            76656C3A
+   \            20257300
+
+   Maximum stack usage in bytes:
+
+     Function         ISTACK PSTACK XSTACK
+     --------         ------ ------ ------
+     LiquidLevel_init     0      0      0
+     readLiquidLevel      1      0     26
+       -> HalAdcRead      0      0     48
+       -> sprintf         0      0     52
+       -> sprintf         0      0     52
+
+
+   Segment part sizes:
+
+     Function/Label                Bytes
+     --------------                -----
+     ADCCON1                          1
+     ADCCON2                          1
+     P0SEL                            1
+     P0DIR                            1
+     LiquidLevel_init                15
+     readLiquidLevel                112
+     ??LiquidLevel_init?relay         6
+     ??readLiquidLevel?relay          6
+     ?<Constant "%u">                 3
+     ?<Constant "LiquidLevel: %s">   16
+
+ 
+ 127 bytes in segment BANKED_CODE
+  12 bytes in segment BANK_RELAYS
+   4 bytes in segment SFR_AN
+  19 bytes in segment XDATA_ROM_C
+ 
+ 139 bytes of CODE  memory
+  19 bytes of CONST memory
+   0 bytes of DATA  memory (+ 4 bytes shared)
+
+Errors: none
+Warnings: none

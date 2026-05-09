@@ -1,0 +1,2350 @@
+///////////////////////////////////////////////////////////////////////////////
+//                                                                            /
+// IAR C/C++ Compiler V8.10.1.10194/W32 for 8051        19/May/2025  13:29:21 /
+// Copyright 2004-2011 IAR Systems AB.                                        /
+//                                                                            /
+//    Core               =  plain                                             /
+//    Code model         =  banked                                            /
+//    Data model         =  large                                             /
+//    Calling convention =  xdata reentrant                                   /
+//    Constant location  =  data_rom                                          /
+//    Dptr setup         =  1,16                                              /
+//    Source file        =  G:\钉钉\zigbee\project skeleton\Projects\zstack\S /
+//                          amples\SampleApp\Source\DNUI_SampleApp.c          /
+//    Command line       =  -f "G:\钉钉\zigbee\project                        /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\Tools\CC2530DB\f8wCoord.cfg"          /
+//                          (-DCPU32MHZ -DROOT=__near_func                    /
+//                          -DMAC_CFG_APP_PENDING_QUEUE=TRUE                  /
+//                          -DMAC_CFG_TX_DATA_MAX=5 -DMAC_CFG_TX_MAX=8        /
+//                          -DMAC_CFG_RX_MAX=5 -DZDO_COORDINATOR -DRTR_NWK)   /
+//                          -f "G:\钉钉\zigbee\project                        /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\Tools\CC2530DB\f8wConfig.cfg"         /
+//                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0     /
+//                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00008000         /
+//                          -DZDAPP_CONFIG_PAN_ID=0x6531                      /
+//                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_M /
+//                          ASK=0x007F -DBEACON_REQUEST_DELAY=100             /
+//                          -DBEACON_REQ_DELAY_MASK=0x00FF                    /
+//                          -DLINK_STATUS_JITTER_MASK=0x007F                  /
+//                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_P /
+//                          OLLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7           /
+//                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3   /
+//                          -DNWK_MAX_DATA_RETRIES=2                          /
+//                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9        /
+//                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40          /
+//                          -DNWK_MAX_BINDING_ENTRIES=4                       /
+//                          -DMAX_BINDING_CLUSTER_IDS=4                       /
+//                          "-DDEFAULT_KEY={0x01, 0x03, 0x05, 0x07, 0x09,     /
+//                          0x0B, 0x0D, 0x0F, 0x00, 0x02, 0x04, 0x06, 0x08,   /
+//                          0x0A, 0x0C, 0x0D}" -DMAC_MAX_FRAME_SIZE=116       /
+//                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const    /
+//                          __code" -DGENERIC=__generic                       /
+//                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000       /
+//                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)  /
+//                          -DREJOIN_POLL_RATE=440 "G:\钉钉\zigbee\project    /
+//                          skeleton\Projects\zstack\Samples\SampleApp\Source /
+//                          \DNUI_SampleApp.c" -D ZTOOL_P1 -D xMT_TASK -D     /
+//                          xMT_SYS_FUNC -D xMT_ZDO_FUNC -lC                  /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\CoordinatorEB\List\" -lA                       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\CoordinatorEB\List\" --diag_suppress           /
+//                          Pe001,Pa010 -o "G:\钉钉\zigbee\project            /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\CoordinatorEB\Obj\" -e --no_cse --no_unroll    /
+//                          --no_inline --no_code_motion --no_tbaa --debug    /
+//                          --core=plain --dptr=16,1 --data_model=large       /
+//                          --code_model=banked --calling_convention=xdata_re /
+//                          entrant --place_constants=data_rom                /
+//                          --nr_virtual_regs 16 -I "G:\钉钉\zigbee\project   /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\" -I "G:\钉钉\zigbee\project                   /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\Source\" -I "G:\钉钉\zigbee\project         /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\ZMain\TI2530DB\" -I                   /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\hal\include\" -I     /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\hal\target\CC2530EB\ /
+//                          " -I "G:\钉钉\zigbee\project                      /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\include\" -I     /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\high_level\" -I  /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\low_level\srf04\ /
+//                          " -I "G:\钉钉\zigbee\project                      /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\low_level\srf04\ /
+//                          single_chip\" -I "G:\钉钉\zigbee\project          /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mt\" -I              /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\osal\include\" -I    /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\services\saddr\" -I  /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\services\sdata\" -I  /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\af\" -I        /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\nwk\" -I       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\sapi\" -I      /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\sec\" -I       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\sys\" -I       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\zdo\" -I       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\zmac\" -I            /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\zmac\f8w\" -On       /
+//                          --require_prototypes                              /
+//    List file          =  G:\钉钉\zigbee\project skeleton\Projects\zstack\S /
+//                          amples\SampleApp\CC2530DB\CoordinatorEB\List\DNUI /
+//                          _SampleApp.s51                                    /
+//                                                                            /
+//                                                                            /
+///////////////////////////////////////////////////////////////////////////////
+
+        NAME DNUI_SampleApp
+
+        RTMODEL "__SystemLibrary", "CLib"
+        RTMODEL "__calling_convention", "xdata_reentrant"
+        RTMODEL "__code_model", "banked"
+        RTMODEL "__core", "plain"
+        RTMODEL "__data_model", "large"
+        RTMODEL "__dptr_size", "16"
+        RTMODEL "__extended_stack", "disabled"
+        RTMODEL "__location_for_constants", "data"
+        RTMODEL "__number_of_dptrs", "1"
+        RTMODEL "__rt_version", "1"
+
+        RSEG DOVERLAY:DATA:NOROOT(0)
+        RSEG IOVERLAY:IDATA:NOROOT(0)
+        RSEG ISTACK:IDATA:NOROOT(0)
+        RSEG PSTACK:XDATA:NOROOT(0)
+        RSEG XSTACK:XDATA:NOROOT(0)
+
+        EXTERN ?ALLOC_XSTACK8
+        EXTERN ?BANKED_ENTER_XDATA
+        EXTERN ?BANKED_LEAVE_XDATA
+        EXTERN ?BDISPATCH
+        EXTERN ?DEALLOC_XSTACK8
+        EXTERN ?PUSH_XSTACK_I_ONE
+        EXTERN ?PUSH_XSTACK_I_TWO
+        EXTERN ?V0
+        EXTERN ?XSP
+        EXTERN ?XSTACK_DISP0_8
+        EXTERN __INIT_XDATA_I
+        EXTERN __INIT_XDATA_Z
+
+        PUBLIC ??DNUI_SampleApp_Init?relay
+        FUNCTION ??DNUI_SampleApp_Init?relay,0203H
+        PUBLIC ??DNUI_SampleApp_ProcessEvent?relay
+        FUNCTION ??DNUI_SampleApp_ProcessEvent?relay,0203H
+        PUBLIC ??UARTRx?relay
+        FUNCTION ??UARTRx?relay,0203H
+        PUBLIC Broadcast_Addr
+        PUBLIC Coor_Addr
+        PUBLIC DHT11BufLen
+        PUBLIC DHT11DataBuf
+        PUBLIC DNUI_SampleAppTaskID
+        PUBLIC DNUI_SampleApp_ClusterIDS
+        PUBLIC DNUI_SampleApp_Init
+        FUNCTION DNUI_SampleApp_Init,021203H
+        ARGFRAME XSTACK, 0, STACK
+        LOCFRAME XSTACK, 9, STACK
+        PUBLIC DNUI_SampleApp_NwkState
+        PUBLIC DNUI_SampleApp_ProcessEvent
+        FUNCTION DNUI_SampleApp_ProcessEvent,021203H
+        ARGFRAME XSTACK, 0, STACK
+        LOCFRAME ISTACK, 1, STACK
+        LOCFRAME XSTACK, 145, STACK
+        PUBLIC DNUI_SampleApp_TransID
+        PUBLIC DNUI_SampleApp_epDesc
+        PUBLIC DNUI_Sample_SimpleDesc
+        PUBLIC UARTRx
+        FUNCTION UARTRx,021603H
+        ARGFRAME XSTACK, 0, STACK
+        LOCFRAME XSTACK, 41, STACK
+        PUBLIC buf
+        PUBLIC buffer
+        PUBLIC cmd
+        PUBLIC dataReceivedFlag
+        PUBLIC hr
+        PUBLIC len
+        PUBLIC `ret`
+        PUBLIC spo2
+        
+        CFI Names cfiNames0
+        CFI StackFrame CFA_SP SP IDATA
+        CFI StackFrame CFA_PSP16 PSP16 XDATA
+        CFI StackFrame CFA_XSP16 XSP16 XDATA
+        CFI StaticOverlayFrame CFA_IOVERLAY IOVERLAY
+        CFI StaticOverlayFrame CFA_DOVERLAY DOVERLAY
+        CFI Resource `PSW.CY`:1, `B.BR0`:1, `B.BR1`:1, `B.BR2`:1, `B.BR3`:1
+        CFI Resource `B.BR4`:1, `B.BR5`:1, `B.BR6`:1, `B.BR7`:1, `VB.BR8`:1
+        CFI Resource `VB.BR9`:1, `VB.BR10`:1, `VB.BR11`:1, `VB.BR12`:1
+        CFI Resource `VB.BR13`:1, `VB.BR14`:1, `VB.BR15`:1, VB:8, B:8, A:8
+        CFI Resource PSW:8, DPL0:8, DPH0:8, R0:8, R1:8, R2:8, R3:8, R4:8, R5:8
+        CFI Resource R6:8, R7:8, V0:8, V1:8, V2:8, V3:8, V4:8, V5:8, V6:8, V7:8
+        CFI Resource V8:8, V9:8, V10:8, V11:8, V12:8, V13:8, V14:8, V15:8, SP:8
+        CFI Resource PSPH:8, PSPL:8, PSP16:16, XSPH:8, XSPL:8, XSP16:16
+        CFI VirtualResource ?RET:24
+        CFI Resource ?BRET_EXT:8
+        CFI VirtualResource ?RET_HIGH:8, ?RET_LOW:8
+        CFI ResourceParts PSP16 PSPH, PSPL
+        CFI ResourceParts XSP16 XSPH, XSPL
+        CFI ResourceParts ?RET ?BRET_EXT, ?RET_HIGH, ?RET_LOW
+        CFI EndNames cfiNames0
+        
+        CFI Common cfiCommon0 Using cfiNames0
+        CFI CodeAlign 1
+        CFI DataAlign -1
+        CFI ReturnAddress ?RET CODE
+        CFI CFA_DOVERLAY Used
+        CFI CFA_IOVERLAY Used
+        CFI CFA_SP SP+-3
+        CFI CFA_PSP16 PSP16+0
+        CFI CFA_XSP16 XSP16+0
+        CFI `PSW.CY` SameValue
+        CFI `B.BR0` SameValue
+        CFI `B.BR1` SameValue
+        CFI `B.BR2` SameValue
+        CFI `B.BR3` SameValue
+        CFI `B.BR4` SameValue
+        CFI `B.BR5` SameValue
+        CFI `B.BR6` SameValue
+        CFI `B.BR7` SameValue
+        CFI `VB.BR8` SameValue
+        CFI `VB.BR9` SameValue
+        CFI `VB.BR10` SameValue
+        CFI `VB.BR11` SameValue
+        CFI `VB.BR12` SameValue
+        CFI `VB.BR13` SameValue
+        CFI `VB.BR14` SameValue
+        CFI `VB.BR15` SameValue
+        CFI VB SameValue
+        CFI B Undefined
+        CFI A Undefined
+        CFI PSW SameValue
+        CFI DPL0 SameValue
+        CFI DPH0 SameValue
+        CFI R0 Undefined
+        CFI R1 Undefined
+        CFI R2 Undefined
+        CFI R3 Undefined
+        CFI R4 Undefined
+        CFI R5 Undefined
+        CFI R6 SameValue
+        CFI R7 SameValue
+        CFI V0 SameValue
+        CFI V1 SameValue
+        CFI V2 SameValue
+        CFI V3 SameValue
+        CFI V4 SameValue
+        CFI V5 SameValue
+        CFI V6 SameValue
+        CFI V7 SameValue
+        CFI V8 SameValue
+        CFI V9 SameValue
+        CFI V10 SameValue
+        CFI V11 SameValue
+        CFI V12 SameValue
+        CFI V13 SameValue
+        CFI V14 SameValue
+        CFI V15 SameValue
+        CFI PSPH Undefined
+        CFI PSPL Undefined
+        CFI XSPH Undefined
+        CFI XSPL Undefined
+        CFI ?RET Concat
+        CFI ?BRET_EXT Frame(CFA_SP, 3)
+        CFI ?RET_HIGH Frame(CFA_SP, 2)
+        CFI ?RET_LOW Frame(CFA_SP, 1)
+        CFI EndCommon cfiCommon0
+        
+afRegister          SYMBOL "afRegister"
+UartInit            SYMBOL "UartInit"
+osal_msg_receive    SYMBOL "osal_msg_receive"
+HalLedSet           SYMBOL "HalLedSet"
+HalUARTWrite        SYMBOL "HalUARTWrite"
+servo               SYMBOL "servo"
+sprintf             SYMBOL "sprintf"
+strlen              SYMBOL "strlen"
+osal_start_timerEx  SYMBOL "osal_start_timerEx"
+osal_msg_deallocate SYMBOL "osal_msg_deallocate"
+AF_DataRequest      SYMBOL "AF_DataRequest"
+Start_DHT11         SYMBOL "Start_DHT11"
+MQ2_GetVal          SYMBOL "MQ2_GetVal"
+memcpy              SYMBOL "memcpy"
+osal_memset         SYMBOL "osal_memset"
+HalUARTRead         SYMBOL "HalUARTRead"
+??AF_DataRequest?relay SYMBOL "?relay", AF_DataRequest
+??HalLedSet?relay   SYMBOL "?relay", HalLedSet
+??HalUARTRead?relay SYMBOL "?relay", HalUARTRead
+??HalUARTWrite?relay SYMBOL "?relay", HalUARTWrite
+??MQ2_GetVal?relay  SYMBOL "?relay", MQ2_GetVal
+??Start_DHT11?relay SYMBOL "?relay", Start_DHT11
+??UartInit?relay    SYMBOL "?relay", UartInit
+??afRegister?relay  SYMBOL "?relay", afRegister
+??memcpy?relay      SYMBOL "?relay", memcpy
+??osal_memset?relay SYMBOL "?relay", osal_memset
+??osal_msg_deallocate?relay SYMBOL "?relay", osal_msg_deallocate
+??osal_msg_receive?relay SYMBOL "?relay", osal_msg_receive
+??osal_start_timerEx?relay SYMBOL "?relay", osal_start_timerEx
+??servo?relay       SYMBOL "?relay", servo
+??sprintf?relay     SYMBOL "?relay", sprintf
+??strlen?relay      SYMBOL "?relay", strlen
+DNUI_SampleApp_Init SYMBOL "DNUI_SampleApp_Init"
+??DNUI_SampleApp_Init?relay SYMBOL "?relay", DNUI_SampleApp_Init
+DNUI_SampleApp_ProcessEvent SYMBOL "DNUI_SampleApp_ProcessEvent"
+??DNUI_SampleApp_ProcessEvent?relay SYMBOL "?relay", DNUI_SampleApp_ProcessEvent
+UARTRx              SYMBOL "UARTRx"
+??UARTRx?relay      SYMBOL "?relay", UARTRx
+
+        EXTERN afRegister
+        FUNCTION afRegister,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 9, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN UartInit
+        FUNCTION UartInit,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 9, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN osal_msg_receive
+        FUNCTION osal_msg_receive,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN HalLedSet
+        FUNCTION HalLedSet,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN HalUARTWrite
+        FUNCTION HalUARTWrite,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN servo
+        FUNCTION servo,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN sprintf
+        FUNCTION sprintf,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 142, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN strlen
+        FUNCTION strlen,010202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 141, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN osal_start_timerEx
+        FUNCTION osal_start_timerEx,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN osal_msg_deallocate
+        FUNCTION osal_msg_deallocate,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN AF_DataRequest
+        FUNCTION AF_DataRequest,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 145, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN Start_DHT11
+        FUNCTION Start_DHT11,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN MQ2_GetVal
+        FUNCTION MQ2_GetVal,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN memcpy
+        FUNCTION memcpy,010202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 138, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN osal_memset
+        FUNCTION osal_memset,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 32, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN HalUARTRead
+        FUNCTION HalUARTRead,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 32, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN ??AF_DataRequest?relay
+        FUNCTION ??AF_DataRequest?relay,00H
+        EXTERN ??HalLedSet?relay
+        FUNCTION ??HalLedSet?relay,00H
+        EXTERN ??HalUARTRead?relay
+        FUNCTION ??HalUARTRead?relay,00H
+        EXTERN ??HalUARTWrite?relay
+        FUNCTION ??HalUARTWrite?relay,00H
+        EXTERN ??MQ2_GetVal?relay
+        FUNCTION ??MQ2_GetVal?relay,00H
+        EXTERN ??Start_DHT11?relay
+        FUNCTION ??Start_DHT11?relay,00H
+        EXTERN ??UartInit?relay
+        FUNCTION ??UartInit?relay,00H
+        EXTERN ??afRegister?relay
+        FUNCTION ??afRegister?relay,00H
+        EXTERN ??memcpy?relay
+        FUNCTION ??memcpy?relay,00H
+        EXTERN ??osal_memset?relay
+        FUNCTION ??osal_memset?relay,00H
+        EXTERN ??osal_msg_deallocate?relay
+        FUNCTION ??osal_msg_deallocate?relay,00H
+        EXTERN ??osal_msg_receive?relay
+        FUNCTION ??osal_msg_receive?relay,00H
+        EXTERN ??osal_start_timerEx?relay
+        FUNCTION ??osal_start_timerEx?relay,00H
+        EXTERN ??servo?relay
+        FUNCTION ??servo?relay,00H
+        EXTERN ??sprintf?relay
+        FUNCTION ??sprintf?relay,00H
+        EXTERN ??strlen?relay
+        FUNCTION ??strlen?relay,00H
+        EXTERN humidity
+        EXTERN temperature
+
+// G:\钉钉\zigbee\project skeleton\Projects\zstack\Samples\SampleApp\Source\DNUI_SampleApp.c
+//    1 #include "iocc2530.h"
+//    2 #include "AF.h"
+//    3 #include "DNUI_SampleApp.h"
+//    4 #include "OnBoard.h"
+//    5 #include "string.h"
+//    6 #include "hal_uart.h"
+//    7 #include "OSAL.h"
+//    8 #include "ZGlobals.h"
+//    9 #include "aps_groups.h"
+//   10 #include "ZDApp.h"
+//   11 #include "OnBoard.h"
+//   12 /* HAL */
+//   13 #include "hal_lcd.h"
+//   14 #include "hal_led.h"
+//   15 #include "hal_key.h"
+//   16 #include "stdio.h"
+//   17 #include "SmartDHT11.h"
+//   18 #include "SmartUltra.h"
+//   19 #include "SmartLightSensitivity.h"
+//   20 #include "MQ2.h"
+//   21 #include "servo.h"
+//   22 #define BUFFER_SIZE 50
+//   23 #define DATA_LENGTH 88
+//   24 #define HR_INDEX 65
+//   25 #define SPO2_INDEX 66
+//   26 
+
+        RSEG XDATA_I:XDATA:NOROOT(0)
+//   27 cId_t DNUI_SampleApp_ClusterIDS[DNUI_SAMPLEAPP_CLUSTER_NUM] = 
+DNUI_SampleApp_ClusterIDS:
+        DATA16
+        DS 2
+        REQUIRE `?<Initializer for DNUI_SampleApp_ClusterIDS>`
+        REQUIRE __INIT_XDATA_I
+//   28 {
+//   29   DNUI_SAMPLEAPP_DATATEST_CLUSTER_ID
+//   30 };
+
+        RSEG XDATA_I:XDATA:NOROOT(0)
+//   31 SimpleDescriptionFormat_t  DNUI_Sample_SimpleDesc = 
+DNUI_Sample_SimpleDesc:
+        DATA8
+        DS 12
+        REQUIRE `?<Initializer for DNUI_Sample_SimpleDesc>`
+        REQUIRE __INIT_XDATA_I
+//   32 {
+//   33   DNUI_SAMPLEAPP_ENDPOINT,
+//   34   DNUI_SAMPLEAPP_PROFILE_ID,
+//   35   DNUI_SAMPLEAPP_DEVICE_ID,
+//   36   DNUI_SAMPLEAPP_DEVICE_VER,
+//   37   0,
+//   38   DNUI_SAMPLEAPP_CLUSTER_NUM,
+//   39   (cId_t*)DNUI_SampleApp_ClusterIDS,
+//   40   DNUI_SAMPLEAPP_CLUSTER_NUM,
+//   41   (cId_t*)DNUI_SampleApp_ClusterIDS
+//   42 };
+//   43 
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   44 uint8 DNUI_SampleAppTaskID;
+DNUI_SampleAppTaskID:
+        DS 1
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   45 devStates_t DNUI_SampleApp_NwkState;  //保存网络状态
+DNUI_SampleApp_NwkState:
+        DS 1
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   46 uint8 DNUI_SampleApp_TransID;            //保存消息ID
+DNUI_SampleApp_TransID:
+        DS 1
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   47 afAddrType_t Broadcast_Addr,Coor_Addr;  //下行数据地址
+Broadcast_Addr:
+        DS 12
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+Coor_Addr:
+        DS 12
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   48 endPointDesc_t DNUI_SampleApp_epDesc;     //端点描述符
+DNUI_SampleApp_epDesc:
+        DS 6
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   49 uint8 len,buf[10],ret;
+len:
+        DS 1
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+buf:
+        DS 10
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+`ret`:
+        DS 1
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   50 uint8 DHT11DataBuf[32];  // 预留足够的缓冲区
+DHT11DataBuf:
+        DS 32
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   51 uint8 DHT11BufLen = 0;
+DHT11BufLen:
+        DS 1
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_I:XDATA:NOROOT(0)
+//   52 uint8 cmd = 0x8A;
+cmd:
+        DATA8
+        DS 1
+        REQUIRE `?<Initializer for cmd>`
+        REQUIRE __INIT_XDATA_I
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   53 uint8 dataReceivedFlag = 0; 
+dataReceivedFlag:
+        DS 1
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   54 uint8 hr = 0;
+hr:
+        DS 1
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   55 uint8 spo2 = 0;
+spo2:
+        DS 1
+        REQUIRE __INIT_XDATA_Z
+
+        RSEG XDATA_Z:XDATA:NOROOT(0)
+        DATA8
+//   56 char buffer[BUFFER_SIZE];
+buffer:
+        DS 50
+        REQUIRE __INIT_XDATA_Z
+//   57 void UARTRx(uint8 port, uint8 event);
+//   58 void DNUI_SampleApp_Init( uint8 task_id );//初始化函数
+//   59 void UARTRx_Health(uint8 port, uint8 event);
+//   60 uint16 DNUI_SampleApp_ProcessEvent( uint8 task_id, uint16 events );//事件处理函数
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//   61 void DNUI_SampleApp_Init( uint8 task_id )
+DNUI_SampleApp_Init:
+        CFI Block cfiBlock0 Using cfiCommon0
+        CFI Function DNUI_SampleApp_Init
+        CODE
+//   62 {
+        FUNCALL DNUI_SampleApp_Init, afRegister
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 9, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 9, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_Init, UartInit
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 9, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 9, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        MOV     A,#-0x9
+        LCALL   ?BANKED_ENTER_XDATA
+        CFI DPH0 load(1, XDATA, add(CFA_XSP16, literal(-1)))
+        CFI DPL0 load(1, XDATA, add(CFA_XSP16, literal(-2)))
+        CFI ?BRET_EXT load(1, XDATA, add(CFA_XSP16, literal(-3)))
+        CFI ?RET_HIGH load(1, XDATA, add(CFA_XSP16, literal(-4)))
+        CFI ?RET_LOW load(1, XDATA, add(CFA_XSP16, literal(-5)))
+        CFI R7 load(1, XDATA, add(CFA_XSP16, literal(-6)))
+        CFI V0 load(1, XDATA, add(CFA_XSP16, literal(-7)))
+        CFI VB load(1, XDATA, add(CFA_XSP16, literal(-8)))
+        CFI R6 load(1, XDATA, add(CFA_XSP16, literal(-9)))
+        CFI CFA_SP SP+0
+        CFI CFA_XSP16 add(XSP16, 9)
+        ; Saved register size: 9
+        ; Auto size: 0
+        MOV     A,R1
+        MOV     R6,A
+//   63   //--start--给三个重要的变量赋初值---不需要修改
+//   64   DNUI_SampleAppTaskID = task_id;
+        MOV     DPTR,#DNUI_SampleAppTaskID
+        MOVX    @DPTR,A
+//   65   DNUI_SampleApp_NwkState = DEV_INIT;
+        MOV     DPTR,#DNUI_SampleApp_NwkState
+        MOV     A,#0x1
+        MOVX    @DPTR,A
+//   66   DNUI_SampleApp_TransID = 0;  
+        MOV     DPTR,#DNUI_SampleApp_TransID
+        MOV     A,#0x0
+        MOVX    @DPTR,A
+//   67   //--end--给三个重要的变量赋初值---不需要修改
+//   68   
+//   69   //--start--构造端点描述符，并注册端点--需要修改
+//   70   DNUI_SampleApp_epDesc.endPoint = DNUI_SAMPLEAPP_ENDPOINT;   
+        MOV     DPTR,#DNUI_SampleApp_epDesc
+        MOV     A,#0x1e
+        MOVX    @DPTR,A
+//   71   DNUI_SampleApp_epDesc.task_id = &DNUI_SampleAppTaskID;
+        MOV     DPTR,#DNUI_SampleApp_epDesc + 1
+        MOV     A,#DNUI_SampleAppTaskID & 0xff
+        MOVX    @DPTR,A
+        INC     DPTR
+        MOV     A,#(DNUI_SampleAppTaskID >> 8) & 0xff
+        MOVX    @DPTR,A
+//   72   DNUI_SampleApp_epDesc.latencyReq = noLatencyReqs;
+        MOV     DPTR,#DNUI_SampleApp_epDesc + 5
+        MOV     A,#0x0
+        MOVX    @DPTR,A
+//   73   DNUI_SampleApp_epDesc.simpleDesc = (SimpleDescriptionFormat_t*)&DNUI_Sample_SimpleDesc;
+        MOV     DPTR,#DNUI_SampleApp_epDesc + 3
+        MOV     A,#DNUI_Sample_SimpleDesc & 0xff
+        MOVX    @DPTR,A
+        INC     DPTR
+        MOV     A,#(DNUI_Sample_SimpleDesc >> 8) & 0xff
+        MOVX    @DPTR,A
+//   74   afRegister(&DNUI_SampleApp_epDesc); 
+        ; Setup parameters for call to function afRegister
+        MOV     R2,#DNUI_SampleApp_epDesc & 0xff
+        MOV     R3,#(DNUI_SampleApp_epDesc >> 8) & 0xff
+        LCALL   ??afRegister?relay
+        MOV     A,R1
+//   75   //--end--构造端点描述符，并注册端点--需要修改
+//   76   Broadcast_Addr.addrMode = (afAddrMode_t)AddrBroadcast;
+        MOV     DPTR,#Broadcast_Addr + 8
+        MOV     A,#0xf
+        MOVX    @DPTR,A
+//   77   Broadcast_Addr.endPoint = DNUI_SAMPLEAPP_ENDPOINT;
+        MOV     DPTR,#Broadcast_Addr + 9
+        MOV     A,#0x1e
+        MOVX    @DPTR,A
+//   78   Broadcast_Addr.addr.shortAddr = NWK_BROADCAST_SHORTADDR_DEVALL; // 广播地址
+        MOV     DPTR,#Broadcast_Addr
+        MOV     A,#-0x1
+        MOVX    @DPTR,A
+        INC     DPTR
+        MOV     A,#-0x1
+        MOVX    @DPTR,A
+//   79   //--start--做应用相关的初始化工作--需要根据应用进行添加
+//   80   Coor_Addr.addrMode = (afAddrMode_t) Addr16Bit;
+        MOV     DPTR,#Coor_Addr + 8
+        MOV     A,#0x2
+        MOVX    @DPTR,A
+//   81   Coor_Addr.endPoint = DNUI_SAMPLEAPP_ENDPOINT;
+        MOV     DPTR,#Coor_Addr + 9
+        MOV     A,#0x1e
+        MOVX    @DPTR,A
+//   82   Coor_Addr.addr.shortAddr = 0xFFFF;// 定义协调器的短地址  
+        MOV     DPTR,#Coor_Addr
+        MOV     A,#-0x1
+        MOVX    @DPTR,A
+        INC     DPTR
+        MOV     A,#-0x1
+        MOVX    @DPTR,A
+//   83   UartInit(UARTRx);
+        ; Setup parameters for call to function UartInit
+        MOV     R2,#??UARTRx?relay & 0xff
+        MOV     R3,#(??UARTRx?relay >> 8) & 0xff
+        LCALL   ??UartInit?relay
+//   84   //Start_DHT11();
+//   85   //InitT1();
+//   86   //MQ2_Init();
+//   87 }
+        MOV     R7,#0x1
+        LJMP    ?BANKED_LEAVE_XDATA
+        CFI EndBlock cfiBlock0
+//   88 
+//   89 
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//   90 uint16 DNUI_SampleApp_ProcessEvent( uint8 task_id, uint16 events )
+DNUI_SampleApp_ProcessEvent:
+        CFI Block cfiBlock1 Using cfiCommon0
+        CFI Function DNUI_SampleApp_ProcessEvent
+        CODE
+//   91 {
+        FUNCALL DNUI_SampleApp_ProcessEvent, osal_msg_receive
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, HalLedSet
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, servo
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, servo
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, servo
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, sprintf
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 138, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 138, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, strlen
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, osal_start_timerEx
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, HalLedSet
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, osal_msg_deallocate
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, osal_msg_receive
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, sprintf
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 140, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 140, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, strlen
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 141, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 141, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, AF_DataRequest
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 145, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 145, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, Start_DHT11
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, sprintf
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 142, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 142, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, AF_DataRequest
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 145, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 145, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, MQ2_GetVal
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, memcpy
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 138, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 138, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, AF_DataRequest
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 145, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 145, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL DNUI_SampleApp_ProcessEvent, osal_start_timerEx
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 136, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 136, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        MOV     A,#-0x12
+        LCALL   ?BANKED_ENTER_XDATA
+        CFI DPH0 load(1, XDATA, add(CFA_XSP16, literal(-1)))
+        CFI DPL0 load(1, XDATA, add(CFA_XSP16, literal(-2)))
+        CFI ?BRET_EXT load(1, XDATA, add(CFA_XSP16, literal(-3)))
+        CFI ?RET_HIGH load(1, XDATA, add(CFA_XSP16, literal(-4)))
+        CFI ?RET_LOW load(1, XDATA, add(CFA_XSP16, literal(-5)))
+        CFI R7 load(1, XDATA, add(CFA_XSP16, literal(-6)))
+        CFI V9 load(1, XDATA, add(CFA_XSP16, literal(-7)))
+        CFI V8 load(1, XDATA, add(CFA_XSP16, literal(-8)))
+        CFI V7 load(1, XDATA, add(CFA_XSP16, literal(-9)))
+        CFI V6 load(1, XDATA, add(CFA_XSP16, literal(-10)))
+        CFI V5 load(1, XDATA, add(CFA_XSP16, literal(-11)))
+        CFI V4 load(1, XDATA, add(CFA_XSP16, literal(-12)))
+        CFI V3 load(1, XDATA, add(CFA_XSP16, literal(-13)))
+        CFI V2 load(1, XDATA, add(CFA_XSP16, literal(-14)))
+        CFI V1 load(1, XDATA, add(CFA_XSP16, literal(-15)))
+        CFI V0 load(1, XDATA, add(CFA_XSP16, literal(-16)))
+        CFI VB load(1, XDATA, add(CFA_XSP16, literal(-17)))
+        CFI R6 load(1, XDATA, add(CFA_XSP16, literal(-18)))
+        CFI CFA_SP SP+0
+        CFI CFA_XSP16 add(XSP16, 18)
+        ; Saved register size: 18
+        ; Auto size: 118
+        MOV     A,#-0x76
+        LCALL   ?ALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 136)
+        MOV     ?V0 + 6,R1
+        MOV     ?V0 + 0,R2
+        MOV     ?V0 + 1,R3
+//   92   afIncomingMSGPacket_t *MSGpkt;  
+//   93   
+//   94   if ( events & SYS_EVENT_MSG )
+        MOV     A,?V0 + 0
+        ANL     A,#0x0
+        MOV     R0,A
+        MOV     A,?V0 + 1
+        ANL     A,#0x80
+        MOV     R1,A
+        MOV     A,R0
+        ORL     A,R1
+        JNZ     $+5
+        LJMP    ??DNUI_SampleApp_ProcessEvent_0 & 0xFFFF
+//   95   {
+//   96     MSGpkt = (afIncomingMSGPacket_t *)osal_msg_receive( task_id );
+        ; Setup parameters for call to function osal_msg_receive
+        MOV     R1,?V0 + 6
+        LCALL   ??osal_msg_receive?relay
+        MOV     ?V0 + 2,R2
+        MOV     ?V0 + 3,R3
+        MOV     R6,?V0 + 2
+        MOV     R7,?V0 + 3
+//   97     while ( MSGpkt )
+??DNUI_SampleApp_ProcessEvent_1:
+        MOV     A,R6
+        ORL     A,R7
+        JNZ     $+5
+        LJMP    ??DNUI_SampleApp_ProcessEvent_2 & 0xFFFF
+//   98     {
+//   99       switch ( MSGpkt->hdr.event )
+        MOV     DPL,R6
+        MOV     DPH,R7
+        MOVX    A,@DPTR
+        ADD     A,#-0x1a
+        JZ      ??DNUI_SampleApp_ProcessEvent_3
+        ADD     A,#0x49
+        JNZ     $+5
+        LJMP    ??DNUI_SampleApp_ProcessEvent_4 & 0xFFFF
+        LJMP    ??DNUI_SampleApp_ProcessEvent_5 & 0xFFFF
+//  100       {
+//  101       case AF_INCOMING_MSG_CMD:
+//  102         HalLedSet(HAL_LED_1, HAL_LED_MODE_TOGGLE);
+??DNUI_SampleApp_ProcessEvent_3:
+        ; Setup parameters for call to function HalLedSet
+        MOV     R2,#0x8
+        MOV     R1,#0x1
+        LCALL   ??HalLedSet?relay
+        MOV     A,R1
+//  103         if(DNUI_SampleApp_NwkState == DEV_ZB_COORD)
+        MOV     DPTR,#DNUI_SampleApp_NwkState
+        MOVX    A,@DPTR
+        XRL     A,#0x9
+        JZ      $+5
+        LJMP    ??DNUI_SampleApp_ProcessEvent_6 & 0xFFFF
+//  104         { 
+//  105            if (MSGpkt->cmd.Data[0] == 0xA1 || MSGpkt->cmd.Data[0] == 0xA2 || MSGpkt->cmd.Data[0] == 0xA3)
+        MOV     A,R6
+        ADD     A,#0x22
+        MOV     DPL,A
+        MOV     A,R7
+        ADDC    A,#0x0
+        MOV     DPH,A
+        MOVX    A,@DPTR
+        MOV     R0,A
+        INC     DPTR
+        MOVX    A,@DPTR
+        MOV     DPH,A
+        MOV     DPL,R0
+        MOVX    A,@DPTR
+        XRL     A,#0xa1
+        JZ      ??DNUI_SampleApp_ProcessEvent_7
+        MOV     A,R6
+        ADD     A,#0x22
+        MOV     DPL,A
+        MOV     A,R7
+        ADDC    A,#0x0
+        MOV     DPH,A
+        MOVX    A,@DPTR
+        MOV     R0,A
+        INC     DPTR
+        MOVX    A,@DPTR
+        MOV     DPH,A
+        MOV     DPL,R0
+        MOVX    A,@DPTR
+        XRL     A,#0xa2
+        JZ      ??DNUI_SampleApp_ProcessEvent_7
+        MOV     A,R6
+        ADD     A,#0x22
+        MOV     DPL,A
+        MOV     A,R7
+        ADDC    A,#0x0
+        MOV     DPH,A
+        MOVX    A,@DPTR
+        MOV     R0,A
+        INC     DPTR
+        MOVX    A,@DPTR
+        MOV     DPH,A
+        MOV     DPL,R0
+        MOVX    A,@DPTR
+        XRL     A,#0xa3
+        JZ      $+5
+        LJMP    ??DNUI_SampleApp_ProcessEvent_5 & 0xFFFF
+//  106           {
+//  107             // 发送剩下的数据
+//  108             uint8 remainingDataLength = MSGpkt->cmd.DataLength - 1;
+??DNUI_SampleApp_ProcessEvent_7:
+        MOV     A,R6
+        ADD     A,#0x20
+        MOV     DPL,A
+        MOV     A,R7
+        ADDC    A,#0x0
+        MOV     DPH,A
+        MOVX    A,@DPTR
+        MOV     R0,A
+        INC     DPTR
+        MOVX    A,@DPTR
+        MOV     R1,A
+        MOV     A,R0
+        ADD     A,#-0x1
+        MOV     ?V0 + 2,A
+//  109             uint8 *remainingData = &MSGpkt->cmd.Data[1];
+        MOV     A,R6
+        ADD     A,#0x22
+        MOV     DPL,A
+        MOV     A,R7
+        ADDC    A,#0x0
+        MOV     DPH,A
+        MOVX    A,@DPTR
+        ADD     A,#0x1
+        MOV     ?V0 + 4,A
+        INC     DPTR
+        MOVX    A,@DPTR
+        ADDC    A,#0x0
+        MOV     ?V0 + 5,A
+//  110             HalUARTWrite(0, remainingData, remainingDataLength);
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     ?V0 + 8,?V0 + 2
+        MOV     ?V0 + 9,#0x0
+        MOV     R4,?V0 + 8
+        MOV     R5,?V0 + 9
+        MOV     R2,?V0 + 4
+        MOV     R3,?V0 + 5
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+//  111             if(MSGpkt->cmd.Data[0] == 0xA1 || MSGpkt->cmd.Data[0] == 0xA3)
+        MOV     A,R6
+        ADD     A,#0x22
+        MOV     DPL,A
+        MOV     A,R7
+        ADDC    A,#0x0
+        MOV     DPH,A
+        MOVX    A,@DPTR
+        MOV     R0,A
+        INC     DPTR
+        MOVX    A,@DPTR
+        MOV     DPH,A
+        MOV     DPL,R0
+        MOVX    A,@DPTR
+        XRL     A,#0xa1
+        JZ      ??DNUI_SampleApp_ProcessEvent_8
+        MOV     A,R6
+        ADD     A,#0x22
+        MOV     DPL,A
+        MOV     A,R7
+        ADDC    A,#0x0
+        MOV     DPH,A
+        MOVX    A,@DPTR
+        MOV     R0,A
+        INC     DPTR
+        MOVX    A,@DPTR
+        MOV     DPH,A
+        MOV     DPL,R0
+        MOVX    A,@DPTR
+        XRL     A,#0xa3
+        JNZ     ??DNUI_SampleApp_ProcessEvent_9
+//  112             {
+//  113               HalUARTWrite(0,",", 1);
+??DNUI_SampleApp_ProcessEvent_8:
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0x1
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant ",">` & 0xff
+        MOV     R3,#(`?<Constant ",">` >> 8) & 0xff
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+        SJMP    ??DNUI_SampleApp_ProcessEvent_10
+//  114             }
+//  115             else{
+//  116             HalUARTWrite(0, "\r\n", 2);
+??DNUI_SampleApp_ProcessEvent_9:
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0x2
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "\\r\\n">` & 0xff
+        MOV     R3,#(`?<Constant "\\r\\n">` >> 8) & 0xff
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+        SJMP    ??DNUI_SampleApp_ProcessEvent_10
+//  117             }
+//  118           }
+//  119         }
+//  120         else if(DNUI_SampleApp_NwkState == DEV_END_DEVICE)
+??DNUI_SampleApp_ProcessEvent_6:
+        MOV     DPTR,#DNUI_SampleApp_NwkState
+        MOVX    A,@DPTR
+        XRL     A,#0x6
+        JNZ     ??DNUI_SampleApp_ProcessEvent_10
+//  121         {//--start--终端设备接收数据的处理逻辑  
+//  122           // 调试输出，检查接收到的数据                 
+//  123           uint8 speed = MSGpkt->cmd.Data[0];  // 假设命令的第一个字节控制舵机
+        MOV     A,R6
+        ADD     A,#0x22
+        MOV     DPL,A
+        MOV     A,R7
+        ADDC    A,#0x0
+        MOV     DPH,A
+        MOVX    A,@DPTR
+        MOV     R0,A
+        INC     DPTR
+        MOVX    A,@DPTR
+        MOV     DPH,A
+        MOV     DPL,R0
+        MOVX    A,@DPTR
+        MOV     ?V0 + 2,A
+//  124           // 控制舵机
+//  125           if(speed ==0x31){
+        MOV     A,#0x31
+        XRL     A,?V0 + 2
+        JNZ     ??DNUI_SampleApp_ProcessEvent_11
+//  126             servo(180);}
+        ; Setup parameters for call to function servo
+        MOV     R2,#-0x4c
+        MOV     R3,#0x0
+        LCALL   ??servo?relay
+        SJMP    ??DNUI_SampleApp_ProcessEvent_10
+//  127           else if(speed==0x30){
+??DNUI_SampleApp_ProcessEvent_11:
+        MOV     A,#0x30
+        XRL     A,?V0 + 2
+        JNZ     ??DNUI_SampleApp_ProcessEvent_12
+//  128             servo(0);}
+        ; Setup parameters for call to function servo
+        MOV     R2,#0x0
+        MOV     R3,#0x0
+        LCALL   ??servo?relay
+        SJMP    ??DNUI_SampleApp_ProcessEvent_10
+//  129           else if(speed==0x32){
+??DNUI_SampleApp_ProcessEvent_12:
+        MOV     A,#0x32
+        XRL     A,?V0 + 2
+        JNZ     ??DNUI_SampleApp_ProcessEvent_10
+//  130             servo(90);}
+        ; Setup parameters for call to function servo
+        MOV     R2,#0x5a
+        MOV     R3,#0x0
+        LCALL   ??servo?relay
+//  131         
+//  132         }
+//  133           
+//  134           //--end--终端设备接收数据的处理逻辑          
+//  135         else if(DNUI_SampleApp_NwkState == DEV_ROUTER)
+//  136         {
+//  137           //--start--路由器接收数据的处理逻辑  
+//  138           
+//  139           //--end--路由器接收数据的处理逻辑          
+//  140         }
+//  141         break;
+??DNUI_SampleApp_ProcessEvent_10:
+        LJMP    ??DNUI_SampleApp_ProcessEvent_5 & 0xFFFF
+//  142       case ZDO_STATE_CHANGE:
+//  143         DNUI_SampleApp_NwkState = (devStates_t)(MSGpkt->hdr.status);  // 更新状态
+??DNUI_SampleApp_ProcessEvent_4:
+        MOV     DPL,R6
+        MOV     DPH,R7
+        INC     DPTR
+        MOVX    A,@DPTR
+        MOV     DPTR,#DNUI_SampleApp_NwkState
+        MOVX    @DPTR,A
+//  144         HalUARTWrite(HAL_UART_PORT_0, "Updated Network State: ", 22);
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0x16
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "Updated Network State: ">` & 0xff
+        MOV     R3,#(`?<Constant "Updated Network State: ">` >> 8) & 0xff
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+//  145         // 转换状态为字符串
+//  146         char state_str[16];
+//  147         sprintf(state_str, "%d", (uint8)DNUI_SampleApp_NwkState);
+        ; Setup parameters for call to function sprintf
+        MOV     DPTR,#DNUI_SampleApp_NwkState
+        MOVX    A,@DPTR
+        MOV     ?V0 + 2,A
+        MOV     ?V0 + 3,#0x0
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 138)
+        MOV     R4,#`?<Constant "%d">` & 0xff
+        MOV     R5,#(`?<Constant "%d">` >> 8) & 0xff
+        MOV     A,#0x2
+        LCALL   ?XSTACK_DISP0_8
+        MOV     R2,DPL
+        MOV     R3,DPH
+        LCALL   ??sprintf?relay
+        MOV     A,#0x2
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 136)
+//  148         HalUARTWrite(HAL_UART_PORT_0, (uint8 *)state_str, strlen(state_str));
+        ; Setup parameters for call to function HalUARTWrite
+        ; Setup parameters for call to function strlen
+        MOV     DPL,?XSP + 0
+        MOV     DPH,?XSP + 1
+        MOV     R2,DPL
+        MOV     R3,DPH
+        LCALL   ??strlen?relay
+        MOV     A,R2
+        MOV     R4,A
+        MOV     A,R3
+        MOV     R5,A
+        MOV     DPL,?XSP + 0
+        MOV     DPH,?XSP + 1
+        MOV     R2,DPL
+        MOV     R3,DPH
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+//  149         HalUARTWrite(HAL_UART_PORT_0, (uint8 *)"\r\n", 2);
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0x2
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "\\r\\n">` & 0xff
+        MOV     R3,#(`?<Constant "\\r\\n">` >> 8) & 0xff
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+//  150         if(DNUI_SampleApp_NwkState == DEV_END_DEVICE)
+        MOV     DPTR,#DNUI_SampleApp_NwkState
+        MOVX    A,@DPTR
+        XRL     A,#0x6
+        JNZ     ??DNUI_SampleApp_ProcessEvent_5
+//  151         {//--start--终端设备接收数据的处理逻辑
+//  152          HalUARTWrite(0, &cmd, 1);
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0x1
+        MOV     R5,#0x0
+        MOV     R2,#cmd & 0xff
+        MOV     R3,#(cmd >> 8) & 0xff
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+//  153          osal_start_timerEx(task_id,DNUI_SAMPLEAPP_ENDDEVICE_PERIODIC_MSG_EVT,5000);
+        ; Setup parameters for call to function osal_start_timerEx
+        MOV     R4,#-0x78
+        MOV     R5,#0x13
+        MOV     R2,#0x1
+        MOV     R3,#0x0
+        MOV     R1,?V0 + 6
+        LCALL   ??osal_start_timerEx?relay
+        MOV     A,R1
+//  154          HalLedSet(HAL_LED_1,HAL_LED_MODE_ON);
+        ; Setup parameters for call to function HalLedSet
+        MOV     R2,#0x1
+        MOV     R1,#0x1
+        LCALL   ??HalLedSet?relay
+        MOV     A,R1
+//  155         }
+//  156         break;
+//  157       default:
+//  158         break;
+//  159       }      
+//  160       osal_msg_deallocate( (uint8 *)MSGpkt );      
+??DNUI_SampleApp_ProcessEvent_5:
+        ; Setup parameters for call to function osal_msg_deallocate
+        MOV     A,R6
+        MOV     R2,A
+        MOV     A,R7
+        MOV     R3,A
+        LCALL   ??osal_msg_deallocate?relay
+        MOV     A,R1
+//  161       MSGpkt = (afIncomingMSGPacket_t *)osal_msg_receive( DNUI_SampleAppTaskID);
+        ; Setup parameters for call to function osal_msg_receive
+        MOV     DPTR,#DNUI_SampleAppTaskID
+        MOVX    A,@DPTR
+        MOV     R1,A
+        LCALL   ??osal_msg_receive?relay
+        MOV     ?V0 + 2,R2
+        MOV     ?V0 + 3,R3
+        MOV     R6,?V0 + 2
+        MOV     R7,?V0 + 3
+        LJMP    ??DNUI_SampleApp_ProcessEvent_1 & 0xFFFF
+//  162     }   
+//  163     return (events ^ SYS_EVENT_MSG);
+??DNUI_SampleApp_ProcessEvent_2:
+        MOV     A,?V0 + 0
+        XRL     A,#0x0
+        MOV     R2,A
+        MOV     A,?V0 + 1
+        XRL     A,#0x80
+        MOV     R3,A
+        LJMP    ??DNUI_SampleApp_ProcessEvent_13 & 0xFFFF
+//  164   } 
+//  165   if ( events & DNUI_SAMPLEAPP_ENDDEVICE_PERIODIC_MSG_EVT )
+??DNUI_SampleApp_ProcessEvent_0:
+        MOV     A,?V0 + 0
+        MOV     C,0xE0 /* A   */.0
+        JC      $+5
+        LJMP    ??DNUI_SampleApp_ProcessEvent_14 & 0xFFFF
+//  166   {
+//  167      if(dataReceivedFlag == 1){
+        MOV     DPTR,#dataReceivedFlag
+        MOVX    A,@DPTR
+        XRL     A,#0x1
+        JZ      $+5
+        LJMP    ??DNUI_SampleApp_ProcessEvent_15 & 0xFFFF
+//  168     uint8 hrData = hr;       // 心率数据
+        MOV     DPTR,#hr
+        MOVX    A,@DPTR
+        MOV     ?V0 + 2,A
+//  169     uint8 spo2Data = spo2;   // 血氧数据
+        MOV     DPTR,#spo2
+        MOVX    A,@DPTR
+        MOV     ?V0 + 3,A
+//  170 
+//  171     // 创建一个缓冲区：1字节头 + 格式化字符串最大长度
+//  172     char healthDataStr[51];  // 50 + 1（预留前缀0xA3）
+//  173 
+//  174     // 格式化数据为 "hr=xx,spo2=xx"
+//  175     sprintf(&healthDataStr[1], "hr=%d,spo2=%d", hrData, spo2Data);
+        ; Setup parameters for call to function sprintf
+        MOV     ?V0 + 4,?V0 + 3
+        MOV     ?V0 + 5,#0x0
+        MOV     R0,#?V0 + 4
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 138)
+        MOV     ?V0 + 4,?V0 + 2
+        MOV     ?V0 + 5,#0x0
+        MOV     R0,#?V0 + 4
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 140)
+        MOV     R4,#`?<Constant "hr=%d,spo2=%d">` & 0xff
+        MOV     R5,#(`?<Constant "hr=%d,spo2=%d">` >> 8) & 0xff
+        MOV     A,#0x48
+        LCALL   ?XSTACK_DISP0_8
+        MOV     R2,DPL
+        MOV     R3,DPH
+        LCALL   ??sprintf?relay
+        MOV     A,#0x4
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 136)
+//  176 
+//  177     // 添加起始标志位
+//  178     healthDataStr[0] = 0xA3;
+        MOV     A,#0x43
+        LCALL   ?XSTACK_DISP0_8
+        MOV     A,#-0x5d
+        MOVX    @DPTR,A
+//  179 
+//  180     // 通过 Zigbee 发送格式化后的心率和血氧数据
+//  181     AF_DataRequest(&Coor_Addr,
+//  182                    &DNUI_SampleApp_epDesc,
+//  183                    DNUI_SAMPLEAPP_DATATEST_CLUSTER_ID,
+//  184                    strlen(&healthDataStr[1]) + 1,  // 总长度 = 字符串长度 + 头字节
+//  185                    (uint8 *)healthDataStr,
+//  186                    &DNUI_SampleApp_TransID,
+//  187                    AF_DISCV_ROUTE,
+//  188                    AF_DEFAULT_RADIUS);
+        ; Setup parameters for call to function AF_DataRequest
+        MOV     ?V0 + 4,#0x1e
+        MOV     R0,#?V0 + 4
+        LCALL   ?PUSH_XSTACK_I_ONE
+        CFI CFA_XSP16 add(XSP16, 137)
+        MOV     ?V0 + 4,#DNUI_SampleApp_TransID & 0xff
+        MOV     ?V0 + 5,#(DNUI_SampleApp_TransID >> 8) & 0xff
+        MOV     R0,#?V0 + 4
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 139)
+        MOV     A,#0x46
+        LCALL   ?XSTACK_DISP0_8
+        MOV     ?V0 + 4,DPL
+        MOV     ?V0 + 5,DPH
+        MOV     R0,#?V0 + 4
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 141)
+        ; Setup parameters for call to function strlen
+        MOV     A,#0x49
+        LCALL   ?XSTACK_DISP0_8
+        MOV     R2,DPL
+        MOV     R3,DPH
+        LCALL   ??strlen?relay
+        MOV     ?V0 + 4,R2
+        MOV     ?V0 + 5,R3
+        MOV     A,?V0 + 4
+        ADD     A,#0x1
+        MOV     ?V0 + 4,A
+        MOV     A,?V0 + 5
+        ADDC    A,#0x0
+        MOV     ?V0 + 5,A
+        MOV     R0,#?V0 + 4
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 143)
+        MOV     ?V0 + 4,#0x1
+        MOV     ?V0 + 5,#0x0
+        MOV     R0,#?V0 + 4
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 145)
+        MOV     R1,#0x20
+        MOV     R4,#DNUI_SampleApp_epDesc & 0xff
+        MOV     R5,#(DNUI_SampleApp_epDesc >> 8) & 0xff
+        MOV     R2,#Coor_Addr & 0xff
+        MOV     R3,#(Coor_Addr >> 8) & 0xff
+        LCALL   ??AF_DataRequest?relay
+        MOV     A,#0x9
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 136)
+        MOV     A,R1
+//  189      }
+//  190     //DHT11
+//  191     if(Start_DHT11()) { // Start_DHT11成功返回1
+??DNUI_SampleApp_ProcessEvent_15:
+        ; Setup parameters for call to function Start_DHT11
+        LCALL   ??Start_DHT11?relay
+        MOV     ?V0 + 2,R2
+        MOV     ?V0 + 3,R3
+        MOV     A,?V0 + 2
+        ORL     A,?V0 + 3
+        JNZ     $+5
+        LJMP    ??DNUI_SampleApp_ProcessEvent_16 & 0xFFFF
+//  192     // 格式化要发送的数据
+//  193     DHT11BufLen = sprintf((char *)DHT11DataBuf, "%ctem:%d, hum:%d", 0xA1, temperature, humidity);
+        ; Setup parameters for call to function sprintf
+        MOV     DPTR,#humidity
+        MOVX    A,@DPTR
+        MOV     ?V0 + 2,A
+        MOV     ?V0 + 3,#0x0
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 138)
+        MOV     DPTR,#temperature
+        MOVX    A,@DPTR
+        MOV     ?V0 + 2,A
+        MOV     ?V0 + 3,#0x0
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 140)
+        MOV     ?V0 + 2,#-0x5f
+        MOV     ?V0 + 3,#0x0
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 142)
+        MOV     R4,#`?<Constant "%ctem:%d, hum:%d">` & 0xff
+        MOV     R5,#(`?<Constant "%ctem:%d, hum:%d">` >> 8) & 0xff
+        MOV     R2,#DHT11DataBuf & 0xff
+        MOV     R3,#(DHT11DataBuf >> 8) & 0xff
+        LCALL   ??sprintf?relay
+        MOV     A,#0x6
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 136)
+        MOV     A,R2
+        MOV     DPTR,#DHT11BufLen
+        MOVX    @DPTR,A
+//  194   
+//  195     // 通过 Zigbee 发送数据
+//  196     AF_DataRequest(&Coor_Addr,
+//  197                    &DNUI_SampleApp_epDesc,
+//  198                    DNUI_SAMPLEAPP_DATATEST_CLUSTER_ID,
+//  199                    DHT11BufLen,
+//  200                    DHT11DataBuf,
+//  201                    &DNUI_SampleApp_TransID,
+//  202                    AF_DISCV_ROUTE,
+//  203                    AF_DEFAULT_RADIUS);
+        ; Setup parameters for call to function AF_DataRequest
+        MOV     ?V0 + 2,#0x1e
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_ONE
+        CFI CFA_XSP16 add(XSP16, 137)
+        MOV     ?V0 + 2,#DNUI_SampleApp_TransID & 0xff
+        MOV     ?V0 + 3,#(DNUI_SampleApp_TransID >> 8) & 0xff
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 139)
+        MOV     ?V0 + 2,#DHT11DataBuf & 0xff
+        MOV     ?V0 + 3,#(DHT11DataBuf >> 8) & 0xff
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 141)
+        MOV     DPTR,#DHT11BufLen
+        MOVX    A,@DPTR
+        MOV     ?V0 + 2,A
+        MOV     ?V0 + 3,#0x0
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 143)
+        MOV     ?V0 + 2,#0x1
+        MOV     ?V0 + 3,#0x0
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 145)
+        MOV     R1,#0x20
+        MOV     R4,#DNUI_SampleApp_epDesc & 0xff
+        MOV     R5,#(DNUI_SampleApp_epDesc >> 8) & 0xff
+        MOV     R2,#Coor_Addr & 0xff
+        MOV     R3,#(Coor_Addr >> 8) & 0xff
+        LCALL   ??AF_DataRequest?relay
+        MOV     A,#0x9
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 136)
+        MOV     A,R1
+        SJMP    ??DNUI_SampleApp_ProcessEvent_17
+//  204   } else {
+//  205     // 读取数据失败，进行错误处理
+//  206     HalUARTWrite(0, "DHT11读取失败\r\n", 17);
+??DNUI_SampleApp_ProcessEvent_16:
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0x11
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "DHT11\\266\\301\\310\\241\\312\\247\\260\\` & 0xff
+        MOV     R3,#(`?<Constant "DHT11\\266\\301\\310\\241\\312\\247\\260\\` >> 8) & 0xff
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+//  207   }
+//  208      uint8 dataA1 = 0xa2;
+??DNUI_SampleApp_ProcessEvent_17:
+        MOV     ?V0 + 2,#-0x5e
+//  209      ret=MQ2_GetVal(buffer, &len);
+        ; Setup parameters for call to function MQ2_GetVal
+        MOV     R4,#len & 0xff
+        MOV     R5,#(len >> 8) & 0xff
+        MOV     R2,#buffer & 0xff
+        MOV     R3,#(buffer >> 8) & 0xff
+        LCALL   ??MQ2_GetVal?relay
+        MOV     A,R1
+        MOV     DPTR,#`ret`
+        MOVX    @DPTR,A
+//  210      uint8 combinedData[BUFFER_SIZE + 1];  // 额外空间用于存放0xA2
+//  211      combinedData[0] = dataA1;  // 将0xA2放到数据的开头
+        MOV     A,?V0 + 2
+        MOV     A,#0x10
+        LCALL   ?XSTACK_DISP0_8
+        MOV     A,?V0 + 2
+        MOVX    @DPTR,A
+//  212      memcpy(&combinedData[1], buffer, len);  // 将MQ2数据拷贝到后面
+        ; Setup parameters for call to function memcpy
+        MOV     DPTR,#len
+        MOVX    A,@DPTR
+        MOV     ?V0 + 4,A
+        MOV     ?V0 + 5,#0x0
+        MOV     R0,#?V0 + 4
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 138)
+        MOV     R4,#buffer & 0xff
+        MOV     R5,#(buffer >> 8) & 0xff
+        MOV     A,#0x13
+        LCALL   ?XSTACK_DISP0_8
+        MOV     R2,DPL
+        MOV     R3,DPH
+        LCALL   ??memcpy?relay
+        MOV     A,#0x2
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 136)
+//  213      AF_DataRequest(&Coor_Addr,
+//  214                    &DNUI_SampleApp_epDesc,
+//  215                    DNUI_SAMPLEAPP_DATATEST_CLUSTER_ID,
+//  216                    len+1,
+//  217                    combinedData,
+//  218                    &DNUI_SampleApp_TransID,
+//  219                    AF_DISCV_ROUTE,
+//  220                    AF_DEFAULT_RADIUS);
+        ; Setup parameters for call to function AF_DataRequest
+        MOV     ?V0 + 3,#0x1e
+        MOV     R0,#?V0 + 3
+        LCALL   ?PUSH_XSTACK_I_ONE
+        CFI CFA_XSP16 add(XSP16, 137)
+        MOV     ?V0 + 4,#DNUI_SampleApp_TransID & 0xff
+        MOV     ?V0 + 5,#(DNUI_SampleApp_TransID >> 8) & 0xff
+        MOV     R0,#?V0 + 4
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 139)
+        MOV     A,#0x13
+        LCALL   ?XSTACK_DISP0_8
+        MOV     ?V0 + 4,DPL
+        MOV     ?V0 + 5,DPH
+        MOV     R0,#?V0 + 4
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 141)
+        MOV     DPTR,#len
+        MOVX    A,@DPTR
+        MOV     R0,A
+        MOV     R1,#0x0
+        ADD     A,#0x1
+        MOV     ?V0 + 4,A
+        MOV     A,R1
+        ADDC    A,#0x0
+        MOV     ?V0 + 5,A
+        MOV     R0,#?V0 + 4
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 143)
+        MOV     ?V0 + 4,#0x1
+        MOV     ?V0 + 5,#0x0
+        MOV     R0,#?V0 + 4
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 145)
+        MOV     R1,#0x20
+        MOV     R4,#DNUI_SampleApp_epDesc & 0xff
+        MOV     R5,#(DNUI_SampleApp_epDesc >> 8) & 0xff
+        MOV     R2,#Coor_Addr & 0xff
+        MOV     R3,#(Coor_Addr >> 8) & 0xff
+        LCALL   ??AF_DataRequest?relay
+        MOV     A,#0x9
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 136)
+        MOV     A,R1
+//  221     
+//  222     osal_start_timerEx(task_id,DNUI_SAMPLEAPP_ENDDEVICE_PERIODIC_MSG_EVT,5000);
+        ; Setup parameters for call to function osal_start_timerEx
+        MOV     R4,#-0x78
+        MOV     R5,#0x13
+        MOV     R2,#0x1
+        MOV     R3,#0x0
+        MOV     R1,?V0 + 6
+        LCALL   ??osal_start_timerEx?relay
+        MOV     A,R1
+//  223     return (events ^ DNUI_SAMPLEAPP_ENDDEVICE_PERIODIC_MSG_EVT);
+        MOV     A,?V0 + 0
+        XRL     A,#0x1
+        MOV     R2,A
+        MOV     A,?V0 + 1
+        XRL     A,#0x0
+        MOV     R3,A
+        SJMP    ??DNUI_SampleApp_ProcessEvent_13
+//  224   }
+//  225   return 0;
+??DNUI_SampleApp_ProcessEvent_14:
+        MOV     R2,#0x0
+        MOV     R3,#0x0
+??DNUI_SampleApp_ProcessEvent_13:
+        MOV     A,#0x76
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 18)
+        MOV     R7,#0xa
+        LJMP    ?BANKED_LEAVE_XDATA
+        CFI EndBlock cfiBlock1
+//  226 }
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//  227 void UARTRx(uint8 port,uint8 event)
+UARTRx:
+        CFI Block cfiBlock2 Using cfiCommon0
+        CFI Function UARTRx
+        CODE
+//  228 {
+        FUNCALL UARTRx, osal_memset
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 32, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 32, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL UARTRx, HalUARTRead
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 32, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 32, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL UARTRx, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 32, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 32, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL UARTRx, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 32, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 32, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL UARTRx, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 32, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 32, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL UARTRx, AF_DataRequest
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 41, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 41, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL UARTRx, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 32, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 32, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL UARTRx, HalUARTWrite
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 32, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 32, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        MOV     A,#-0xc
+        LCALL   ?BANKED_ENTER_XDATA
+        CFI DPH0 load(1, XDATA, add(CFA_XSP16, literal(-1)))
+        CFI DPL0 load(1, XDATA, add(CFA_XSP16, literal(-2)))
+        CFI ?BRET_EXT load(1, XDATA, add(CFA_XSP16, literal(-3)))
+        CFI ?RET_HIGH load(1, XDATA, add(CFA_XSP16, literal(-4)))
+        CFI ?RET_LOW load(1, XDATA, add(CFA_XSP16, literal(-5)))
+        CFI R7 load(1, XDATA, add(CFA_XSP16, literal(-6)))
+        CFI V3 load(1, XDATA, add(CFA_XSP16, literal(-7)))
+        CFI V2 load(1, XDATA, add(CFA_XSP16, literal(-8)))
+        CFI V1 load(1, XDATA, add(CFA_XSP16, literal(-9)))
+        CFI V0 load(1, XDATA, add(CFA_XSP16, literal(-10)))
+        CFI VB load(1, XDATA, add(CFA_XSP16, literal(-11)))
+        CFI R6 load(1, XDATA, add(CFA_XSP16, literal(-12)))
+        CFI CFA_SP SP+0
+        CFI CFA_XSP16 add(XSP16, 12)
+        ; Saved register size: 12
+        ; Auto size: 20
+        MOV     A,#-0x14
+        LCALL   ?ALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 32)
+        MOV     ?V0 + 1,R1
+        MOV     ?V0 + 0,R2
+//  229   uint8 msg[20], len = 0, finish = 0;
+        MOV     R6,#0x0
+        MOV     R7,#0x0
+//  230   osal_memset(msg, 0, 20);
+        ; Setup parameters for call to function osal_memset
+        MOV     R4,#0x14
+        MOV     R5,#0x0
+        MOV     R1,#0x0
+        MOV     DPL,?XSP + 0
+        MOV     DPH,?XSP + 1
+        MOV     R2,DPL
+        MOV     R3,DPH
+        LCALL   ??osal_memset?relay
+//  231   for(len=0; len<20; ++len)
+        MOV     R6,#0x0
+??UARTRx_0:
+        MOV     A,R6
+        CLR     C
+        SUBB    A,#0x14
+        JNC     ??UARTRx_1
+//  232   {
+//  233     if (HalUARTRead(0, &msg[len], 1) > 0)
+        ; Setup parameters for call to function HalUARTRead
+        MOV     R4,#0x1
+        MOV     R5,#0x0
+        MOV     ?V0 + 2,R6
+        MOV     ?V0 + 3,#0x0
+        MOV     DPL,?XSP + 0
+        MOV     DPH,?XSP + 1
+        MOV     A,DPL
+        ADD     A,?V0 + 2
+        MOV     R2,A
+        MOV     A,DPH
+        ADDC    A,?V0 + 3
+        MOV     R3,A
+        MOV     R1,#0x0
+        LCALL   ??HalUARTRead?relay
+        MOV     ?V0 + 2,R2
+        MOV     ?V0 + 3,R3
+        MOV     A,?V0 + 2
+        ORL     A,?V0 + 3
+        JZ      ??UARTRx_1
+//  234     {
+//  235       if (msg[len] == '\r' || msg[len] == '\n')
+        MOV     ?V0 + 2,R6
+        MOV     ?V0 + 3,#0x0
+        MOV     DPL,?XSP + 0
+        MOV     DPH,?XSP + 1
+        MOV     A,DPL
+        ADD     A,?V0 + 2
+        MOV     DPL,A
+        MOV     A,DPH
+        ADDC    A,?V0 + 3
+        MOV     DPH,A
+        MOVX    A,@DPTR
+        XRL     A,#0xd
+        JZ      ??UARTRx_2
+        MOV     ?V0 + 2,R6
+        MOV     ?V0 + 3,#0x0
+        MOV     DPL,?XSP + 0
+        MOV     DPH,?XSP + 1
+        MOV     A,DPL
+        ADD     A,?V0 + 2
+        MOV     DPL,A
+        MOV     A,DPH
+        ADDC    A,?V0 + 3
+        MOV     DPH,A
+        MOVX    A,@DPTR
+        XRL     A,#0xa
+        JNZ     ??UARTRx_3
+//  236       {
+//  237         finish = 1;
+??UARTRx_2:
+        MOV     R7,#0x1
+//  238         break;
+        SJMP    ??UARTRx_1
+//  239       }
+//  240     }
+??UARTRx_3:
+        INC     R6
+        SJMP    ??UARTRx_0
+//  241     else
+//  242     {
+//  243       break; // 没有数据可读，退出
+//  244     }
+//  245   }
+//  246 
+//  247   if (len > 0)
+??UARTRx_1:
+        MOV     A,R6
+        CLR     C
+        SUBB    A,#0x1
+        JNC     $+5
+        LJMP    ??UARTRx_4 & 0xFFFF
+//  248   {
+//  249     HalUARTWrite(HAL_UART_PORT_0, "Sending Data: ", 14);
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0xe
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "Sending Data: ">` & 0xff
+        MOV     R3,#(`?<Constant "Sending Data: ">` >> 8) & 0xff
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+//  250     HalUARTWrite(HAL_UART_PORT_0, msg, len);
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     ?V0 + 2,R6
+        MOV     ?V0 + 3,#0x0
+        MOV     R4,?V0 + 2
+        MOV     R5,?V0 + 3
+        MOV     DPL,?XSP + 0
+        MOV     DPH,?XSP + 1
+        MOV     R2,DPL
+        MOV     R3,DPH
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+//  251     HalUARTWrite(HAL_UART_PORT_0, "\r\n", 2);
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0x2
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "\\r\\n">` & 0xff
+        MOV     R3,#(`?<Constant "\\r\\n">` >> 8) & 0xff
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+//  252     uint8 sendStatus = AF_DataRequest(&Broadcast_Addr,
+//  253                                       &DNUI_SampleApp_epDesc,
+//  254                                       DNUI_SAMPLEAPP_DATATEST_CLUSTER_ID,
+//  255                                       len,
+//  256                                       msg,
+//  257                                       &DNUI_SampleApp_TransID,
+//  258                                       AF_DISCV_ROUTE,
+//  259                                       AF_DEFAULT_RADIUS); 
+        ; Setup parameters for call to function AF_DataRequest
+        MOV     ?V0 + 2,#0x1e
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_ONE
+        CFI CFA_XSP16 add(XSP16, 33)
+        MOV     ?V0 + 2,#DNUI_SampleApp_TransID & 0xff
+        MOV     ?V0 + 3,#(DNUI_SampleApp_TransID >> 8) & 0xff
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 35)
+        MOV     A,#0x3
+        LCALL   ?XSTACK_DISP0_8
+        MOV     ?V0 + 2,DPL
+        MOV     ?V0 + 3,DPH
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 37)
+        MOV     ?V0 + 2,R6
+        MOV     ?V0 + 3,#0x0
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 39)
+        MOV     ?V0 + 2,#0x1
+        MOV     ?V0 + 3,#0x0
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 41)
+        MOV     R1,#0x20
+        MOV     R4,#DNUI_SampleApp_epDesc & 0xff
+        MOV     R5,#(DNUI_SampleApp_epDesc >> 8) & 0xff
+        MOV     R2,#Broadcast_Addr & 0xff
+        MOV     R3,#(Broadcast_Addr >> 8) & 0xff
+        LCALL   ??AF_DataRequest?relay
+        MOV     A,#0x9
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 32)
+        MOV     A,R1
+        MOV     ?V0 + 2,A
+//  260     if (sendStatus == ZSuccess)
+        MOV     A,?V0 + 2
+        JNZ     ??UARTRx_5
+//  261     {
+//  262       HalUARTWrite(HAL_UART_PORT_0, "Send Success\r\n", 13);
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0xd
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "Send Success\\r\\n">` & 0xff
+        MOV     R3,#(`?<Constant "Send Success\\r\\n">` >> 8) & 0xff
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+        SJMP    ??UARTRx_4
+//  263     }
+//  264     else
+//  265     {
+//  266       HalUARTWrite(HAL_UART_PORT_0, "Send Fail\r\n", 11);
+??UARTRx_5:
+        ; Setup parameters for call to function HalUARTWrite
+        MOV     R4,#0xb
+        MOV     R5,#0x0
+        MOV     R2,#`?<Constant "Send Fail\\r\\n">` & 0xff
+        MOV     R3,#(`?<Constant "Send Fail\\r\\n">` >> 8) & 0xff
+        MOV     R1,#0x0
+        LCALL   ??HalUARTWrite?relay
+//  267     }
+//  268    }
+//  269 }
+??UARTRx_4:
+        MOV     A,#0x14
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 12)
+        MOV     R7,#0x4
+        LJMP    ?BANKED_LEAVE_XDATA
+        CFI EndBlock cfiBlock2
+
+        RSEG XDATA_ID:CODE:NOROOT(0)
+`?<Initializer for DNUI_SampleApp_ClusterIDS>`:
+        DATA16
+        DW 1
+
+        RSEG XDATA_ID:CODE:NOROOT(0)
+`?<Initializer for DNUI_Sample_SimpleDesc>`:
+        DATA8
+        DB 30
+        DATA16
+        DW 3849
+        DW 0
+        DATA8
+        DB 0
+        DB 1
+        DATA16
+        DW DNUI_SampleApp_ClusterIDS
+        DATA8
+        DB 1
+        DATA16
+        DW DNUI_SampleApp_ClusterIDS
+
+        RSEG XDATA_ID:CODE:NOROOT(0)
+`?<Initializer for cmd>`:
+        DATA8
+        DB 138
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??DNUI_SampleApp_Init?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    DNUI_SampleApp_Init
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??DNUI_SampleApp_ProcessEvent?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    DNUI_SampleApp_ProcessEvent
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??UARTRx?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    UARTRx
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA16
+`?<Constant ",">`:
+        DB ","
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "\\r\\n">`:
+        DB "\015\012"
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "Updated Network State: ">`:
+        DB "Updated Network State: "
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "%d">`:
+        DB "%d"
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "hr=%d,spo2=%d">`:
+        DB "hr=%d,spo2=%d"
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "%ctem:%d, hum:%d">`:
+        DB "%ctem:%d, hum:%d"
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "DHT11\\266\\301\\310\\241\\312\\247\\260\\`:
+        DB "DHT11\266\301\310\241\312\247\260\334\015\012"
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "Sending Data: ">`:
+        DB "Sending Data: "
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "Send Success\\r\\n">`:
+        DB "Send Success\015\012"
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "Send Fail\\r\\n">`:
+        DB "Send Fail\015\012"
+
+        END
+//  270 
+//  271 /*
+//  272 void UARTRx_Health(uint8 port, uint8 event)
+//  273 {
+//  274   static uint8 recvBuf[88];  // 接收缓冲区
+//  275   static uint8 len = 0;      // 当前接收字节数
+//  276   static uint8 startFlag = 0;  // 起始字节标志
+//  277 
+//  278   uint8 byte;
+//  279   if (HalUARTRead(port, &byte, 1) > 0)
+//  280   {
+//  281     if (startFlag == 0)
+//  282     {
+//  283       if (byte == 0xFF)
+//  284       {
+//  285         startFlag = 1;
+//  286         recvBuf[0] = byte;
+//  287         len = 1;
+//  288       }
+//  289     }
+//  290     else
+//  291     {
+//  292       recvBuf[len++] = byte;
+//  293 
+//  294       if (len >= 88)
+//  295       {
+//  296         // 数据接收完成，开始处理
+//  297         hr = recvBuf[65];
+//  298         spo2 = recvBuf[66];
+//  299         dataReceivedFlag = 1;
+//  300         // 复位接收状态
+//  301         len = 0;
+//  302         startFlag = 0;
+//  303       }
+//  304     }
+//  305   }
+//  306 }*/
+// 
+// 1 541 bytes in segment BANKED_CODE
+//    18 bytes in segment BANK_RELAYS
+//    15 bytes in segment XDATA_I
+//    15 bytes in segment XDATA_ID
+//   121 bytes in segment XDATA_ROM_C
+//   131 bytes in segment XDATA_Z
+// 
+// 1 574 bytes of CODE  memory
+//   121 bytes of CONST memory
+//   146 bytes of XDATA memory
+//
+//Errors: none
+//Warnings: 2

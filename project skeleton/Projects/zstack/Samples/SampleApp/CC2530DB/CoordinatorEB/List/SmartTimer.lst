@@ -1,0 +1,507 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.1.10194/W32 for 8051         18/Mar/2025  16:02:10 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\Source\SmartTimer.c                #
+#    Command line       =  -f "G:\¶¤¶¤\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wCoord.cfg"            #
+#                          (-DCPU32MHZ -DROOT=__near_func                     #
+#                          -DMAC_CFG_APP_PENDING_QUEUE=TRUE                   #
+#                          -DMAC_CFG_TX_DATA_MAX=5 -DMAC_CFG_TX_MAX=8         #
+#                          -DMAC_CFG_RX_MAX=5 -DZDO_COORDINATOR -DRTR_NWK)    #
+#                          -f "G:\¶¤¶¤\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wConfig.cfg"           #
+#                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0      #
+#                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00008000          #
+#                          -DZDAPP_CONFIG_PAN_ID=0x6531                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DLINK_STATUS_JITTER_MASK=0x007F                   #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116                           #
+#                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const     #
+#                          __code" -DGENERIC=__generic                        #
+#                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000        #
+#                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)   #
+#                          -DREJOIN_POLL_RATE=440 "G:\¶¤¶¤\zigbee\project     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\Source\ #
+#                          SmartTimer.c" -D ZTOOL_P1 -D xMT_TASK -D           #
+#                          xMT_SYS_FUNC -D xMT_ZDO_FUNC -lC                   #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\CoordinatorEB\List\"     #
+#                          -lA "G:\¶¤¶¤\zigbee\project                        #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\CoordinatorEB\List\" --diag_suppress             #
+#                          Pe001,Pa010 -o "G:\¶¤¶¤\zigbee\project             #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\CoordinatorEB\Obj\" -e --no_cse --no_unroll      #
+#                          --no_inline --no_code_motion --no_tbaa --debug     #
+#                          --core=plain --dptr=16,1 --data_model=large        #
+#                          --code_model=banked --calling_convention=xdata_ree #
+#                          ntrant --place_constants=data_rom                  #
+#                          --nr_virtual_regs 16 -I "G:\¶¤¶¤\zigbee\project    #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\" -I "G:\¶¤¶¤\zigbee\project                     #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\Source\" -I "G:\¶¤¶¤\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\ZMain\TI2530DB\" -I                     #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\hal\include\" -I "G:\¶¤¶¤\zigbee\project         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\hal\target\CC2530EB\"  #
+#                          -I "G:\¶¤¶¤\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\include\" -I       #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\mac\high_level\" -I "G:\¶¤¶¤\zigbee\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\"  #
+#                          -I "G:\¶¤¶¤\zigbee\project                         #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\si #
+#                          ngle_chip\" -I "G:\¶¤¶¤\zigbee\project             #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mt\" -I                #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\osal\include\" -I "G:\¶¤¶¤\zigbee\project        #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\services\saddr\" -I    #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\services\sdata\" -I "G:\¶¤¶¤\zigbee\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\af\" -I          #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\nwk\" -I "G:\¶¤¶¤\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sapi\" -I        #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\sec\" -I "G:\¶¤¶¤\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sys\" -I         #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\stack\zdo\" -I "G:\¶¤¶¤\zigbee\project           #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\zmac\" -I              #
+#                          "G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\S #
+#                          amples\SampleApp\CC2530DB\..\..\..\..\..\Component #
+#                          s\zmac\f8w\" -On --require_prototypes              #
+#    List file          =  G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\CC2530DB\CoordinatorEB\List\SmartT #
+#                          imer.lst                                           #
+#    Object file        =  G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\Sa #
+#                          mples\SampleApp\CC2530DB\CoordinatorEB\Obj\SmartTi #
+#                          mer.r51                                            #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+G:\¶¤¶¤\zigbee\project skeleton\Projects\zstack\Samples\SampleApp\Source\SmartTimer.c
+      1          #include "osal.h"
+      2          #include "SmartTimer.h"
+      3          #include "OnBoard.h"
+
+   \                                 In  segment SFR_AN, at 0xb8
+   \   union <unnamed> volatile __sfr _A_IEN1
+   \                     _A_IEN1:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xcb
+   \   unsigned char volatile __sfr T3CTL
+   \                     T3CTL:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xcc
+   \   unsigned char volatile __sfr T3CCTL0
+   \                     T3CCTL0:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xcd
+   \   unsigned char volatile __sfr T3CC0
+   \                     T3CC0:
+   \   000000                DS 1
+      4          
+      5          #define TIMER_INIT_NO       0x0
+      6          #define TIMER_INIT_OK       0x1
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+      7          uint16   TimerCount  ;       //Î¢Ãë¼ÆÊýÖµ
+   \                     TimerCount:
+   \   000000                DS 2
+   \   000002                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_I, align 1, keep-with-next
+      8          uint16   SensorCount = 1 ;          //¼ÆÊýãÐÖµ
+   \                     SensorCount:
+   \   000000                DS 2
+   \   000002                REQUIRE `?<Initializer for SensorCount>`
+   \   000002                REQUIRE __INIT_XDATA_I
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+      9          uint8    TimerInitFlag = TIMER_INIT_NO ;  //timer³õÊ¼»¯±êÖ¾
+   \                     TimerInitFlag:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     10          SmartTimerCB_t  SmartTimerCB = NULL;           //timer»Øµ÷º¯Êý
+   \                     SmartTimerCB:
+   \   000000                DS 2
+   \   000002                REQUIRE __INIT_XDATA_Z
+     11          
+     12          
+     13          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     14          static void SmartTimer_Init(void)
+   \                     SmartTimer_Init:
+     15          {
+   \   000000                ; Saved register size: 0
+   \   000000                ; Auto size: 0
+     16            T3CTL = 0xEA;
+   \   000000   75CBEA       MOV     0xcb,#-0x16
+     17            T3CCTL0 |= 0x1<<2;
+   \   000003   43CC04       ORL     0xcc,#0x4
+     18            T3CC0 = 249;   //Ã¿ºÁÃëÖÐ¶ÏÒ»´Î
+   \   000006   75CDF9       MOV     0xcd,#-0x7
+     19            T3IE = 1;
+   \   000009   D2BB         SETB    0xb8.3
+     20            T3CTL |= 0x1<<4;
+   \   00000B   43CB10       ORL     0xcb,#0x10
+     21          }
+   \   00000E   02....       LJMP    ?BRET
+   \   000011                REQUIRE T3CTL
+   \   000011                REQUIRE T3CCTL0
+   \   000011                REQUIRE T3CC0
+   \   000011                REQUIRE _A_IEN1
+     22          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     23          void SmartTimer_Start(uint16 TimerPeriosMs,SmartTimerCB_t TimerCB)
+   \                     SmartTimer_Start:
+     24          {
+   \   000000   74F6         MOV     A,#-0xa
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 10
+   \   000005                ; Auto size: 0
+   \   000005   8A..         MOV     ?V0 + 0,R2
+   \   000007   8B..         MOV     ?V0 + 1,R3
+   \   000009   EC           MOV     A,R4
+   \   00000A   FE           MOV     R6,A
+   \   00000B   ED           MOV     A,R5
+   \   00000C   FF           MOV     R7,A
+     25            SmartTimerCB = TimerCB;
+   \   00000D   90....       MOV     DPTR,#SmartTimerCB
+   \   000010   EE           MOV     A,R6
+   \   000011   F0           MOVX    @DPTR,A
+   \   000012   A3           INC     DPTR
+   \   000013   EF           MOV     A,R7
+   \   000014   F0           MOVX    @DPTR,A
+     26            SensorCount = TimerPeriosMs;
+   \   000015   90....       MOV     DPTR,#SensorCount
+   \   000018   E5..         MOV     A,?V0 + 0
+   \   00001A   F0           MOVX    @DPTR,A
+   \   00001B   A3           INC     DPTR
+   \   00001C   E5..         MOV     A,?V0 + 1
+   \   00001E   F0           MOVX    @DPTR,A
+     27            if(TimerInitFlag == TIMER_INIT_NO)
+   \   00001F   90....       MOV     DPTR,#TimerInitFlag
+   \   000022   E0           MOVX    A,@DPTR
+   \   000023   7009         JNZ     ??SmartTimer_Start_0
+     28            {
+     29              SmartTimer_Init();
+   \   000025                ; Setup parameters for call to function SmartTimer_Init
+   \   000025   12....       LCALL   ??SmartTimer_Init?relay
+     30              TimerInitFlag = TIMER_INIT_OK;
+   \   000028   90....       MOV     DPTR,#TimerInitFlag
+   \   00002B   7401         MOV     A,#0x1
+   \   00002D   F0           MOVX    @DPTR,A
+     31            }
+     32          }
+   \                     ??SmartTimer_Start_0:
+   \   00002E   7F02         MOV     R7,#0x2
+   \   000030   02....       LJMP    ?BANKED_LEAVE_XDATA
+     33          
+     34          
+
+   \                                 In  segment NEAR_CODE, align 1, keep-with-next
+     35          HAL_ISR_FUNCTION( SetTimerIsr, T3_VECTOR )
+   \                     SetTimerIsr:
+     36          {
+   \   000000   C0E0         PUSH    A
+   \   000002   74F2         MOV     A,#-0xe
+   \   000004   12....       LCALL   ?INTERRUPT_ENTER_XSP
+   \   000007                ; Saved register size: 15
+   \   000007                ; Auto size: 0
+     37            if(TimerCount == SensorCount)
+   \   000007   90....       MOV     DPTR,#TimerCount
+   \   00000A   E0           MOVX    A,@DPTR
+   \   00000B   F8           MOV     R0,A
+   \   00000C   A3           INC     DPTR
+   \   00000D   E0           MOVX    A,@DPTR
+   \   00000E   F9           MOV     R1,A
+   \   00000F   90....       MOV     DPTR,#SensorCount
+   \   000012   E0           MOVX    A,@DPTR
+   \   000013   68           XRL     A,R0
+   \   000014   7003         JNZ     ??SetTimerIsr_0
+   \   000016   A3           INC     DPTR
+   \   000017   E0           MOVX    A,@DPTR
+   \   000018   69           XRL     A,R1
+   \                     ??SetTimerIsr_0:
+   \   000019   7024         JNZ     ??SetTimerIsr_1
+     38            {
+     39              if(SmartTimerCB)
+   \   00001B   90....       MOV     DPTR,#SmartTimerCB
+   \   00001E   E0           MOVX    A,@DPTR
+   \   00001F   F8           MOV     R0,A
+   \   000020   A3           INC     DPTR
+   \   000021   E0           MOVX    A,@DPTR
+   \   000022   F9           MOV     R1,A
+   \   000023   E8           MOV     A,R0
+   \   000024   49           ORL     A,R1
+   \   000025   600E         JZ      ??SetTimerIsr_2
+     40              {
+     41                SmartTimerCB();
+   \   000027                ; Setup parameters for indirect call
+   \   000027   90....       MOV     DPTR,#SmartTimerCB
+   \   00002A   E0           MOVX    A,@DPTR
+   \   00002B   F8           MOV     R0,A
+   \   00002C   A3           INC     DPTR
+   \   00002D   E0           MOVX    A,@DPTR
+   \   00002E   F583         MOV     DPH,A
+   \   000030   8882         MOV     DPL,R0
+   \   000032   12....       LCALL   ?CALL_IND
+     42              }
+     43              TimerCount = 0;
+   \                     ??SetTimerIsr_2:
+   \   000035   90....       MOV     DPTR,#TimerCount
+   \   000038   7400         MOV     A,#0x0
+   \   00003A   F0           MOVX    @DPTR,A
+   \   00003B   A3           INC     DPTR
+   \   00003C   7400         MOV     A,#0x0
+   \   00003E   F0           MOVX    @DPTR,A
+     44            }
+     45            TimerCount++;
+   \                     ??SetTimerIsr_1:
+   \   00003F   90....       MOV     DPTR,#TimerCount
+   \   000042   E0           MOVX    A,@DPTR
+   \   000043   2401         ADD     A,#0x1
+   \   000045   F0           MOVX    @DPTR,A
+   \   000046   A3           INC     DPTR
+   \   000047   E0           MOVX    A,@DPTR
+   \   000048   3400         ADDC    A,#0x0
+   \   00004A   F0           MOVX    @DPTR,A
+     46          }
+   \   00004B   7F01         MOV     R7,#0x1
+   \   00004D   02....       LJMP    ?INTERRUPT_LEAVE_XSP
+     47          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     48          void Delay_us(uint16 us) //1 usÑÓÊ±
+   \                     Delay_us:
+     49          {
+   \   000000   74F7         MOV     A,#-0x9
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 9
+   \   000005                ; Auto size: 0
+   \   000005   EA           MOV     A,R2
+   \   000006   FE           MOV     R6,A
+   \   000007   EB           MOV     A,R3
+   \   000008   FF           MOV     R7,A
+     50              MicroWait(us);   
+   \   000009                ; Setup parameters for call to function Onboard_wait
+   \   000009   EE           MOV     A,R6
+   \   00000A   FA           MOV     R2,A
+   \   00000B   EF           MOV     A,R7
+   \   00000C   FB           MOV     R3,A
+   \   00000D   12....       LCALL   ??Onboard_wait?relay
+     51          }
+   \   000010   7F01         MOV     R7,#0x1
+   \   000012   02....       LJMP    ?BANKED_LEAVE_XDATA
+     52          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     53          void Delay_10us(void) //10 usÑÓÊ±
+   \                     Delay_10us:
+     54          {
+   \   000000   C082         PUSH    DPL
+   \   000002   C083         PUSH    DPH
+   \   000004                ; Saved register size: 2
+   \   000004                ; Auto size: 0
+     55            MicroWait(10);   
+   \   000004                ; Setup parameters for call to function Onboard_wait
+   \   000004   7A0A         MOV     R2,#0xa
+   \   000006   7B00         MOV     R3,#0x0
+   \   000008   12....       LCALL   ??Onboard_wait?relay
+     56          }
+   \   00000B   D083         POP     DPH
+   \   00000D   D082         POP     DPL
+   \   00000F   02....       LJMP    ?BRET
+     57          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     58          void Delay_ms(uint16 Time)//n msÑÓÊ±
+   \                     Delay_ms:
+     59          {
+   \   000000   74F7         MOV     A,#-0x9
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 9
+   \   000005                ; Auto size: 0
+   \   000005   EA           MOV     A,R2
+   \   000006   FE           MOV     R6,A
+   \   000007   EB           MOV     A,R3
+   \   000008   FF           MOV     R7,A
+     60            unsigned char i;
+     61            while(Time--)
+   \                     ??Delay_ms_0:
+   \   000009   EE           MOV     A,R6
+   \   00000A   F8           MOV     R0,A
+   \   00000B   EF           MOV     A,R7
+   \   00000C   F9           MOV     R1,A
+   \   00000D   E8           MOV     A,R0
+   \   00000E   24FF         ADD     A,#-0x1
+   \   000010   FE           MOV     R6,A
+   \   000011   E9           MOV     A,R1
+   \   000012   34FF         ADDC    A,#-0x1
+   \   000014   FF           MOV     R7,A
+   \   000015   E8           MOV     A,R0
+   \   000016   49           ORL     A,R1
+   \   000017   6011         JZ      ??Delay_ms_1
+     62            {
+     63              for(i=0;i<100;i++)
+   \   000019   75..00       MOV     ?V0 + 0,#0x0
+   \                     ??Delay_ms_2:
+   \   00001C   E5..         MOV     A,?V0 + 0
+   \   00001E   C3           CLR     C
+   \   00001F   9464         SUBB    A,#0x64
+   \   000021   50E6         JNC     ??Delay_ms_0
+     64               Delay_10us();
+   \   000023                ; Setup parameters for call to function Delay_10us
+   \   000023   12....       LCALL   ??Delay_10us?relay
+   \   000026   05..         INC     ?V0 + 0
+   \   000028   80F2         SJMP    ??Delay_ms_2
+     65            }
+     66          }
+   \                     ??Delay_ms_1:
+   \   00002A   7F01         MOV     R7,#0x1
+   \   00002C   02....       LJMP    ?BANKED_LEAVE_XDATA
+
+   \                                 In  segment INTVEC, offset 0x5b, root
+   \                     `??SetTimerIsr??INTVEC 91`:
+   \   00005B   02....       LJMP       (SetTimerIsr)
+
+   \                                 In  segment XDATA_ID, align 1, keep-with-next
+   \                     `?<Initializer for SensorCount>`:
+   \   000000   0100         DW 1
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??SmartTimer_Init?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    SmartTimer_Init
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??SmartTimer_Start?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    SmartTimer_Start
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??Delay_us?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    Delay_us
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??Delay_10us?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    Delay_10us
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??Delay_ms?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    Delay_ms
+     67          
+
+   Maximum stack usage in bytes:
+
+     Function             ISTACK PSTACK XSTACK
+     --------             ------ ------ ------
+     Delay_10us               2      0      9
+       -> Onboard_wait        4      0      0
+     Delay_ms                 0      0      9
+       -> Delay_10us          0      0     18
+     Delay_us                 0      0      9
+       -> Onboard_wait        0      0     18
+     SetTimerIsr             15      0      0
+     SmartTimer_Init          0      0     10
+     SmartTimer_Start         0      0     10
+       -> SmartTimer_Init     0      0     20
+
+
+   Segment part sizes:
+
+     Function/Label                 Bytes
+     --------------                 -----
+     _A_IEN1                           1
+     T3CTL                             1
+     T3CCTL0                           1
+     T3CC0                             1
+     TimerCount                        2
+     SensorCount                       2
+     TimerInitFlag                     1
+     SmartTimerCB                      2
+     SmartTimer_Init                  17
+     SmartTimer_Start                 51
+     SetTimerIsr                      80
+     Delay_us                         21
+     Delay_10us                       18
+     Delay_ms                         47
+     ??SetTimerIsr??INTVEC 91          3
+     ?<Initializer for SensorCount>    2
+     ??SmartTimer_Init?relay           6
+     ??SmartTimer_Start?relay          6
+     ??Delay_us?relay                  6
+     ??Delay_10us?relay                6
+     ??Delay_ms?relay                  6
+
+ 
+ 154 bytes in segment BANKED_CODE
+  30 bytes in segment BANK_RELAYS
+   3 bytes in segment INTVEC
+  80 bytes in segment NEAR_CODE
+   4 bytes in segment SFR_AN
+   2 bytes in segment XDATA_I
+   2 bytes in segment XDATA_ID
+   5 bytes in segment XDATA_Z
+ 
+ 266 bytes of CODE  memory (+ 3 bytes shared)
+   0 bytes of DATA  memory (+ 4 bytes shared)
+   7 bytes of XDATA memory
+
+Errors: none
+Warnings: none

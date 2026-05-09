@@ -1,0 +1,642 @@
+///////////////////////////////////////////////////////////////////////////////
+//                                                                            /
+// IAR C/C++ Compiler V8.10.1.10194/W32 for 8051        05/Mar/2025  18:25:46 /
+// Copyright 2004-2011 IAR Systems AB.                                        /
+//                                                                            /
+//    Core               =  plain                                             /
+//    Code model         =  banked                                            /
+//    Data model         =  large                                             /
+//    Calling convention =  xdata reentrant                                   /
+//    Constant location  =  data_rom                                          /
+//    Dptr setup         =  1,16                                              /
+//    Source file        =  G:\钉钉\zigbee\project skeleton\Projects\zstack\S /
+//                          amples\SampleApp\Source\SmartLightSensitivity.c   /
+//    Command line       =  -f "G:\钉钉\zigbee\project                        /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\Tools\CC2530DB\f8wCoord.cfg"          /
+//                          (-DCPU32MHZ -DROOT=__near_func                    /
+//                          -DMAC_CFG_APP_PENDING_QUEUE=TRUE                  /
+//                          -DMAC_CFG_TX_DATA_MAX=5 -DMAC_CFG_TX_MAX=8        /
+//                          -DMAC_CFG_RX_MAX=5 -DZDO_COORDINATOR -DRTR_NWK)   /
+//                          -f "G:\钉钉\zigbee\project                        /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\Tools\CC2530DB\f8wConfig.cfg"         /
+//                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0     /
+//                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00004000         /
+//                          -DZDAPP_CONFIG_PAN_ID=0x6543                      /
+//                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_M /
+//                          ASK=0x007F -DBEACON_REQUEST_DELAY=100             /
+//                          -DBEACON_REQ_DELAY_MASK=0x00FF                    /
+//                          -DLINK_STATUS_JITTER_MASK=0x007F                  /
+//                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_P /
+//                          OLLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7           /
+//                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3   /
+//                          -DNWK_MAX_DATA_RETRIES=2                          /
+//                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9        /
+//                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40          /
+//                          -DNWK_MAX_BINDING_ENTRIES=4                       /
+//                          -DMAX_BINDING_CLUSTER_IDS=4                       /
+//                          "-DDEFAULT_KEY={0x01, 0x03, 0x05, 0x07, 0x09,     /
+//                          0x0B, 0x0D, 0x0F, 0x00, 0x02, 0x04, 0x06, 0x08,   /
+//                          0x0A, 0x0C, 0x0D}" -DMAC_MAX_FRAME_SIZE=116       /
+//                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const    /
+//                          __code" -DGENERIC=__generic                       /
+//                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000       /
+//                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)  /
+//                          -DREJOIN_POLL_RATE=440 "G:\钉钉\zigbee\project    /
+//                          skeleton\Projects\zstack\Samples\SampleApp\Source /
+//                          \SmartLightSensitivity.c" -D ZTOOL_P1 -D          /
+//                          xMT_TASK -D xMT_SYS_FUNC -D xMT_ZDO_FUNC -lC      /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\CoordinatorEB\List\" -lA                       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\CoordinatorEB\List\" --diag_suppress           /
+//                          Pe001,Pa010 -o "G:\钉钉\zigbee\project            /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\CoordinatorEB\Obj\" -e --no_cse --no_unroll    /
+//                          --no_inline --no_code_motion --no_tbaa --debug    /
+//                          --core=plain --dptr=16,1 --data_model=large       /
+//                          --code_model=banked --calling_convention=xdata_re /
+//                          entrant --place_constants=data_rom                /
+//                          --nr_virtual_regs 16 -I "G:\钉钉\zigbee\project   /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\" -I "G:\钉钉\zigbee\project                   /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\Source\" -I "G:\钉钉\zigbee\project         /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\ZMain\TI2530DB\" -I                   /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\hal\include\" -I     /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\hal\target\CC2530EB\ /
+//                          " -I "G:\钉钉\zigbee\project                      /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\include\" -I     /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\high_level\" -I  /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\low_level\srf04\ /
+//                          " -I "G:\钉钉\zigbee\project                      /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\low_level\srf04\ /
+//                          single_chip\" -I "G:\钉钉\zigbee\project          /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mt\" -I              /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\osal\include\" -I    /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\services\saddr\" -I  /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\services\sdata\" -I  /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\af\" -I        /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\nwk\" -I       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\sapi\" -I      /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\sec\" -I       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\sys\" -I       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\zdo\" -I       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\zmac\" -I            /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\zmac\f8w\" -On       /
+//                          --require_prototypes                              /
+//    List file          =  G:\钉钉\zigbee\project skeleton\Projects\zstack\S /
+//                          amples\SampleApp\CC2530DB\CoordinatorEB\List\Smar /
+//                          tLightSensitivity.s51                             /
+//                                                                            /
+//                                                                            /
+///////////////////////////////////////////////////////////////////////////////
+
+        NAME SmartLightSensitivity
+
+        RTMODEL "__SystemLibrary", "CLib"
+        RTMODEL "__calling_convention", "xdata_reentrant"
+        RTMODEL "__code_model", "banked"
+        RTMODEL "__core", "plain"
+        RTMODEL "__data_model", "large"
+        RTMODEL "__dptr_size", "16"
+        RTMODEL "__extended_stack", "disabled"
+        RTMODEL "__location_for_constants", "data"
+        RTMODEL "__number_of_dptrs", "1"
+        RTMODEL "__rt_version", "1"
+
+        RSEG DOVERLAY:DATA:NOROOT(0)
+        RSEG IOVERLAY:IDATA:NOROOT(0)
+        RSEG ISTACK:IDATA:NOROOT(0)
+        RSEG PSTACK:XDATA:NOROOT(0)
+        RSEG XSTACK:XDATA:NOROOT(0)
+
+        EXTERN ?ALLOC_XSTACK8
+        EXTERN ?BANKED_ENTER_XDATA
+        EXTERN ?BANKED_LEAVE_XDATA
+        EXTERN ?BDISPATCH
+        EXTERN ?BRET
+        EXTERN ?DEALLOC_XSTACK8
+        EXTERN ?PUSH_XSTACK_I_TWO
+        EXTERN ?V0
+        EXTERN ?XSP
+        EXTERN ?XSTACK_DISP0_8
+
+        PUBLIC ??SmartLightSensitivity_GetAnalogVal?relay
+        FUNCTION ??SmartLightSensitivity_GetAnalogVal?relay,0203H
+        PUBLIC ??SmartLightSensitivity_GetVal?relay
+        FUNCTION ??SmartLightSensitivity_GetVal?relay,0203H
+        PUBLIC ??SmartLightSensitivity_Init?relay
+        FUNCTION ??SmartLightSensitivity_Init?relay,0203H
+        PUBWEAK P0DIR
+        PUBWEAK P0INP
+        PUBLIC SmartLightSensitivity_GetAnalogVal
+        FUNCTION SmartLightSensitivity_GetAnalogVal,021203H
+        ARGFRAME XSTACK, 24, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        LOCFRAME XSTACK, 10, STACK
+        PUBLIC SmartLightSensitivity_GetVal
+        FUNCTION SmartLightSensitivity_GetVal,021203H
+        ARGFRAME XSTACK, 0, STACK
+        LOCFRAME ISTACK, 1, STACK
+        LOCFRAME XSTACK, 26, STACK
+        PUBLIC SmartLightSensitivity_Init
+        FUNCTION SmartLightSensitivity_Init,021203H
+        ARGFRAME XSTACK, 0, STACK
+        LOCFRAME ISTACK, 2, STACK
+        
+        CFI Names cfiNames0
+        CFI StackFrame CFA_SP SP IDATA
+        CFI StackFrame CFA_PSP16 PSP16 XDATA
+        CFI StackFrame CFA_XSP16 XSP16 XDATA
+        CFI StaticOverlayFrame CFA_IOVERLAY IOVERLAY
+        CFI StaticOverlayFrame CFA_DOVERLAY DOVERLAY
+        CFI Resource `PSW.CY`:1, `B.BR0`:1, `B.BR1`:1, `B.BR2`:1, `B.BR3`:1
+        CFI Resource `B.BR4`:1, `B.BR5`:1, `B.BR6`:1, `B.BR7`:1, `VB.BR8`:1
+        CFI Resource `VB.BR9`:1, `VB.BR10`:1, `VB.BR11`:1, `VB.BR12`:1
+        CFI Resource `VB.BR13`:1, `VB.BR14`:1, `VB.BR15`:1, VB:8, B:8, A:8
+        CFI Resource PSW:8, DPL0:8, DPH0:8, R0:8, R1:8, R2:8, R3:8, R4:8, R5:8
+        CFI Resource R6:8, R7:8, V0:8, V1:8, V2:8, V3:8, V4:8, V5:8, V6:8, V7:8
+        CFI Resource V8:8, V9:8, V10:8, V11:8, V12:8, V13:8, V14:8, V15:8, SP:8
+        CFI Resource PSPH:8, PSPL:8, PSP16:16, XSPH:8, XSPL:8, XSP16:16
+        CFI VirtualResource ?RET:24
+        CFI Resource ?BRET_EXT:8
+        CFI VirtualResource ?RET_HIGH:8, ?RET_LOW:8
+        CFI ResourceParts PSP16 PSPH, PSPL
+        CFI ResourceParts XSP16 XSPH, XSPL
+        CFI ResourceParts ?RET ?BRET_EXT, ?RET_HIGH, ?RET_LOW
+        CFI EndNames cfiNames0
+        
+        CFI Common cfiCommon0 Using cfiNames0
+        CFI CodeAlign 1
+        CFI DataAlign -1
+        CFI ReturnAddress ?RET CODE
+        CFI CFA_DOVERLAY Used
+        CFI CFA_IOVERLAY Used
+        CFI CFA_SP SP+-3
+        CFI CFA_PSP16 PSP16+0
+        CFI CFA_XSP16 XSP16+0
+        CFI `PSW.CY` SameValue
+        CFI `B.BR0` SameValue
+        CFI `B.BR1` SameValue
+        CFI `B.BR2` SameValue
+        CFI `B.BR3` SameValue
+        CFI `B.BR4` SameValue
+        CFI `B.BR5` SameValue
+        CFI `B.BR6` SameValue
+        CFI `B.BR7` SameValue
+        CFI `VB.BR8` SameValue
+        CFI `VB.BR9` SameValue
+        CFI `VB.BR10` SameValue
+        CFI `VB.BR11` SameValue
+        CFI `VB.BR12` SameValue
+        CFI `VB.BR13` SameValue
+        CFI `VB.BR14` SameValue
+        CFI `VB.BR15` SameValue
+        CFI VB SameValue
+        CFI B Undefined
+        CFI A Undefined
+        CFI PSW SameValue
+        CFI DPL0 SameValue
+        CFI DPH0 SameValue
+        CFI R0 Undefined
+        CFI R1 Undefined
+        CFI R2 Undefined
+        CFI R3 Undefined
+        CFI R4 Undefined
+        CFI R5 Undefined
+        CFI R6 SameValue
+        CFI R7 SameValue
+        CFI V0 SameValue
+        CFI V1 SameValue
+        CFI V2 SameValue
+        CFI V3 SameValue
+        CFI V4 SameValue
+        CFI V5 SameValue
+        CFI V6 SameValue
+        CFI V7 SameValue
+        CFI V8 SameValue
+        CFI V9 SameValue
+        CFI V10 SameValue
+        CFI V11 SameValue
+        CFI V12 SameValue
+        CFI V13 SameValue
+        CFI V14 SameValue
+        CFI V15 SameValue
+        CFI PSPH Undefined
+        CFI PSPL Undefined
+        CFI XSPH Undefined
+        CFI XSPL Undefined
+        CFI ?RET Concat
+        CFI ?BRET_EXT Frame(CFA_SP, 3)
+        CFI ?RET_HIGH Frame(CFA_SP, 2)
+        CFI ?RET_LOW Frame(CFA_SP, 1)
+        CFI EndCommon cfiCommon0
+        
+HalAdcSetReference  SYMBOL "HalAdcSetReference"
+HalAdcInit          SYMBOL "HalAdcInit"
+HalAdcRead          SYMBOL "HalAdcRead"
+sprintf             SYMBOL "sprintf"
+??HalAdcInit?relay  SYMBOL "?relay", HalAdcInit
+??HalAdcRead?relay  SYMBOL "?relay", HalAdcRead
+??HalAdcSetReference?relay SYMBOL "?relay", HalAdcSetReference
+??sprintf?relay     SYMBOL "?relay", sprintf
+SmartLightSensitivity_GetAnalogVal SYMBOL "SmartLightSensitivity_GetAnalogVal"
+??SmartLightSensitivity_GetAnalogVal?relay SYMBOL "?relay", SmartLightSensitivity_GetAnalogVal
+SmartLightSensitivity_GetVal SYMBOL "SmartLightSensitivity_GetVal"
+??SmartLightSensitivity_GetVal?relay SYMBOL "?relay", SmartLightSensitivity_GetVal
+SmartLightSensitivity_Init SYMBOL "SmartLightSensitivity_Init"
+??SmartLightSensitivity_Init?relay SYMBOL "?relay", SmartLightSensitivity_Init
+
+        EXTERN HalAdcSetReference
+        FUNCTION HalAdcSetReference,0202H
+        ARGFRAME ISTACK, 2, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 0, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN HalAdcInit
+        FUNCTION HalAdcInit,0202H
+        ARGFRAME ISTACK, 2, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 0, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN HalAdcRead
+        FUNCTION HalAdcRead,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 10, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN sprintf
+        FUNCTION sprintf,0202H
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 26, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        EXTERN ??HalAdcInit?relay
+        FUNCTION ??HalAdcInit?relay,00H
+        EXTERN ??HalAdcRead?relay
+        FUNCTION ??HalAdcRead?relay,00H
+        EXTERN ??HalAdcSetReference?relay
+        FUNCTION ??HalAdcSetReference?relay,00H
+        EXTERN ??sprintf?relay
+        FUNCTION ??sprintf?relay,00H
+
+// G:\钉钉\zigbee\project skeleton\Projects\zstack\Samples\SampleApp\Source\SmartLightSensitivity.c
+//    1 #include "OnBoard.h"
+
+        ASEGN SFR_AN:DATA:NOROOT,08fH
+// unsigned char volatile __sfr P0INP
+P0INP:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0fdH
+// unsigned char volatile __sfr P0DIR
+P0DIR:
+        DATA8
+        DS 1
+//    2 #include "osal.h"
+//    3 #include "SmartLightSensitivity.h"
+//    4 #include "SmartTimer.h"
+//    5 #include "stdio.h"
+//    6 #include "hal_adc.h" // 包含ADC头文件
+//    7 
+//    8 typedef unsigned int uint;
+//    9 typedef unsigned char uchar;
+//   10 
+//   11 #define LIGHT P0_0 // 光敏引脚
+//   12 
+//   13 void LightInit();
+//   14 uchar LightScan();
+//   15 
+//   16 // 初始化光敏传感器
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//   17 void SmartLightSensitivity_Init() {
+SmartLightSensitivity_Init:
+        CFI Block cfiBlock0 Using cfiCommon0
+        CFI Function SmartLightSensitivity_Init
+        CODE
+        FUNCALL SmartLightSensitivity_Init, HalAdcSetReference
+        LOCFRAME ISTACK, 2, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 0, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 2, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 0, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL SmartLightSensitivity_Init, HalAdcInit
+        LOCFRAME ISTACK, 2, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 0, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 2, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 0, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        PUSH    DPL
+        CFI DPL0 Frame(CFA_SP, 4)
+        CFI CFA_SP SP+-4
+        PUSH    DPH
+        CFI DPH0 Frame(CFA_SP, 5)
+        CFI CFA_SP SP+-5
+        ; Saved register size: 2
+        ; Auto size: 0
+//   18     P0DIR &= ~(1 << 0); // 设置 P0_0 为输入
+        ANL     0xfd,#0xfe
+//   19     P0INP &= ~(1 << 0); // 打开 P0_0 的上拉电阻
+        ANL     0x8f,#0xfe
+//   20     HalAdcSetReference(HAL_ADC_REF_AVDD); // 设置ADC参考电压
+        ; Setup parameters for call to function HalAdcSetReference
+        MOV     R1,#-0x80
+        LCALL   ??HalAdcSetReference?relay
+//   21     HalAdcInit(); // 初始化ADC
+        ; Setup parameters for call to function HalAdcInit
+        LCALL   ??HalAdcInit?relay
+//   22 }
+        POP     DPH
+        CFI DPH0 SameValue
+        CFI CFA_SP SP+-4
+        POP     DPL
+        CFI DPL0 SameValue
+        CFI CFA_SP SP+-3
+        LJMP    ?BRET
+        CFI EndBlock cfiBlock0
+        REQUIRE P0DIR
+        REQUIRE P0INP
+//   23 
+//   24 // 获取光敏传感器的ADC值
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//   25 uint16 SmartLightSensitivity_GetAnalogVal() {
+SmartLightSensitivity_GetAnalogVal:
+        CFI Block cfiBlock1 Using cfiCommon0
+        CFI Function SmartLightSensitivity_GetAnalogVal
+        CODE
+        FUNCALL SmartLightSensitivity_GetAnalogVal, HalAdcRead
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 10, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 10, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        MOV     A,#-0xa
+        LCALL   ?BANKED_ENTER_XDATA
+        CFI DPH0 load(1, XDATA, add(CFA_XSP16, literal(-1)))
+        CFI DPL0 load(1, XDATA, add(CFA_XSP16, literal(-2)))
+        CFI ?BRET_EXT load(1, XDATA, add(CFA_XSP16, literal(-3)))
+        CFI ?RET_HIGH load(1, XDATA, add(CFA_XSP16, literal(-4)))
+        CFI ?RET_LOW load(1, XDATA, add(CFA_XSP16, literal(-5)))
+        CFI R7 load(1, XDATA, add(CFA_XSP16, literal(-6)))
+        CFI V1 load(1, XDATA, add(CFA_XSP16, literal(-7)))
+        CFI V0 load(1, XDATA, add(CFA_XSP16, literal(-8)))
+        CFI VB load(1, XDATA, add(CFA_XSP16, literal(-9)))
+        CFI R6 load(1, XDATA, add(CFA_XSP16, literal(-10)))
+        CFI CFA_SP SP+0
+        CFI CFA_XSP16 add(XSP16, 10)
+        ; Saved register size: 10
+        ; Auto size: 0
+//   26     uint16 adcValue;
+//   27     adcValue = HalAdcRead(HAL_ADC_CHANNEL_0, HAL_ADC_RESOLUTION_10); // 读取ADC值
+        ; Setup parameters for call to function HalAdcRead
+        MOV     R2,#0x2
+        MOV     R1,#0x0
+        LCALL   ??HalAdcRead?relay
+        MOV     ?V0 + 0,R2
+        MOV     ?V0 + 1,R3
+        MOV     R6,?V0 + 0
+        MOV     R7,?V0 + 1
+//   28     return adcValue;
+        MOV     A,?V0 + 0
+        MOV     R2,?V0 + 0
+        MOV     A,?V0 + 1
+        MOV     R3,?V0 + 1
+        MOV     R7,#0x2
+        LJMP    ?BANKED_LEAVE_XDATA
+        CFI EndBlock cfiBlock1
+//   29 }
+//   30 
+//   31 // 数据采集函数
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//   32 uint8 SmartLightSensitivity_GetVal(uint8 *buf, uint8 *buflen) {
+SmartLightSensitivity_GetVal:
+        CFI Block cfiBlock2 Using cfiCommon0
+        CFI Function SmartLightSensitivity_GetVal
+        CODE
+        FUNCALL SmartLightSensitivity_GetVal, SmartLightSensitivity_GetAnalogVal
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 24, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 24, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL SmartLightSensitivity_GetVal, sprintf
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 26, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 26, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        FUNCALL SmartLightSensitivity_GetVal, sprintf
+        LOCFRAME ISTACK, 0, STACK
+        LOCFRAME PSTACK, 0, STACK
+        LOCFRAME XSTACK, 26, STACK
+        LOCFRAME IOVERLAY, 0, STATIC
+        LOCFRAME DOVERLAY, 0, STATIC
+        ARGFRAME ISTACK, 0, STACK
+        ARGFRAME PSTACK, 0, STACK
+        ARGFRAME XSTACK, 26, STACK
+        ARGFRAME IOVERLAY, 0, STATIC
+        ARGFRAME DOVERLAY, 0, STATIC
+        MOV     A,#-0xe
+        LCALL   ?BANKED_ENTER_XDATA
+        CFI DPH0 load(1, XDATA, add(CFA_XSP16, literal(-1)))
+        CFI DPL0 load(1, XDATA, add(CFA_XSP16, literal(-2)))
+        CFI ?BRET_EXT load(1, XDATA, add(CFA_XSP16, literal(-3)))
+        CFI ?RET_HIGH load(1, XDATA, add(CFA_XSP16, literal(-4)))
+        CFI ?RET_LOW load(1, XDATA, add(CFA_XSP16, literal(-5)))
+        CFI R7 load(1, XDATA, add(CFA_XSP16, literal(-6)))
+        CFI V5 load(1, XDATA, add(CFA_XSP16, literal(-7)))
+        CFI V4 load(1, XDATA, add(CFA_XSP16, literal(-8)))
+        CFI V3 load(1, XDATA, add(CFA_XSP16, literal(-9)))
+        CFI V2 load(1, XDATA, add(CFA_XSP16, literal(-10)))
+        CFI V1 load(1, XDATA, add(CFA_XSP16, literal(-11)))
+        CFI V0 load(1, XDATA, add(CFA_XSP16, literal(-12)))
+        CFI VB load(1, XDATA, add(CFA_XSP16, literal(-13)))
+        CFI R6 load(1, XDATA, add(CFA_XSP16, literal(-14)))
+        CFI CFA_SP SP+0
+        CFI CFA_XSP16 add(XSP16, 14)
+        ; Saved register size: 14
+        ; Auto size: 10
+        MOV     A,#-0xa
+        LCALL   ?ALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 24)
+        MOV     A,R2
+        MOV     R6,A
+        MOV     A,R3
+        MOV     R7,A
+        MOV     ?V0 + 0,R4
+        MOV     ?V0 + 1,R5
+//   33     uint16 adcValue;
+//   34     char adcStr[10];
+//   35     adcValue = SmartLightSensitivity_GetAnalogVal(); // 获取ADC值
+        ; Setup parameters for call to function SmartLightSensitivity_GetAnalogVal
+        LCALL   ??SmartLightSensitivity_GetAnalogVal?relay
+        MOV     ?V0 + 2,R2
+        MOV     ?V0 + 3,R3
+        MOV     ?V0 + 4,?V0 + 2
+        MOV     ?V0 + 5,?V0 + 3
+//   36     
+//   37     // 将ADC值格式化为字符串
+//   38     sprintf(adcStr, "%u", adcValue);
+        ; Setup parameters for call to function sprintf
+        MOV     R0,#?V0 + 4
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 26)
+        MOV     R4,#`?<Constant "%u">` & 0xff
+        MOV     R5,#(`?<Constant "%u">` >> 8) & 0xff
+        MOV     A,#0x2
+        LCALL   ?XSTACK_DISP0_8
+        MOV     R2,DPL
+        MOV     R3,DPH
+        LCALL   ??sprintf?relay
+        MOV     A,#0x2
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 24)
+//   39     
+//   40     // 格式化输出 "light: 具体ADC值"
+//   41     *buflen = sprintf((char *)buf, "light: %s", adcStr);
+        ; Setup parameters for call to function sprintf
+        MOV     DPL,?XSP + 0
+        MOV     DPH,?XSP + 1
+        MOV     ?V0 + 2,DPL
+        MOV     ?V0 + 3,DPH
+        MOV     R0,#?V0 + 2
+        LCALL   ?PUSH_XSTACK_I_TWO
+        CFI CFA_XSP16 add(XSP16, 26)
+        MOV     R4,#`?<Constant "light: %s">` & 0xff
+        MOV     R5,#(`?<Constant "light: %s">` >> 8) & 0xff
+        MOV     A,R6
+        MOV     R2,A
+        MOV     A,R7
+        MOV     R3,A
+        LCALL   ??sprintf?relay
+        MOV     A,#0x2
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 24)
+        MOV     A,R2
+        MOV     DPL,?V0 + 0
+        MOV     DPH,?V0 + 1
+        MOVX    @DPTR,A
+//   42     
+//   43     return SMART_SENSOR_GET_OK;
+        MOV     R1,#0x0
+        MOV     A,#0xa
+        LCALL   ?DEALLOC_XSTACK8
+        CFI CFA_XSP16 add(XSP16, 14)
+        MOV     R7,#0x6
+        LJMP    ?BANKED_LEAVE_XDATA
+        CFI EndBlock cfiBlock2
+//   44 }
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??SmartLightSensitivity_Init?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    SmartLightSensitivity_Init
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??SmartLightSensitivity_GetAnalogVal?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    SmartLightSensitivity_GetAnalogVal
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??SmartLightSensitivity_GetVal?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    SmartLightSensitivity_GetVal
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "%u">`:
+        DB "%u"
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA8
+`?<Constant "light: %s">`:
+        DB "light: %s"
+
+        END
+// 
+// 168 bytes in segment BANKED_CODE
+//  18 bytes in segment BANK_RELAYS
+//   2 bytes in segment SFR_AN
+//  13 bytes in segment XDATA_ROM_C
+// 
+// 186 bytes of CODE  memory
+//  13 bytes of CONST memory
+//   0 bytes of DATA  memory (+ 2 bytes shared)
+//
+//Errors: none
+//Warnings: none

@@ -1,0 +1,690 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.1.10194/W32 for 8051         17/Apr/2021  09:49:32 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ #
+#                          ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project       #
+#                          skeleton\Projects\zstack\Samples\SampleApp\Source\ #
+#                          SmartUltra.c                                       #
+#    Command line       =  -f "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁª #
+#                          ÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project   #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wEndev.cfg"            #
+#                          (-DCPU32MHZ -DROOT=__near_func                     #
+#                          -DMAC_CFG_TX_DATA_MAX=3 -DMAC_CFG_TX_MAX=6         #
+#                          -DMAC_CFG_RX_MAX=3) -f "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½Ì #
+#                          Ñ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ #
+#                          ZigBee²¿·Ö\project skeleton\Projects\zstack\Sample #
+#                          s\SampleApp\CC2530DB\..\..\..\Tools\CC2530DB\f8wCo #
+#                          nfig.cfg" (-DZIGBEEPRO -DSECURE=0                  #
+#                          -DZG_SECURE_DYNAMIC=0 -DREFLECTOR                  #
+#                          -DDEFAULT_CHANLIST=0x00000800                      #
+#                          -DZDAPP_CONFIG_PAN_ID=0x9234                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DLINK_STATUS_JITTER_MASK=0x007F                   #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116                           #
+#                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const     #
+#                          __code" -DGENERIC=__generic                        #
+#                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000        #
+#                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)   #
+#                          -DREJOIN_POLL_RATE=440 "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½Ì #
+#                          Ñ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ #
+#                          ZigBee²¿·Ö\project skeleton\Projects\zstack\Sample #
+#                          s\SampleApp\Source\SmartUltra.c" -D ZTOOL_P1 -lC   #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\EndDeviceEB\List\" -lA                           #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\EndDeviceEB\List\" --diag_suppress Pe001,Pa010   #
+#                          -o "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁª #
+#                          ÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project   #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\EndDeviceEB\Obj\" -e --no_cse --no_unroll        #
+#                          --no_inline --no_code_motion --no_tbaa --debug     #
+#                          --core=plain --dptr=16,1 --data_model=large        #
+#                          --code_model=banked --calling_convention=xdata_ree #
+#                          ntrant --place_constants=data_rom                  #
+#                          --nr_virtual_regs 16 -I "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ #
+#                          ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿ #
+#                          \ZigBee²¿·Ö\project skeleton\Projects\zstack\Sampl #
+#                          es\SampleApp\CC2530DB\" -I                         #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\Source\" -I "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï #
+#                          -ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee #
+#                          ²¿·Ö\project skeleton\Projects\zstack\Samples\Samp #
+#                          leApp\CC2530DB\..\..\..\ZMain\TI2530DB\" -I        #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\hal\include\" -I       #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\hal\target\CC2530EB\"  #
+#                          -I "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁª #
+#                          ÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project   #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\include\" -I       #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\high_level\" -I    #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\"  #
+#                          -I "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁª #
+#                          ÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project   #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\mac\low_level\srf04\si #
+#                          ngle_chip\" -I "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-Ê #
+#                          µÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿ #
+#                          ·Ö\project skeleton\Projects\zstack\Samples\Sample #
+#                          App\CC2530DB\..\..\..\..\..\Components\mt\" -I     #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\osal\include\" -I      #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\services\saddr\" -I    #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\services\sdata\" -I    #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\af\" -I          #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\nwk\" -I         #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sapi\" -I        #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sec\" -I         #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\sys\" -I         #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\stack\zdo\" -I         #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\zmac\" -I              #
+#                          "D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ #
+#                          ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project      #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\..\..\Components\zmac\f8w\" -On         #
+#                          --require_prototypes                               #
+#    List file          =  D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ #
+#                          ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project       #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\EndDeviceEB\List\SmartUltra.lst                  #
+#    Object file        =  D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ #
+#                          ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project       #
+#                          skeleton\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\EndDeviceEB\Obj\SmartUltra.r51                   #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+D:\»ìºÏÊ½½ÌÓý¸Ä¸ï\»ìºÏÊ½½ÌÑ§¸Ä¸ï-ÊµÊ©Ä¿Â¼\ÎïÁªÍøÍ¨ÐÅ¼¼Êõ(KT°æ)\20¡¢Ê¾ÀýÏîÄ¿\ZigBee²¿·Ö\project skeleton\Projects\zstack\Samples\SampleApp\Source\SmartUltra.c
+      1          /*
+      2          ³¬Éù²¨²â¾àÄ£¿é
+      3          */
+      4          #include "osal.h"
+      5          #include "SmartUltra.h"
+      6          #include "OnBoard.h"
+
+   \                                 In  segment SFR_AN, at 0x80
+   \   union <unnamed> volatile __sfr _A_P0
+   \                     _A_P0:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0x90
+   \   union <unnamed> volatile __sfr _A_P1
+   \                     _A_P1:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xf3
+   \   unsigned char volatile __sfr P0SEL
+   \                     P0SEL:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xf4
+   \   unsigned char volatile __sfr P1SEL
+   \                     P1SEL:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xfd
+   \   unsigned char volatile __sfr P0DIR
+   \                     P0DIR:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xfe
+   \   unsigned char volatile __sfr P1DIR
+   \                     P1DIR:
+   \   000000                DS 1
+      7          #include "stdio.h"
+      8          #include "SmartTimer.h"
+      9          
+     10          #define SMART_ULTRA_TRIG_PIN              P1_4   //´¥·¢Òý½Å
+     11          #define SMART_ULTRA_ECHO_PIN              P0_0    //»ØÉùÒý½Å
+     12          #define SMART_ULTRA_BIT_SET               0x1
+     13          #define SMART_ULTRA_BIT_CLR               0x0
+     14          
+     15          #define SMART_ULTRA_SEL                   P0SEL
+     16          #define SMART_ULTRA_DIR                   P0DIR
+     17          #define SMART_ULTRA_SET                   0x03
+     18          #define SMART_ULTRA_CLEAR                 (~0x03)
+     19          
+     20          
+     21          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     22          void SmartUltra_Init(uint8 taskID)
+   \                     SmartUltra_Init:
+     23          {
+   \   000000                ; Saved register size: 0
+   \   000000                ; Auto size: 0
+     24            (void)taskID;
+     25           /* SMART_ULTRA_SEL &= SMART_ULTRA_CLEAR;
+     26            SMART_ULTRA_DIR |= 0x01;                    //´¥·¢Òý½Å-Êä³ö
+     27            SMART_ULTRA_DIR &= ~0x02;                   //»ØÉùÒý½Å-ÊäÈë
+     28            SMART_ULTRA_TRIG_PIN = SMART_ULTRA_BIT_CLR;*/
+     29            P0SEL &= ~0x1;
+   \   000000   53F3FE       ANL     0xf3,#0xfe
+     30            P0DIR &= ~0x1;
+   \   000003   53FDFE       ANL     0xfd,#0xfe
+     31            P1SEL &= ~(0x1<<4);
+   \   000006   53F4EF       ANL     0xf4,#0xef
+     32            P1DIR |= 0x1<<4;
+   \   000009   43FE10       ORL     0xfe,#0x10
+     33            SMART_ULTRA_TRIG_PIN = SMART_ULTRA_BIT_CLR;
+   \   00000C   C294         CLR     0x90.4
+     34          }
+   \   00000E   02....       LJMP    ?BRET
+   \   000011                REQUIRE P0SEL
+   \   000011                REQUIRE P0DIR
+   \   000011                REQUIRE P1SEL
+   \   000011                REQUIRE P1DIR
+   \   000011                REQUIRE _A_P1
+     35          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     36          uint8 SmartUltra_GetVal(uint8 * buf,uint8 * buflen)
+   \                     SmartUltra_GetVal:
+     37          {
+   \   000000   74E8         MOV     A,#-0x18
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 24
+   \   000005                ; Auto size: 4
+   \   000005   74FC         MOV     A,#-0x4
+   \   000007   12....       LCALL   ?ALLOC_XSTACK8
+   \   00000A   85..82       MOV     DPL,?XSP + 0
+   \   00000D   85..83       MOV     DPH,?XSP + 1
+   \   000010   EC           MOV     A,R4
+   \   000011   F0           MOVX    @DPTR,A
+   \   000012   A3           INC     DPTR
+   \   000013   ED           MOV     A,R5
+   \   000014   F0           MOVX    @DPTR,A
+   \   000015   8A..         MOV     ?V0 + 12,R2
+   \   000017   8B..         MOV     ?V0 + 13,R3
+     38            uint16 count;
+     39            uint8 ret;
+     40            uint16 Ultra_time;
+     41            float  Distance;
+     42            uint8 len;
+     43            osal_memset(buf,0,*buflen);
+   \   000019                ; Setup parameters for call to function osal_memset
+   \   000019   85..82       MOV     DPL,?XSP + 0
+   \   00001C   85..83       MOV     DPH,?XSP + 1
+   \   00001F   E0           MOVX    A,@DPTR
+   \   000020   F8           MOV     R0,A
+   \   000021   A3           INC     DPTR
+   \   000022   E0           MOVX    A,@DPTR
+   \   000023   F583         MOV     DPH,A
+   \   000025   8882         MOV     DPL,R0
+   \   000027   E0           MOVX    A,@DPTR
+   \   000028   FC           MOV     R4,A
+   \   000029   7D00         MOV     R5,#0x0
+   \   00002B   7900         MOV     R1,#0x0
+   \   00002D   AA..         MOV     R2,?V0 + 12
+   \   00002F   AB..         MOV     R3,?V0 + 13
+   \   000031   12....       LCALL   ??osal_memset?relay
+     44            SMART_ULTRA_ECHO_PIN=SMART_ULTRA_BIT_CLR;
+   \   000034   C280         CLR     0x80.0
+     45            SMART_ULTRA_TRIG_PIN = SMART_ULTRA_BIT_CLR;
+   \   000036   C294         CLR     0x90.4
+     46            SMART_ULTRA_TRIG_PIN = SMART_ULTRA_BIT_SET;
+   \   000038   D294         SETB    0x90.4
+     47            Delay_10us();
+   \   00003A                ; Setup parameters for call to function Delay_10us
+   \   00003A   12....       LCALL   ??Delay_10us?relay
+     48            Delay_10us();
+   \   00003D                ; Setup parameters for call to function Delay_10us
+   \   00003D   12....       LCALL   ??Delay_10us?relay
+     49            count = 0;
+   \   000040   7E00         MOV     R6,#0x0
+   \   000042   7F00         MOV     R7,#0x0
+     50            SMART_ULTRA_TRIG_PIN = SMART_ULTRA_BIT_CLR;
+   \   000044   C294         CLR     0x90.4
+     51            while(!SMART_ULTRA_ECHO_PIN)   //µÈ´ý·µ»Ø¸ßµçÆ½
+   \                     ??SmartUltra_GetVal_0:
+   \   000046   A280         MOV     C,0x80.0
+   \   000048   401C         JC      ??SmartUltra_GetVal_1
+     52            {
+     53              Delay_us(1);
+   \   00004A                ; Setup parameters for call to function Delay_us
+   \   00004A   7A01         MOV     R2,#0x1
+   \   00004C   7B00         MOV     R3,#0x0
+   \   00004E   12....       LCALL   ??Delay_us?relay
+     54              if(++count >= 1000)         //³¬Ê±ÍË³ö
+   \   000051   EE           MOV     A,R6
+   \   000052   2401         ADD     A,#0x1
+   \   000054   F8           MOV     R0,A
+   \   000055   EF           MOV     A,R7
+   \   000056   3400         ADDC    A,#0x0
+   \   000058   F9           MOV     R1,A
+   \   000059   E8           MOV     A,R0
+   \   00005A   FE           MOV     R6,A
+   \   00005B   E9           MOV     A,R1
+   \   00005C   FF           MOV     R7,A
+   \   00005D   C3           CLR     C
+   \   00005E   E8           MOV     A,R0
+   \   00005F   94E8         SUBB    A,#-0x18
+   \   000061   E9           MOV     A,R1
+   \   000062   9403         SUBB    A,#0x3
+   \   000064   40E0         JC      ??SmartUltra_GetVal_0
+     55              {
+     56                break;
+     57              }
+     58            }
+     59            len = sprintf((char*)buf,"a1:%d\r\n",count);
+   \                     ??SmartUltra_GetVal_1:
+   \   000066                ; Setup parameters for call to function sprintf
+   \   000066   8E..         MOV     ?V0 + 0,R6
+   \   000068   8F..         MOV     ?V0 + 1,R7
+   \   00006A   78..         MOV     R0,#?V0 + 0
+   \   00006C   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   00006F   7C..         MOV     R4,#`?<Constant "a1:%d\\r\\n">` & 0xff
+   \   000071   7D..         MOV     R5,#(`?<Constant "a1:%d\\r\\n">` >> 8) & 0xff
+   \   000073   AA..         MOV     R2,?V0 + 12
+   \   000075   AB..         MOV     R3,?V0 + 13
+   \   000077   12....       LCALL   ??sprintf?relay
+   \   00007A   7402         MOV     A,#0x2
+   \   00007C   12....       LCALL   ?DEALLOC_XSTACK8
+   \   00007F   EA           MOV     A,R2
+   \   000080   F5..         MOV     ?V0 + 14,A
+     60             HalUARTWrite(0,buf,len);
+   \   000082                ; Setup parameters for call to function HalUARTWrite
+   \   000082   85....       MOV     ?V0 + 0,?V0 + 14
+   \   000085   75..00       MOV     ?V0 + 1,#0x0
+   \   000088   AC..         MOV     R4,?V0 + 0
+   \   00008A   AD..         MOV     R5,?V0 + 1
+   \   00008C   AA..         MOV     R2,?V0 + 12
+   \   00008E   AB..         MOV     R3,?V0 + 13
+   \   000090   7900         MOV     R1,#0x0
+   \   000092   12....       LCALL   ??HalUARTWrite?relay
+     61             osal_memset(buf,0,*buflen);
+   \   000095                ; Setup parameters for call to function osal_memset
+   \   000095   85..82       MOV     DPL,?XSP + 0
+   \   000098   85..83       MOV     DPH,?XSP + 1
+   \   00009B   E0           MOVX    A,@DPTR
+   \   00009C   F8           MOV     R0,A
+   \   00009D   A3           INC     DPTR
+   \   00009E   E0           MOVX    A,@DPTR
+   \   00009F   F583         MOV     DPH,A
+   \   0000A1   8882         MOV     DPL,R0
+   \   0000A3   E0           MOVX    A,@DPTR
+   \   0000A4   FC           MOV     R4,A
+   \   0000A5   7D00         MOV     R5,#0x0
+   \   0000A7   7900         MOV     R1,#0x0
+   \   0000A9   AA..         MOV     R2,?V0 + 12
+   \   0000AB   AB..         MOV     R3,?V0 + 13
+   \   0000AD   12....       LCALL   ??osal_memset?relay
+     62            count = 0;
+   \   0000B0   7E00         MOV     R6,#0x0
+   \   0000B2   7F00         MOV     R7,#0x0
+     63            while(SMART_ULTRA_ECHO_PIN)   //30msÄÚ³ÖÐø¸ßµçÆ½£¬³¬³ö²â¾à·¶Î§
+   \                     ??SmartUltra_GetVal_2:
+   \   0000B4   A280         MOV     C,0x80.0
+   \   0000B6   5066         JNC     ??SmartUltra_GetVal_3
+     64            {
+     65              Delay_us(1);
+   \   0000B8                ; Setup parameters for call to function Delay_us
+   \   0000B8   7A01         MOV     R2,#0x1
+   \   0000BA   7B00         MOV     R3,#0x0
+   \   0000BC   12....       LCALL   ??Delay_us?relay
+     66              count++;
+   \   0000BF   EE           MOV     A,R6
+   \   0000C0   2401         ADD     A,#0x1
+   \   0000C2   FE           MOV     R6,A
+   \   0000C3   EF           MOV     A,R7
+   \   0000C4   3400         ADDC    A,#0x0
+   \   0000C6   FF           MOV     R7,A
+     67              if(count >= 60000)
+   \   0000C7   C3           CLR     C
+   \   0000C8   EE           MOV     A,R6
+   \   0000C9   9460         SUBB    A,#0x60
+   \   0000CB   EF           MOV     A,R7
+   \   0000CC   94EA         SUBB    A,#-0x16
+   \   0000CE   40E4         JC      ??SmartUltra_GetVal_2
+     68              {
+     69                 len = sprintf((char*)buf,"a2:%d\r\n",count);
+   \   0000D0                ; Setup parameters for call to function sprintf
+   \   0000D0   8E..         MOV     ?V0 + 0,R6
+   \   0000D2   8F..         MOV     ?V0 + 1,R7
+   \   0000D4   78..         MOV     R0,#?V0 + 0
+   \   0000D6   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   0000D9   7C..         MOV     R4,#`?<Constant "a2:%d\\r\\n">` & 0xff
+   \   0000DB   7D..         MOV     R5,#(`?<Constant "a2:%d\\r\\n">` >> 8) & 0xff
+   \   0000DD   AA..         MOV     R2,?V0 + 12
+   \   0000DF   AB..         MOV     R3,?V0 + 13
+   \   0000E1   12....       LCALL   ??sprintf?relay
+   \   0000E4   7402         MOV     A,#0x2
+   \   0000E6   12....       LCALL   ?DEALLOC_XSTACK8
+   \   0000E9   EA           MOV     A,R2
+   \   0000EA   F5..         MOV     ?V0 + 14,A
+     70             HalUARTWrite(0,buf,len);
+   \   0000EC                ; Setup parameters for call to function HalUARTWrite
+   \   0000EC   85....       MOV     ?V0 + 0,?V0 + 14
+   \   0000EF   75..00       MOV     ?V0 + 1,#0x0
+   \   0000F2   AC..         MOV     R4,?V0 + 0
+   \   0000F4   AD..         MOV     R5,?V0 + 1
+   \   0000F6   AA..         MOV     R2,?V0 + 12
+   \   0000F8   AB..         MOV     R3,?V0 + 13
+   \   0000FA   7900         MOV     R1,#0x0
+   \   0000FC   12....       LCALL   ??HalUARTWrite?relay
+     71             osal_memset(buf,0,*buflen);
+   \   0000FF                ; Setup parameters for call to function osal_memset
+   \   0000FF   85..82       MOV     DPL,?XSP + 0
+   \   000102   85..83       MOV     DPH,?XSP + 1
+   \   000105   E0           MOVX    A,@DPTR
+   \   000106   F8           MOV     R0,A
+   \   000107   A3           INC     DPTR
+   \   000108   E0           MOVX    A,@DPTR
+   \   000109   F583         MOV     DPH,A
+   \   00010B   8882         MOV     DPL,R0
+   \   00010D   E0           MOVX    A,@DPTR
+   \   00010E   FC           MOV     R4,A
+   \   00010F   7D00         MOV     R5,#0x0
+   \   000111   7900         MOV     R1,#0x0
+   \   000113   AA..         MOV     R2,?V0 + 12
+   \   000115   AB..         MOV     R3,?V0 + 13
+   \   000117   12....       LCALL   ??osal_memset?relay
+     72                count = 0;
+   \   00011A   7E00         MOV     R6,#0x0
+   \   00011C   7F00         MOV     R7,#0x0
+     73                break;
+     74              }
+     75            }
+     76            len = sprintf((char*)buf,"a3:%d\r\n",count);
+   \                     ??SmartUltra_GetVal_3:
+   \   00011E                ; Setup parameters for call to function sprintf
+   \   00011E   8E..         MOV     ?V0 + 0,R6
+   \   000120   8F..         MOV     ?V0 + 1,R7
+   \   000122   78..         MOV     R0,#?V0 + 0
+   \   000124   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   000127   7C..         MOV     R4,#`?<Constant "a3:%d\\r\\n">` & 0xff
+   \   000129   7D..         MOV     R5,#(`?<Constant "a3:%d\\r\\n">` >> 8) & 0xff
+   \   00012B   AA..         MOV     R2,?V0 + 12
+   \   00012D   AB..         MOV     R3,?V0 + 13
+   \   00012F   12....       LCALL   ??sprintf?relay
+   \   000132   7402         MOV     A,#0x2
+   \   000134   12....       LCALL   ?DEALLOC_XSTACK8
+   \   000137   EA           MOV     A,R2
+   \   000138   F5..         MOV     ?V0 + 14,A
+     77             HalUARTWrite(0,buf,len);
+   \   00013A                ; Setup parameters for call to function HalUARTWrite
+   \   00013A   85....       MOV     ?V0 + 0,?V0 + 14
+   \   00013D   75..00       MOV     ?V0 + 1,#0x0
+   \   000140   AC..         MOV     R4,?V0 + 0
+   \   000142   AD..         MOV     R5,?V0 + 1
+   \   000144   AA..         MOV     R2,?V0 + 12
+   \   000146   AB..         MOV     R3,?V0 + 13
+   \   000148   7900         MOV     R1,#0x0
+   \   00014A   12....       LCALL   ??HalUARTWrite?relay
+     78             osal_memset(buf,0,*buflen);
+   \   00014D                ; Setup parameters for call to function osal_memset
+   \   00014D   85..82       MOV     DPL,?XSP + 0
+   \   000150   85..83       MOV     DPH,?XSP + 1
+   \   000153   E0           MOVX    A,@DPTR
+   \   000154   F8           MOV     R0,A
+   \   000155   A3           INC     DPTR
+   \   000156   E0           MOVX    A,@DPTR
+   \   000157   F583         MOV     DPH,A
+   \   000159   8882         MOV     DPL,R0
+   \   00015B   E0           MOVX    A,@DPTR
+   \   00015C   FC           MOV     R4,A
+   \   00015D   7D00         MOV     R5,#0x0
+   \   00015F   7900         MOV     R1,#0x0
+   \   000161   AA..         MOV     R2,?V0 + 12
+   \   000163   AB..         MOV     R3,?V0 + 13
+   \   000165   12....       LCALL   ??osal_memset?relay
+     79            if(count > 1 && count < 5000)
+   \   000168   C3           CLR     C
+   \   000169   EE           MOV     A,R6
+   \   00016A   9402         SUBB    A,#0x2
+   \   00016C   EF           MOV     A,R7
+   \   00016D   9400         SUBB    A,#0x0
+   \   00016F   5003         JNC     $+5
+   \   000171   02....       LJMP    ??SmartUltra_GetVal_4 & 0xFFFF
+   \   000174   C3           CLR     C
+   \   000175   EE           MOV     A,R6
+   \   000176   9488         SUBB    A,#-0x78
+   \   000178   EF           MOV     A,R7
+   \   000179   9413         SUBB    A,#0x13
+   \   00017B   507E         JNC     ??SmartUltra_GetVal_4
+     80            {
+     81              Ultra_time = count;                             //¸ßµçÆ½Ê±¼ä£¬us
+   \   00017D   7402         MOV     A,#0x2
+   \   00017F   12....       LCALL   ?XSTACK_DISP0_8
+   \   000182   EE           MOV     A,R6
+   \   000183   F0           MOVX    @DPTR,A
+   \   000184   A3           INC     DPTR
+   \   000185   EF           MOV     A,R7
+   \   000186   F0           MOVX    @DPTR,A
+     82              Distance = (17000.0/1000000) * Ultra_time;           //²â¾à µ¥Î»cm
+   \   000187   7402         MOV     A,#0x2
+   \   000189   12....       LCALL   ?XSTACK_DISP0_8
+   \   00018C   E0           MOVX    A,@DPTR
+   \   00018D   F5..         MOV     ?V0 + 0,A
+   \   00018F   A3           INC     DPTR
+   \   000190   E0           MOVX    A,@DPTR
+   \   000191   F5..         MOV     ?V0 + 1,A
+   \   000193   E4           CLR     A
+   \   000194   F5..         MOV     ?V0 + 2,A
+   \   000196   F5..         MOV     ?V0 + 3,A
+   \   000198   78..         MOV     R0,#?V0 + 0
+   \   00019A   12....       LCALL   ?UL_TO_FLT
+   \   00019D   90....       MOV     DPTR,#__Constant_3c8b4396
+   \   0001A0   78..         MOV     R0,#?V0 + 8
+   \   0001A2   12....       LCALL   ?L_MOV_X
+   \   0001A5   78..         MOV     R0,#?V0 + 0
+   \   0001A7   79..         MOV     R1,#?V0 + 8
+   \   0001A9   12....       LCALL   ?FLT_MUL
+   \   0001AC   85....       MOV     ?V0 + 4,?V0 + 0
+   \   0001AF   85....       MOV     ?V0 + 5,?V0 + 1
+   \   0001B2   85....       MOV     ?V0 + 6,?V0 + 2
+   \   0001B5   85....       MOV     ?V0 + 7,?V0 + 3
+     83              len = sprintf((char*)buf,"%1.1f\r\n",Distance);
+   \   0001B8                ; Setup parameters for call to function sprintf
+   \   0001B8   78..         MOV     R0,#?V0 + 4
+   \   0001BA   12....       LCALL   ?PUSH_XSTACK_I_FOUR
+   \   0001BD   7C..         MOV     R4,#`?<Constant "%1.1f\\r\\n">` & 0xff
+   \   0001BF   7D..         MOV     R5,#(`?<Constant "%1.1f\\r\\n">` >> 8) & 0xff
+   \   0001C1   AA..         MOV     R2,?V0 + 12
+   \   0001C3   AB..         MOV     R3,?V0 + 13
+   \   0001C5   12....       LCALL   ??sprintf?relay
+   \   0001C8   7404         MOV     A,#0x4
+   \   0001CA   12....       LCALL   ?DEALLOC_XSTACK8
+   \   0001CD   EA           MOV     A,R2
+   \   0001CE   F5..         MOV     ?V0 + 14,A
+     84              *buflen = len;
+   \   0001D0   E5..         MOV     A,?V0 + 14
+   \   0001D2   85..82       MOV     DPL,?XSP + 0
+   \   0001D5   85..83       MOV     DPH,?XSP + 1
+   \   0001D8   E0           MOVX    A,@DPTR
+   \   0001D9   F8           MOV     R0,A
+   \   0001DA   A3           INC     DPTR
+   \   0001DB   E0           MOVX    A,@DPTR
+   \   0001DC   F583         MOV     DPH,A
+   \   0001DE   8882         MOV     DPL,R0
+   \   0001E0   E5..         MOV     A,?V0 + 14
+   \   0001E2   F0           MOVX    @DPTR,A
+     85              HalUARTWrite(0,buf,len);
+   \   0001E3                ; Setup parameters for call to function HalUARTWrite
+   \   0001E3   85....       MOV     ?V0 + 0,?V0 + 14
+   \   0001E6   75..00       MOV     ?V0 + 1,#0x0
+   \   0001E9   AC..         MOV     R4,?V0 + 0
+   \   0001EB   AD..         MOV     R5,?V0 + 1
+   \   0001ED   AA..         MOV     R2,?V0 + 12
+   \   0001EF   AB..         MOV     R3,?V0 + 13
+   \   0001F1   7900         MOV     R1,#0x0
+   \   0001F3   12....       LCALL   ??HalUARTWrite?relay
+     86              ret = 1;
+   \   0001F6   75..01       MOV     ?V0 + 15,#0x1
+   \   0001F9   8003         SJMP    ??SmartUltra_GetVal_5
+     87            }
+     88            else
+     89            {
+     90              ret = 0;
+   \                     ??SmartUltra_GetVal_4:
+   \   0001FB   75..00       MOV     ?V0 + 15,#0x0
+     91            }
+     92            return ret;
+   \                     ??SmartUltra_GetVal_5:
+   \   0001FE   A9..         MOV     R1,?V0 + 15
+   \   000200   7404         MOV     A,#0x4
+   \   000202   12....       LCALL   ?DEALLOC_XSTACK8
+   \   000205   7F10         MOV     R7,#0x10
+   \   000207   02....       LJMP    ?BANKED_LEAVE_XDATA
+   \   00020A                REQUIRE _A_P0
+   \   00020A                REQUIRE _A_P1
+     93          }
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??SmartUltra_Init?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    SmartUltra_Init
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??SmartUltra_GetVal?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    SmartUltra_GetVal
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "a1:%d\\r\\n">`:
+   \   000000   61313A25     DB "a1:%d\015\012"
+   \            640D0A00
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "a2:%d\\r\\n">`:
+   \   000000   61323A25     DB "a2:%d\015\012"
+   \            640D0A00
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "a3:%d\\r\\n">`:
+   \   000000   61333A25     DB "a3:%d\015\012"
+   \            640D0A00
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "%1.1f\\r\\n">`:
+   \   000000   25312E31     DB "%1.1f\015\012"
+   \            660D0A00
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     __Constant_3c8b4396:
+   \   000000   96438B3C     DD 3C8B4396H
+
+   Maximum stack usage in bytes:
+
+     Function          ISTACK PSTACK XSTACK
+     --------          ------ ------ ------
+     SmartUltra_GetVal     1      0     32
+       -> osal_memset      0      0     56
+       -> Delay_10us       0      0     56
+       -> Delay_10us       0      0     56
+       -> Delay_us         0      0     56
+       -> sprintf          0      0     60
+       -> HalUARTWrite     0      0     56
+       -> osal_memset      0      0     56
+       -> Delay_us         0      0     56
+       -> sprintf          0      0     60
+       -> HalUARTWrite     0      0     56
+       -> osal_memset      0      0     56
+       -> sprintf          0      0     60
+       -> HalUARTWrite     0      0     56
+       -> osal_memset      0      0     56
+       -> sprintf          0      0     64
+       -> HalUARTWrite     0      0     56
+     SmartUltra_Init       0      0      0
+
+
+   Segment part sizes:
+
+     Function/Label            Bytes
+     --------------            -----
+     _A_P0                        1
+     _A_P1                        1
+     P0SEL                        1
+     P1SEL                        1
+     P0DIR                        1
+     P1DIR                        1
+     SmartUltra_Init             17
+     SmartUltra_GetVal          522
+     ??SmartUltra_Init?relay      6
+     ??SmartUltra_GetVal?relay    6
+     ?<Constant "a1:%d\r\n">      8
+     ?<Constant "a2:%d\r\n">      8
+     ?<Constant "a3:%d\r\n">      8
+     ?<Constant "%1.1f\r\n">      8
+     __Constant_3c8b4396          4
+
+ 
+ 539 bytes in segment BANKED_CODE
+  12 bytes in segment BANK_RELAYS
+   6 bytes in segment SFR_AN
+  36 bytes in segment XDATA_ROM_C
+ 
+ 551 bytes of CODE  memory
+  32 bytes of CONST memory (+ 4 bytes shared)
+   0 bytes of DATA  memory (+ 6 bytes shared)
+
+Errors: none
+Warnings: none

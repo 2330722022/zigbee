@@ -1,0 +1,659 @@
+///////////////////////////////////////////////////////////////////////////////
+//                                                                            /
+// IAR C/C++ Compiler V8.10.1.10194/W32 for 8051        01/Apr/2025  14:49:13 /
+// Copyright 2004-2011 IAR Systems AB.                                        /
+//                                                                            /
+//    Core               =  plain                                             /
+//    Code model         =  banked                                            /
+//    Data model         =  large                                             /
+//    Calling convention =  xdata reentrant                                   /
+//    Constant location  =  data_rom                                          /
+//    Dptr setup         =  1,16                                              /
+//    Source file        =  G:\钉钉\zigbee\project skeleton\Projects\zstack\S /
+//                          amples\SampleApp\Source\servo.c                   /
+//    Command line       =  -f "G:\钉钉\zigbee\project                        /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\Tools\CC2530DB\f8wEndev.cfg"          /
+//                          (-DCPU32MHZ -DROOT=__near_func                    /
+//                          -DMAC_CFG_TX_DATA_MAX=3 -DMAC_CFG_TX_MAX=6        /
+//                          -DMAC_CFG_RX_MAX=3) -f "G:\钉钉\zigbee\project    /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\Tools\CC2530DB\f8wConfig.cfg"         /
+//                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0     /
+//                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00008000         /
+//                          -DZDAPP_CONFIG_PAN_ID=0x6531                      /
+//                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_M /
+//                          ASK=0x007F -DBEACON_REQUEST_DELAY=100             /
+//                          -DBEACON_REQ_DELAY_MASK=0x00FF                    /
+//                          -DLINK_STATUS_JITTER_MASK=0x007F                  /
+//                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_P /
+//                          OLLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7           /
+//                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3   /
+//                          -DNWK_MAX_DATA_RETRIES=2                          /
+//                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9        /
+//                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40          /
+//                          -DNWK_MAX_BINDING_ENTRIES=4                       /
+//                          -DMAX_BINDING_CLUSTER_IDS=4                       /
+//                          "-DDEFAULT_KEY={0x01, 0x03, 0x05, 0x07, 0x09,     /
+//                          0x0B, 0x0D, 0x0F, 0x00, 0x02, 0x04, 0x06, 0x08,   /
+//                          0x0A, 0x0C, 0x0D}" -DMAC_MAX_FRAME_SIZE=116       /
+//                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const    /
+//                          __code" -DGENERIC=__generic                       /
+//                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000       /
+//                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)  /
+//                          -DREJOIN_POLL_RATE=440 "G:\钉钉\zigbee\project    /
+//                          skeleton\Projects\zstack\Samples\SampleApp\Source /
+//                          \servo.c" -D ZTOOL_P1 -lC                         /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\EndDeviceEB\List\" -lA                         /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\EndDeviceEB\List\" --diag_suppress             /
+//                          Pe001,Pa010 -o "G:\钉钉\zigbee\project            /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\EndDeviceEB\Obj\" -e --no_cse --no_unroll      /
+//                          --no_inline --no_code_motion --no_tbaa --debug    /
+//                          --core=plain --dptr=16,1 --data_model=large       /
+//                          --code_model=banked --calling_convention=xdata_re /
+//                          entrant --place_constants=data_rom                /
+//                          --nr_virtual_regs 16 -I "G:\钉钉\zigbee\project   /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\" -I "G:\钉钉\zigbee\project                   /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\Source\" -I "G:\钉钉\zigbee\project         /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\ZMain\TI2530DB\" -I                   /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\hal\include\" -I     /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\hal\target\CC2530EB\ /
+//                          " -I "G:\钉钉\zigbee\project                      /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\include\" -I     /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\high_level\" -I  /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\low_level\srf04\ /
+//                          " -I "G:\钉钉\zigbee\project                      /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mac\low_level\srf04\ /
+//                          single_chip\" -I "G:\钉钉\zigbee\project          /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\mt\" -I              /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\osal\include\" -I    /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\services\saddr\" -I  /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\services\sdata\" -I  /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\af\" -I        /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\nwk\" -I       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\sapi\" -I      /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\sec\" -I       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\sys\" -I       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\stack\zdo\" -I       /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\zmac\" -I            /
+//                          "G:\钉钉\zigbee\project                           /
+//                          skeleton\Projects\zstack\Samples\SampleApp\CC2530 /
+//                          DB\..\..\..\..\..\Components\zmac\f8w\" -On       /
+//                          --require_prototypes                              /
+//    List file          =  G:\钉钉\zigbee\project skeleton\Projects\zstack\S /
+//                          amples\SampleApp\CC2530DB\EndDeviceEB\List\servo. /
+//                          s51                                               /
+//                                                                            /
+//                                                                            /
+///////////////////////////////////////////////////////////////////////////////
+
+        NAME servo
+
+        RTMODEL "__SystemLibrary", "CLib"
+        RTMODEL "__calling_convention", "xdata_reentrant"
+        RTMODEL "__code_model", "banked"
+        RTMODEL "__core", "plain"
+        RTMODEL "__data_model", "large"
+        RTMODEL "__dptr_size", "16"
+        RTMODEL "__extended_stack", "disabled"
+        RTMODEL "__location_for_constants", "data"
+        RTMODEL "__number_of_dptrs", "1"
+        RTMODEL "__rt_version", "1"
+
+        RSEG DOVERLAY:DATA:NOROOT(0)
+        RSEG IOVERLAY:IDATA:NOROOT(0)
+        RSEG ISTACK:IDATA:NOROOT(0)
+        RSEG PSTACK:XDATA:NOROOT(0)
+        RSEG XSTACK:XDATA:NOROOT(0)
+
+        EXTERN ?BANKED_ENTER_XDATA
+        EXTERN ?BANKED_LEAVE_XDATA
+        EXTERN ?BDISPATCH
+        EXTERN ?BRET
+        EXTERN ?FLT_ADD
+        EXTERN ?FLT_DIV
+        EXTERN ?FLT_MUL
+        EXTERN ?FLT_TO_L
+        EXTERN ?L_MOV_X
+        EXTERN ?L_TO_FLT
+        EXTERN ?SS_SHR
+        EXTERN ?V0
+
+        PUBLIC ??DelayMS?relay
+        FUNCTION ??DelayMS?relay,0203H
+        PUBLIC ??InitT1?relay
+        FUNCTION ??InitT1?relay,0203H
+        PUBLIC ??servo?relay
+        FUNCTION ??servo?relay,0203H
+        PUBWEAK CLKCONCMD
+        PUBWEAK CLKCONSTA
+        PUBLIC DelayMS
+        FUNCTION DelayMS,0203H
+        ARGFRAME XSTACK, 0, STACK
+        PUBLIC InitT1
+        FUNCTION InitT1,0203H
+        ARGFRAME XSTACK, 0, STACK
+        PUBWEAK P1DIR
+        PUBWEAK P1SEL
+        PUBWEAK P2DIR
+        PUBWEAK P2SEL
+        PUBWEAK PERCFG
+        PUBWEAK T1CC0H
+        PUBWEAK T1CC0L
+        PUBWEAK T1CC2H
+        PUBWEAK T1CC2L
+        PUBWEAK T1CCTL2
+        PUBWEAK T1CTL
+        PUBWEAK __Constant_368637bd
+        PUBWEAK __Constant_4131999a
+        PUBWEAK __Constant_43ff0000
+        PUBWEAK __Constant_49742400
+        PUBLIC servo
+        FUNCTION servo,0203H
+        ARGFRAME XSTACK, 0, STACK
+        LOCFRAME XSTACK, 20, STACK
+        
+        CFI Names cfiNames0
+        CFI StackFrame CFA_SP SP IDATA
+        CFI StackFrame CFA_PSP16 PSP16 XDATA
+        CFI StackFrame CFA_XSP16 XSP16 XDATA
+        CFI StaticOverlayFrame CFA_IOVERLAY IOVERLAY
+        CFI StaticOverlayFrame CFA_DOVERLAY DOVERLAY
+        CFI Resource `PSW.CY`:1, `B.BR0`:1, `B.BR1`:1, `B.BR2`:1, `B.BR3`:1
+        CFI Resource `B.BR4`:1, `B.BR5`:1, `B.BR6`:1, `B.BR7`:1, `VB.BR8`:1
+        CFI Resource `VB.BR9`:1, `VB.BR10`:1, `VB.BR11`:1, `VB.BR12`:1
+        CFI Resource `VB.BR13`:1, `VB.BR14`:1, `VB.BR15`:1, VB:8, B:8, A:8
+        CFI Resource PSW:8, DPL0:8, DPH0:8, R0:8, R1:8, R2:8, R3:8, R4:8, R5:8
+        CFI Resource R6:8, R7:8, V0:8, V1:8, V2:8, V3:8, V4:8, V5:8, V6:8, V7:8
+        CFI Resource V8:8, V9:8, V10:8, V11:8, V12:8, V13:8, V14:8, V15:8, SP:8
+        CFI Resource PSPH:8, PSPL:8, PSP16:16, XSPH:8, XSPL:8, XSP16:16
+        CFI VirtualResource ?RET:24
+        CFI Resource ?BRET_EXT:8
+        CFI VirtualResource ?RET_HIGH:8, ?RET_LOW:8
+        CFI ResourceParts PSP16 PSPH, PSPL
+        CFI ResourceParts XSP16 XSPH, XSPL
+        CFI ResourceParts ?RET ?BRET_EXT, ?RET_HIGH, ?RET_LOW
+        CFI EndNames cfiNames0
+        
+        CFI Common cfiCommon0 Using cfiNames0
+        CFI CodeAlign 1
+        CFI DataAlign -1
+        CFI ReturnAddress ?RET CODE
+        CFI CFA_DOVERLAY Used
+        CFI CFA_IOVERLAY Used
+        CFI CFA_SP SP+-3
+        CFI CFA_PSP16 PSP16+0
+        CFI CFA_XSP16 XSP16+0
+        CFI `PSW.CY` SameValue
+        CFI `B.BR0` SameValue
+        CFI `B.BR1` SameValue
+        CFI `B.BR2` SameValue
+        CFI `B.BR3` SameValue
+        CFI `B.BR4` SameValue
+        CFI `B.BR5` SameValue
+        CFI `B.BR6` SameValue
+        CFI `B.BR7` SameValue
+        CFI `VB.BR8` SameValue
+        CFI `VB.BR9` SameValue
+        CFI `VB.BR10` SameValue
+        CFI `VB.BR11` SameValue
+        CFI `VB.BR12` SameValue
+        CFI `VB.BR13` SameValue
+        CFI `VB.BR14` SameValue
+        CFI `VB.BR15` SameValue
+        CFI VB SameValue
+        CFI B Undefined
+        CFI A Undefined
+        CFI PSW SameValue
+        CFI DPL0 SameValue
+        CFI DPH0 SameValue
+        CFI R0 Undefined
+        CFI R1 Undefined
+        CFI R2 Undefined
+        CFI R3 Undefined
+        CFI R4 Undefined
+        CFI R5 Undefined
+        CFI R6 SameValue
+        CFI R7 SameValue
+        CFI V0 SameValue
+        CFI V1 SameValue
+        CFI V2 SameValue
+        CFI V3 SameValue
+        CFI V4 SameValue
+        CFI V5 SameValue
+        CFI V6 SameValue
+        CFI V7 SameValue
+        CFI V8 SameValue
+        CFI V9 SameValue
+        CFI V10 SameValue
+        CFI V11 SameValue
+        CFI V12 SameValue
+        CFI V13 SameValue
+        CFI V14 SameValue
+        CFI V15 SameValue
+        CFI PSPH Undefined
+        CFI PSPL Undefined
+        CFI XSPH Undefined
+        CFI XSPL Undefined
+        CFI ?RET Concat
+        CFI ?BRET_EXT Frame(CFA_SP, 3)
+        CFI ?RET_HIGH Frame(CFA_SP, 2)
+        CFI ?RET_LOW Frame(CFA_SP, 1)
+        CFI EndCommon cfiCommon0
+        
+DelayMS             SYMBOL "DelayMS"
+??DelayMS?relay     SYMBOL "?relay", DelayMS
+InitT1              SYMBOL "InitT1"
+??InitT1?relay      SYMBOL "?relay", InitT1
+servo               SYMBOL "servo"
+??servo?relay       SYMBOL "?relay", servo
+
+// G:\钉钉\zigbee\project skeleton\Projects\zstack\Samples\SampleApp\Source\servo.c
+//    1 //舵机控制
+//    2 #include "osal.h"
+//    3 #include "stdio.h"
+//    4 #include "OnBoard.h"
+
+        ASEGN SFR_AN:DATA:NOROOT,09eH
+// unsigned char volatile __sfr CLKCONSTA
+CLKCONSTA:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0c6H
+// unsigned char volatile __sfr CLKCONCMD
+CLKCONCMD:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0daH
+// unsigned char volatile __sfr T1CC0L
+T1CC0L:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0dbH
+// unsigned char volatile __sfr T1CC0H
+T1CC0H:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0deH
+// unsigned char volatile __sfr T1CC2L
+T1CC2L:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0dfH
+// unsigned char volatile __sfr T1CC2H
+T1CC2H:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0e4H
+// unsigned char volatile __sfr T1CTL
+T1CTL:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0e7H
+// unsigned char volatile __sfr T1CCTL2
+T1CCTL2:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0f1H
+// unsigned char volatile __sfr PERCFG
+PERCFG:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0f4H
+// unsigned char volatile __sfr P1SEL
+P1SEL:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0f5H
+// unsigned char volatile __sfr P2SEL
+P2SEL:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0feH
+// unsigned char volatile __sfr P1DIR
+P1DIR:
+        DATA8
+        DS 1
+
+        ASEGN SFR_AN:DATA:NOROOT,0ffH
+// unsigned char volatile __sfr P2DIR
+P2DIR:
+        DATA8
+        DS 1
+//    5 #include "servo.h"
+//    6 
+//    7 #define PWM P1_0       // P1.0口控制LED1
+//    8 void servo(int angle);
+//    9 
+//   10 
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//   11 void DelayMS(uint msec)
+DelayMS:
+        CFI Block cfiBlock0 Using cfiCommon0
+        CFI Function DelayMS
+        CODE
+//   12 {      
+        ; Saved register size: 0
+        ; Auto size: 0
+//   13     uint i,j;
+//   14     
+//   15     for (i=0; i<msec; i++)
+        MOV     R4,#0x0
+        MOV     R5,#0x0
+??DelayMS_0:
+        CLR     C
+        MOV     A,R4
+        SUBB    A,R2
+        MOV     A,R5
+        SUBB    A,R3
+        JNC     ??DelayMS_1
+//   16         for (j=0; j<535; j++);
+        MOV     R0,#0x0
+        MOV     R1,#0x0
+??DelayMS_2:
+        CLR     C
+        MOV     A,R0
+        SUBB    A,#0x17
+        MOV     A,R1
+        SUBB    A,#0x2
+        JNC     ??DelayMS_3
+        MOV     A,R0
+        ADD     A,#0x1
+        MOV     R0,A
+        MOV     A,R1
+        ADDC    A,#0x0
+        MOV     R1,A
+        SJMP    ??DelayMS_2
+??DelayMS_3:
+        MOV     A,R4
+        ADD     A,#0x1
+        MOV     R4,A
+        MOV     A,R5
+        ADDC    A,#0x0
+        MOV     R5,A
+        SJMP    ??DelayMS_0
+//   17 }
+??DelayMS_1:
+        LJMP    ?BRET
+        CFI EndBlock cfiBlock0
+//   18 
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//   19 void InitT1()
+InitT1:
+        CFI Block cfiBlock1 Using cfiCommon0
+        CFI Function InitT1
+        CODE
+//   20 {
+        ; Saved register size: 0
+        ; Auto size: 0
+//   21     CLKCONCMD &= ~0x40;      //设置系统时钟源为32MHZ晶振
+        ANL     0xc6,#0xbf
+//   22     while(CLKCONSTA & 0x40); //等待晶振稳定为32M
+??InitT1_0:
+        MOV     A,0x9e
+        MOV     C,0xE0 /* A   */.6
+        JC      ??InitT1_0
+//   23     CLKCONCMD &= ~0x07;      //设置系统主时钟频率为32MHZ   
+        ANL     0xc6,#0xf8
+//   24     CLKCONCMD |= 0x38;       //时钟速度32 MHz 定时器标记输出设置[5:3]250kHz
+        ORL     0xc6,#0x38
+//   25 
+//   26     PERCFG |= 0x40;          //定时器1 的IO位置   1:备用位置2 
+        ORL     0xf1,#0x40
+//   27     P2SEL &= ~0x10;          //定时器1优先
+        ANL     0xf5,#0xef
+//   28     P2DIR |= 0xC0;           //第1优先级：定时器1通道2-3
+        ORL     0xff,#0xc0
+//   29 
+//   30     P1DIR |= 0xff;           //端口1为输出    
+        MOV     A,0xfe
+        MOV     R0,A
+        MOV     0xfe,#-0x1
+//   31     P1SEL |= 0x01;           //timer1 通道2映射口P1_0
+        ORL     0xf4,#0x1
+//   32     
+//   33     T1CC2H = 0x01;           //20%占空比为200us
+        MOV     0xdf,#0x1
+//   34     T1CC2L = 0x77;           //修改T1CC2L可调整led的亮度
+        MOV     0xde,#0x77
+//   35     
+//   36     T1CC0H = 0x13;           //20ms的周期时钟,频率为50ms定时器计数周期为0.000004
+        MOV     0xdb,#0x13
+//   37     T1CC0L = 0x88;           //定时时长=寄存器值*定时器计数周期
+        MOV     0xda,#-0x78
+//   38     
+//   39     T1CCTL2 = 0x24;          // 模式选择 通道2比较模式
+        MOV     0xe7,#0x24
+//   40     
+//   41     T1CTL = 0x02;            //模模式250KHz 1分频
+        MOV     0xe4,#0x2
+//   42 }
+        LJMP    ?BRET
+        CFI EndBlock cfiBlock1
+        REQUIRE CLKCONCMD
+        REQUIRE CLKCONSTA
+        REQUIRE PERCFG
+        REQUIRE P2SEL
+        REQUIRE P2DIR
+        REQUIRE P1DIR
+        REQUIRE P1SEL
+        REQUIRE T1CC2H
+        REQUIRE T1CC2L
+        REQUIRE T1CC0H
+        REQUIRE T1CC0L
+        REQUIRE T1CCTL2
+        REQUIRE T1CTL
+//   43 
+
+        RSEG BANKED_CODE:CODE:NOROOT(0)
+//   44 void servo(int angle)
+servo:
+        CFI Block cfiBlock2 Using cfiCommon0
+        CFI Function servo
+        CODE
+//   45 {
+        MOV     A,#-0x14
+        LCALL   ?BANKED_ENTER_XDATA
+        CFI DPH0 load(1, XDATA, add(CFA_XSP16, literal(-1)))
+        CFI DPL0 load(1, XDATA, add(CFA_XSP16, literal(-2)))
+        CFI ?BRET_EXT load(1, XDATA, add(CFA_XSP16, literal(-3)))
+        CFI ?RET_HIGH load(1, XDATA, add(CFA_XSP16, literal(-4)))
+        CFI ?RET_LOW load(1, XDATA, add(CFA_XSP16, literal(-5)))
+        CFI R7 load(1, XDATA, add(CFA_XSP16, literal(-6)))
+        CFI V11 load(1, XDATA, add(CFA_XSP16, literal(-7)))
+        CFI V10 load(1, XDATA, add(CFA_XSP16, literal(-8)))
+        CFI V9 load(1, XDATA, add(CFA_XSP16, literal(-9)))
+        CFI V8 load(1, XDATA, add(CFA_XSP16, literal(-10)))
+        CFI V7 load(1, XDATA, add(CFA_XSP16, literal(-11)))
+        CFI V6 load(1, XDATA, add(CFA_XSP16, literal(-12)))
+        CFI V5 load(1, XDATA, add(CFA_XSP16, literal(-13)))
+        CFI V4 load(1, XDATA, add(CFA_XSP16, literal(-14)))
+        CFI V3 load(1, XDATA, add(CFA_XSP16, literal(-15)))
+        CFI V2 load(1, XDATA, add(CFA_XSP16, literal(-16)))
+        CFI V1 load(1, XDATA, add(CFA_XSP16, literal(-17)))
+        CFI V0 load(1, XDATA, add(CFA_XSP16, literal(-18)))
+        CFI VB load(1, XDATA, add(CFA_XSP16, literal(-19)))
+        CFI R6 load(1, XDATA, add(CFA_XSP16, literal(-20)))
+        CFI CFA_SP SP+0
+        CFI CFA_XSP16 add(XSP16, 20)
+        ; Saved register size: 20
+        ; Auto size: 0
+        MOV     A,R2
+        MOV     R4,A
+        MOV     A,R3
+        MOV     R5,A
+//   46   double time;//脉冲时间
+//   47   int cont;//寄存器值
+//   48   time=angle*11.1+510.0;//脉冲时间与角度计算公式
+        MOV     ?V0 + 0,R4
+        MOV     ?V0 + 1,A
+        RLC     A
+        SUBB    A,0xE0 /* A   */
+        MOV     ?V0 + 2,A
+        MOV     ?V0 + 3,A
+        MOV     R0,#?V0 + 0
+        LCALL   ?L_TO_FLT
+        MOV     DPTR,#__Constant_4131999a
+        MOV     R0,#?V0 + 8
+        LCALL   ?L_MOV_X
+        MOV     R0,#?V0 + 0
+        MOV     R1,#?V0 + 8
+        LCALL   ?FLT_MUL
+        MOV     DPTR,#__Constant_43ff0000
+        MOV     R0,#?V0 + 8
+        LCALL   ?L_MOV_X
+        MOV     R0,#?V0 + 0
+        MOV     R1,#?V0 + 8
+        LCALL   ?FLT_ADD
+        MOV     ?V0 + 4,?V0 + 0
+        MOV     ?V0 + 5,?V0 + 1
+        MOV     ?V0 + 6,?V0 + 2
+        MOV     ?V0 + 7,?V0 + 3
+//   49   cont=(int)((time/1000000)/0.000004);//脉冲时间与寄存器值的计算公式
+        MOV     ?V0 + 0,?V0 + 4
+        MOV     ?V0 + 1,?V0 + 5
+        MOV     ?V0 + 2,?V0 + 6
+        MOV     ?V0 + 3,?V0 + 7
+        MOV     DPTR,#__Constant_49742400
+        MOV     R0,#?V0 + 8
+        LCALL   ?L_MOV_X
+        MOV     R0,#?V0 + 0
+        MOV     R1,#?V0 + 8
+        LCALL   ?FLT_DIV
+        MOV     DPTR,#__Constant_368637bd
+        MOV     R0,#?V0 + 8
+        LCALL   ?L_MOV_X
+        MOV     R0,#?V0 + 0
+        MOV     R1,#?V0 + 8
+        LCALL   ?FLT_DIV
+        MOV     R0,#?V0 + 0
+        LCALL   ?FLT_TO_L
+        MOV     R2,?V0 + 0
+        MOV     R3,?V0 + 1
+//   50   
+//   51   T1CC2H=(unsigned char)(cont>>8);//寄存器赋值
+        MOV     ?V0 + 0,R2
+        MOV     ?V0 + 1,R3
+        MOV     A,#0x8
+        MOV     R0,#?V0 + 0
+        LCALL   ?SS_SHR
+        MOV     A,?V0 + 0
+        MOV     0xdf,A
+//   52   T1CC2L=(unsigned char)cont;
+        MOV     A,R2
+        MOV     0xde,A
+//   53 }
+        MOV     R7,#0xc
+        LJMP    ?BANKED_LEAVE_XDATA
+        CFI EndBlock cfiBlock2
+        REQUIRE T1CC2H
+        REQUIRE T1CC2L
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA32
+__Constant_4131999a:
+        DD 4131999AH
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA32
+__Constant_43ff0000:
+        DD 43FF0000H
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA32
+__Constant_49742400:
+        DD 49742400H
+
+        RSEG XDATA_ROM_C:CONST:REORDER:NOROOT(0)
+        DATA32
+__Constant_368637bd:
+        DD 368637BDH
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??DelayMS?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    DelayMS
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??InitT1?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    InitT1
+
+        RSEG BANK_RELAYS:CODE:REORDER:NOROOT(0)
+??servo?relay:
+        LCALL   ?BDISPATCH
+        DATA
+        DC24    servo
+
+        END
+//   54 
+//   55 
+//   56 
+//   57 
+//   58 
+// 
+// 242 bytes in segment BANKED_CODE
+//  18 bytes in segment BANK_RELAYS
+//  13 bytes in segment SFR_AN
+//  16 bytes in segment XDATA_ROM_C
+// 
+// 260 bytes of CODE  memory
+//   0 bytes of CONST memory (+ 16 bytes shared)
+//   0 bytes of DATA  memory (+ 13 bytes shared)
+//
+//Errors: none
+//Warnings: none

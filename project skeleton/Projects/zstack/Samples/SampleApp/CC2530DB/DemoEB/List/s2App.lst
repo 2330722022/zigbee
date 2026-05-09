@@ -1,0 +1,492 @@
+###############################################################################
+#                                                                             #
+# IAR C/C++ Compiler V8.10.1.10194/W32 for 8051         22/Aug/2016  11:42:20 #
+# Copyright 2004-2011 IAR Systems AB.                                         #
+#                                                                             #
+#    Core               =  plain                                              #
+#    Code model         =  banked                                             #
+#    Data model         =  large                                              #
+#    Calling convention =  xdata reentrant                                    #
+#    Constant location  =  data_rom                                           #
+#    Dptr setup         =  1,16                                               #
+#    Source file        =  D:\s2\Projects\zstack\Samples\SampleApp\Source\s2A #
+#                          pp.c                                               #
+#    Command line       =  -f D:\s2\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wCoord.cfg             #
+#                          (-DCPU32MHZ -DROOT=__near_func                     #
+#                          -DMAC_CFG_APP_PENDING_QUEUE=TRUE                   #
+#                          -DMAC_CFG_TX_DATA_MAX=5 -DMAC_CFG_TX_MAX=8         #
+#                          -DMAC_CFG_RX_MAX=5 -DZDO_COORDINATOR -DRTR_NWK)    #
+#                          -f D:\s2\Projects\zstack\Samples\SampleApp\CC2530D #
+#                          B\..\..\..\Tools\CC2530DB\f8wConfig.cfg            #
+#                          (-DZIGBEEPRO -DSECURE=0 -DZG_SECURE_DYNAMIC=0      #
+#                          -DREFLECTOR -DDEFAULT_CHANLIST=0x00000800          #
+#                          -DZDAPP_CONFIG_PAN_ID=0xFF00                       #
+#                          -DNWK_START_DELAY=100 -DEXTENDED_JOINING_RANDOM_MA #
+#                          SK=0x007F -DBEACON_REQUEST_DELAY=100               #
+#                          -DBEACON_REQ_DELAY_MASK=0x00FF                     #
+#                          -DLINK_STATUS_JITTER_MASK=0x007F                   #
+#                          -DROUTE_EXPIRY_TIME=30 -DAPSC_ACK_WAIT_DURATION_PO #
+#                          LLED=3000 -DNWK_INDIRECT_MSG_TIMEOUT=7             #
+#                          -DMAX_RREQ_ENTRIES=8 -DAPSC_MAX_FRAME_RETRIES=3    #
+#                          -DNWK_MAX_DATA_RETRIES=2                           #
+#                          -DMAX_POLL_FAILURE_RETRIES=2 -DMAX_BCAST=9         #
+#                          -DAPS_MAX_GROUPS=16 -DMAX_RTG_ENTRIES=40           #
+#                          -DNWK_MAX_BINDING_ENTRIES=4                        #
+#                          -DMAX_BINDING_CLUSTER_IDS=4 "-DDEFAULT_KEY={0x01,  #
+#                          0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x00,    #
+#                          0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x0D}"         #
+#                          -DMAC_MAX_FRAME_SIZE=116                           #
+#                          -DZDNWKMGR_MIN_TRANSMISSIONS=20 "-DCONST=const     #
+#                          __code" -DGENERIC=__generic                        #
+#                          -DRFD_RCVC_ALWAYS_ON=FALSE -DPOLL_RATE=1000        #
+#                          -DQUEUED_POLL_RATE=100 -DRESPONSE_POLL_RATE=100)   #
+#                          -DREJOIN_POLL_RATE=440 D:\s2\Projects\zstack\Sampl #
+#                          es\SampleApp\Source\s2App.c -D NWK_AUTO_POLL -D    #
+#                          ZTOOL_P1 -lC D:\s2\Projects\zstack\Samples\SampleA #
+#                          pp\CC2530DB\DemoEB\List\ -lA                       #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\D #
+#                          emoEB\List\ --diag_suppress Pe001,Pa010 -o         #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\D #
+#                          emoEB\Obj\ -e --no_code_motion --debug             #
+#                          --core=plain --dptr=16,1 --data_model=large        #
+#                          --code_model=banked --calling_convention=xdata_ree #
+#                          ntrant --place_constants=data_rom                  #
+#                          --nr_virtual_regs 16 -I D:\s2\Projects\zstack\Samp #
+#                          les\SampleApp\CC2530DB\ -I                         #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\Source\ -I D:\s2\Projects\zstack\Samples\SampleA #
+#                          pp\CC2530DB\..\..\..\ZMain\TI2530DB\ -I            #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\hal\include\ -I           #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\hal\target\CC2530EB\ -I   #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\mac\include\ -I           #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\mac\high_level\ -I        #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\mac\low_level\srf04\ -I   #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\mac\low_level\srf04\singl #
+#                          e_chip\ -I D:\s2\Projects\zstack\Samples\SampleApp #
+#                          \CC2530DB\..\..\..\..\..\Components\mt\ -I         #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\osal\include\ -I          #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\services\saddr\ -I        #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\services\sdata\ -I        #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\stack\af\ -I              #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\stack\nwk\ -I             #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\stack\sapi\ -I            #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\stack\sec\ -I             #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\stack\sys\ -I             #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\stack\zdo\ -I             #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\zmac\ -I                  #
+#                          D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\. #
+#                          .\..\..\..\..\Components\zmac\f8w\ -Ohz            #
+#                          --require_prototypes                               #
+#    List file          =  D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\D #
+#                          emoEB\List\s2App.lst                               #
+#    Object file        =  D:\s2\Projects\zstack\Samples\SampleApp\CC2530DB\D #
+#                          emoEB\Obj\s2App.r51                                #
+#                                                                             #
+#                                                                             #
+###############################################################################
+
+D:\s2\Projects\zstack\Samples\SampleApp\Source\s2App.c
+      1          #include "osal.h"
+      2          #include "iocc2530.h"
+
+   \                                 In  segment SFR_AN, at 0x90
+   \   union <unnamed> volatile __sfr _A_P1
+   \                     _A_P1:
+   \   000000                DS 1
+
+   \                                 In  segment SFR_AN, at 0xfe
+   \   unsigned char volatile __sfr P1DIR
+   \                     P1DIR:
+   \   000000                DS 1
+      3          #include "AF.h"
+      4          #include "s2app.h"
+      5          #include "OnBoard.h"
+      6          #include "string.h"
+      7          #include "hal_uart.h"
+      8          
+      9          
+     10          //led1 ----  P1_0
+     11          //led2 ----  P1_1
+     12          
+
+   \                                 In  segment XDATA_Z, align 1, keep-with-next
+     13          uint8 S2AppTaskID;
+   \                     S2AppTaskID:
+   \   000000                DS 1
+   \   000001                REQUIRE __INIT_XDATA_Z
+     14          
+     15          void S2App_Init( uint8 task_id );
+     16          uint16 S2App_ProcessEvent( uint8 task_id, uint16 events );
+     17          void UartCallback(uint8 port,uint8 event);
+     18          
+     19          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     20          void S2App_Init( uint8 task_id )
+   \                     S2App_Init:
+     21          {
+   \   000000   74F7         MOV     A,#-0x9
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 9
+   \   000005                ; Auto size: 0
+   \   000005   E9           MOV     A,R1
+     22            S2AppTaskID = task_id;
+   \   000006   90....       MOV     DPTR,#S2AppTaskID
+   \   000009   F0           MOVX    @DPTR,A
+     23            P1DIR |= 0x1;
+   \   00000A   43FE01       ORL     0xfe,#0x1
+     24            P1DIR |= 0x1<<1;
+   \   00000D   43FE02       ORL     0xfe,#0x2
+     25            P1_0 = 0;
+   \   000010   C290         CLR     0x90.0
+     26            P1_1 = 0;
+   \   000012   C291         CLR     0x90.1
+     27            UartInit(UartCallback);
+   \   000014                ; Setup parameters for call to function UartInit
+   \   000014   7A..         MOV     R2,#??UartCallback?relay & 0xff
+   \   000016   7B..         MOV     R3,#(??UartCallback?relay >> 8) & 0xff
+   \   000018   12....       LCALL   ??UartInit?relay
+     28            HalUARTWrite(0,"OK",2);
+   \   00001B                ; Setup parameters for call to function HalUARTWrite
+   \   00001B   7C02         MOV     R4,#0x2
+   \   00001D   7D00         MOV     R5,#0x0
+   \   00001F   7A..         MOV     R2,#`?<Constant "OK">` & 0xff
+   \   000021   7B..         MOV     R3,#(`?<Constant "OK">` >> 8) & 0xff
+   \   000023   7900         MOV     R1,#0x0
+   \   000025   12....       LCALL   ??HalUARTWrite?relay
+     29            //osal_start_timerEx(S2AppTaskID,S2APP_LED_PERIODIC_MSG_EVT,2000);
+     30          }
+   \   000028   7F01         MOV     R7,#0x1
+   \   00002A   02....       LJMP    ?BANKED_LEAVE_XDATA
+   \   00002D                REQUIRE P1DIR
+   \   00002D                REQUIRE _A_P1
+     31          
+     32          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     33          uint16 S2App_ProcessEvent( uint8 task_id, uint16 events )
+   \                     S2App_ProcessEvent:
+     34          {
+   \   000000   74F6         MOV     A,#-0xa
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 10
+   \   000005                ; Auto size: 0
+   \   000005   EA           MOV     A,R2
+   \   000006   FE           MOV     R6,A
+   \   000007   EB           MOV     A,R3
+   \   000008   FF           MOV     R7,A
+     35            afIncomingMSGPacket_t *MSGpkt;
+     36            (void)task_id;  // Intentionally unreferenced parameter
+     37          
+     38            if ( events & SYS_EVENT_MSG )
+   \   000009   5480         ANL     A,#0x80
+   \   00000B   6019         JZ      ??S2App_ProcessEvent_0
+     39            {
+     40              MSGpkt = (afIncomingMSGPacket_t *)osal_msg_receive( S2AppTaskID );
+   \   00000D                ; Setup parameters for call to function osal_msg_receive
+   \   00000D   8003         SJMP    ??S2App_ProcessEvent_1
+     41              while ( MSGpkt )
+     42              {
+     43                switch ( MSGpkt->hdr.event )
+     44                {
+     45                  default:
+     46                    break;
+     47                }
+     48                // Release the memory
+     49                osal_msg_deallocate( (uint8 *)MSGpkt );
+   \                     ??S2App_ProcessEvent_2:
+   \   00000F                ; Setup parameters for call to function osal_msg_deallocate
+   \   00000F   12....       LCALL   ??osal_msg_deallocate?relay
+     50                // Next - if one is available
+     51                MSGpkt = (afIncomingMSGPacket_t *)osal_msg_receive( S2AppTaskID );
+   \   000012                ; Setup parameters for call to function osal_msg_receive
+   \                     ??S2App_ProcessEvent_1:
+   \   000012   90....       MOV     DPTR,#S2AppTaskID
+   \   000015   E0           MOVX    A,@DPTR
+   \   000016   F9           MOV     R1,A
+   \   000017   12....       LCALL   ??osal_msg_receive?relay
+     52              }
+   \   00001A   EA           MOV     A,R2
+   \   00001B   4B           ORL     A,R3
+   \   00001C   70F1         JNZ     ??S2App_ProcessEvent_2
+     53                  // return unprocessed events
+     54              return (events ^ SYS_EVENT_MSG);
+   \   00001E   EE           MOV     A,R6
+   \   00001F   FA           MOV     R2,A
+   \   000020   EF           MOV     A,R7
+   \   000021   6480         XRL     A,#0x80
+   \                     ??S2App_ProcessEvent_3:
+   \   000023   FB           MOV     R3,A
+   \   000024   802A         SJMP    ??S2App_ProcessEvent_4
+     55            }
+     56            if(events & S2APP_LED_PERIODIC_MSG_EVT)
+   \                     ??S2App_ProcessEvent_0:
+   \   000026   EE           MOV     A,R6
+   \   000027   A2E0         MOV     C,0xE0 /* A   */.0
+   \   000029   5021         JNC     ??S2App_ProcessEvent_5
+     57            {
+     58              P1_0 = ~P1_0;
+   \   00002B   D2F0         SETB    B.0
+   \   00002D   A290         MOV     C,0x90.0
+   \   00002F   30F001       JNB     B.0,??S2App_ProcessEvent_6
+   \   000032   B3           CPL     C
+   \                     ??S2App_ProcessEvent_6:
+   \   000033   9290         MOV     0x90.0,C
+     59              osal_start_timerEx(S2AppTaskID,S2APP_LED_PERIODIC_MSG_EVT,2000);
+   \   000035                ; Setup parameters for call to function osal_start_timerEx
+   \   000035   7CD0         MOV     R4,#-0x30
+   \   000037   7D07         MOV     R5,#0x7
+   \   000039   7A01         MOV     R2,#0x1
+   \   00003B   7B00         MOV     R3,#0x0
+   \   00003D   90....       MOV     DPTR,#S2AppTaskID
+   \   000040   E0           MOVX    A,@DPTR
+   \   000041   F9           MOV     R1,A
+   \   000042   12....       LCALL   ??osal_start_timerEx?relay
+     60              return (events ^ S2APP_LED_PERIODIC_MSG_EVT);
+   \   000045   EE           MOV     A,R6
+   \   000046   6401         XRL     A,#0x1
+   \   000048   FA           MOV     R2,A
+   \   000049   EF           MOV     A,R7
+   \   00004A   80D7         SJMP    ??S2App_ProcessEvent_3
+     61            }
+     62            return 0;
+   \                     ??S2App_ProcessEvent_5:
+   \   00004C   7A00         MOV     R2,#0x0
+   \   00004E   7B00         MOV     R3,#0x0
+   \                     ??S2App_ProcessEvent_4:
+   \   000050   7F02         MOV     R7,#0x2
+   \   000052   02....       LJMP    ?BANKED_LEAVE_XDATA
+   \   000055                REQUIRE _A_P1
+     63          }
+     64          
+     65          
+
+   \                                 In  segment BANKED_CODE, align 1, keep-with-next
+     66          void UartCallback(uint8 port,uint8 event)
+   \                     UartCallback:
+     67          {
+   \   000000   74F4         MOV     A,#-0xc
+   \   000002   12....       LCALL   ?BANKED_ENTER_XDATA
+   \   000005                ; Saved register size: 12
+   \   000005                ; Auto size: 128
+   \   000005   7480         MOV     A,#-0x80
+   \   000007   12....       LCALL   ?ALLOC_XSTACK8
+     68            uint16 rxCount;
+     69            uint8  rxBuf[128];
+     70            if(event&HAL_UART_RX_TIMEOUT)
+   \   00000A   EA           MOV     A,R2
+   \   00000B   A2E2         MOV     C,0xE0 /* A   */.2
+   \   00000D   4003         JC      $+5
+   \   00000F   02....       LJMP    ??UartCallback_0 & 0xFFFF
+     71            {
+     72              rxCount = Hal_UART_RxBufLen(0);
+   \   000012                ; Setup parameters for call to function Hal_UART_RxBufLen
+   \   000012   7900         MOV     R1,#0x0
+   \   000014   12....       LCALL   ??Hal_UART_RxBufLen?relay
+   \   000017   8A..         MOV     ?V0 + 2,R2
+   \   000019   8B..         MOV     ?V0 + 3,R3
+   \   00001B   AE..         MOV     R6,?V0 + 2
+   \   00001D   AF..         MOV     R7,?V0 + 3
+     73              memset(rxBuf,0,128);
+   \   00001F                ; Setup parameters for call to function memset
+   \   00001F   75..80       MOV     ?V0 + 2,#-0x80
+   \   000022   75..00       MOV     ?V0 + 3,#0x0
+   \   000025   78..         MOV     R0,#?V0 + 2
+   \   000027   12....       LCALL   ?PUSH_XSTACK_I_TWO
+   \   00002A   7C00         MOV     R4,#0x0
+   \   00002C   7D00         MOV     R5,#0x0
+   \   00002E   7402         MOV     A,#0x2
+   \   000030   12....       LCALL   ?XSTACK_DISP0_8
+   \   000033   AA82         MOV     R2,DPL
+   \   000035   AB83         MOV     R3,DPH
+   \   000037   12....       LCALL   ??memset?relay
+   \   00003A   7402         MOV     A,#0x2
+   \   00003C   12....       LCALL   ?DEALLOC_XSTACK8
+     74              if(rxCount == 4)
+   \   00003F   7404         MOV     A,#0x4
+   \   000041   6E           XRL     A,R6
+   \   000042   7001         JNZ     ??UartCallback_1
+   \   000044   EF           MOV     A,R7
+   \                     ??UartCallback_1:
+   \   000045   7063         JNZ     ??UartCallback_0
+     75              {
+     76                HalUARTRead(0,rxBuf,rxCount);
+   \   000047                ; Setup parameters for call to function HalUARTRead
+   \   000047   7C04         MOV     R4,#0x4
+   \   000049   7D00         MOV     R5,#0x0
+   \   00004B   85..82       MOV     DPL,?XSP + 0
+   \   00004E   85..83       MOV     DPH,?XSP + 1
+   \   000051   AA82         MOV     R2,DPL
+   \   000053   AB83         MOV     R3,DPH
+   \   000055   7900         MOV     R1,#0x0
+   \   000057   12....       LCALL   ??HalUARTRead?relay
+     77                if((rxBuf[0] == '*')&&(rxBuf[3] =='&'))
+   \   00005A   85..82       MOV     DPL,?XSP + 0
+   \   00005D   85..83       MOV     DPH,?XSP + 1
+   \   000060   E0           MOVX    A,@DPTR
+   \   000061   642A         XRL     A,#0x2a
+   \   000063   7045         JNZ     ??UartCallback_0
+   \   000065   7403         MOV     A,#0x3
+   \   000067   12....       LCALL   ?XSTACK_DISP0_8
+   \   00006A   E0           MOVX    A,@DPTR
+   \   00006B   6426         XRL     A,#0x26
+   \   00006D   703B         JNZ     ??UartCallback_0
+     78                {
+     79                  if(rxBuf[1] == '1')  //¿ØÖÆLED1
+   \   00006F   7401         MOV     A,#0x1
+   \   000071   12....       LCALL   ?XSTACK_DISP0_8
+   \   000074   E0           MOVX    A,@DPTR
+   \   000075   6431         XRL     A,#0x31
+   \   000077   7017         JNZ     ??UartCallback_2
+     80                  {
+     81                    if(rxBuf[2] == '0')   //µÆÃð
+   \   000079   7402         MOV     A,#0x2
+   \   00007B   12....       LCALL   ?XSTACK_DISP0_8
+   \   00007E   E0           MOVX    A,@DPTR
+   \   00007F   6430         XRL     A,#0x30
+   \   000081   7004         JNZ     ??UartCallback_3
+     82                    {
+     83                      P1_0 = 0;
+   \   000083   C290         CLR     0x90.0
+   \   000085   8023         SJMP    ??UartCallback_0
+     84                    }
+     85                    else if(rxBuf[2] == '1') //µÆÁÁ
+   \                     ??UartCallback_3:
+   \   000087   E0           MOVX    A,@DPTR
+   \   000088   6431         XRL     A,#0x31
+   \   00008A   701E         JNZ     ??UartCallback_0
+     86                    {
+     87                      P1_0 = 1;
+   \   00008C   D290         SETB    0x90.0
+   \   00008E   801A         SJMP    ??UartCallback_0
+     88                    }
+     89                    else
+     90                    {
+     91                      
+     92                    }
+     93                  }
+     94                  if(rxBuf[1] == '2')   //¿ØÖÆled2
+   \                     ??UartCallback_2:
+   \   000090   E0           MOVX    A,@DPTR
+   \   000091   6432         XRL     A,#0x32
+   \   000093   7015         JNZ     ??UartCallback_0
+     95                  {
+     96                    if(rxBuf[2] == '0')   //µÆÃð
+   \   000095   7402         MOV     A,#0x2
+   \   000097   12....       LCALL   ?XSTACK_DISP0_8
+   \   00009A   E0           MOVX    A,@DPTR
+   \   00009B   6430         XRL     A,#0x30
+   \   00009D   7004         JNZ     ??UartCallback_4
+     97                    {
+     98                      P1_1 = 0;
+   \   00009F   C291         CLR     0x90.1
+   \   0000A1   8007         SJMP    ??UartCallback_0
+     99                    }
+    100                    else if(rxBuf[2] == '1') //µÆÁÁ
+   \                     ??UartCallback_4:
+   \   0000A3   E0           MOVX    A,@DPTR
+   \   0000A4   6431         XRL     A,#0x31
+   \   0000A6   7002         JNZ     ??UartCallback_0
+    101                    {
+    102                      P1_1 = 1;
+   \   0000A8   D291         SETB    0x90.1
+    103                    }
+    104                    else
+    105                    {
+    106                      
+    107                    }
+    108                  }
+    109                }
+    110              }
+    111            }
+    112          }
+   \                     ??UartCallback_0:
+   \   0000AA   7480         MOV     A,#-0x80
+   \   0000AC   12....       LCALL   ?DEALLOC_XSTACK8
+   \   0000AF   7F04         MOV     R7,#0x4
+   \   0000B1   02....       LJMP    ?BANKED_LEAVE_XDATA
+   \   0000B4                REQUIRE _A_P1
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??S2App_Init?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    S2App_Init
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??S2App_ProcessEvent?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    S2App_ProcessEvent
+
+   \                                 In  segment BANK_RELAYS, align 1
+   \                     ??UartCallback?relay:
+   \   000000   12....       LCALL   ?BDISPATCH
+   \   000003   ......       DC24    UartCallback
+
+   \                                 In  segment XDATA_ROM_C, align 1
+   \                     `?<Constant "OK">`:
+   \   000000   4F4B00       DB "OK"
+
+   Maximum stack usage in bytes:
+
+     Function                 ISTACK PSTACK XSTACK
+     --------                 ------ ------ ------
+     S2App_Init                   0      0      9
+       -> UartInit                0      0     18
+       -> HalUARTWrite            0      0     18
+     S2App_ProcessEvent           0      0     10
+       -> osal_msg_receive        0      0     20
+       -> osal_msg_deallocate     0      0     20
+       -> osal_msg_receive        0      0     20
+       -> osal_start_timerEx      0      0     20
+     UartCallback                 0      0    142
+       -> Hal_UART_RxBufLen       0      0    280
+       -> memset                  0      0    284
+       -> HalUARTRead             0      0    280
+
+
+   Segment part sizes:
+
+     Function/Label             Bytes
+     --------------             -----
+     _A_P1                         1
+     P1DIR                         1
+     S2AppTaskID                   1
+     S2App_Init                   45
+     S2App_ProcessEvent           85
+     UartCallback                180
+     ??S2App_Init?relay            6
+     ??S2App_ProcessEvent?relay    6
+     ??UartCallback?relay          6
+     ?<Constant "OK">              3
+
+ 
+ 310 bytes in segment BANKED_CODE
+  18 bytes in segment BANK_RELAYS
+   2 bytes in segment SFR_AN
+   3 bytes in segment XDATA_ROM_C
+   1 byte  in segment XDATA_Z
+ 
+ 328 bytes of CODE  memory
+   3 bytes of CONST memory
+   0 bytes of DATA  memory (+ 2 bytes shared)
+   1 byte  of XDATA memory
+
+Errors: none
+Warnings: none
